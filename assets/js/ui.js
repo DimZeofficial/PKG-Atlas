@@ -62,6 +62,9 @@ const UI = {
   source(value, field) {
     return CatalogURLs.valid(value, field) ? value : '';
   },
+  displaySize(value) {
+    return value === '15 GB' ? 'Size unknown' : (value || '');
+  },
 
   /**
    * Apply saved global settings (Low-res mode, Page size)
@@ -121,7 +124,7 @@ const UI = {
 
     const year = game.releaseDate ? new Date(game.releaseDate).getFullYear() : 'PS4';
     const genres = Array.isArray(game.genre) ? game.genre.slice(0, 2) : [];
-    const size = game.size?.game || '';
+    const size = this.displaySize(game.size?.game);
 
     const meta = [game.id, game.region, year].filter(Boolean).join(' \u2022 ');
 
@@ -362,9 +365,9 @@ const UI = {
           ${game.firmware ? `<dt>Firmware</dt><dd><span class="badge">${this.text(game.firmware)}</span></dd>` : ''}
           <dt>Password</dt><dd><code>${this.text(game.password || 'N/A')}</code></dd>
           ${Array.isArray(game.languages) && game.languages.length ? `<dt>Languages</dt><dd>${this.text(game.languages.join(', '))}</dd>` : ''}
-          ${game.size?.game ? `<dt>Game Size</dt><dd>${this.text(game.size.game)}</dd>` : ''}
-          ${game.size?.update ? `<dt>Update Size</dt><dd>${this.text(game.size.update)}</dd>` : ''}
-          ${game.size?.dlc ? `<dt>DLC Size</dt><dd>${this.text(game.size.dlc)}</dd>` : ''}
+          ${game.size?.game ? `<dt>Game Size</dt><dd>${this.text(this.displaySize(game.size.game))}</dd>` : ''}
+          ${game.size?.update ? `<dt>Update Size</dt><dd>${this.text(this.displaySize(game.size.update))}</dd>` : ''}
+          ${game.size?.dlc ? `<dt>DLC Size</dt><dd>${this.text(this.displaySize(game.size.dlc))}</dd>` : ''}
         </dl>
       </div>
     `;
