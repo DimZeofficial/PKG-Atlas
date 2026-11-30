@@ -54,11 +54,18 @@ class GameDatabase {
   }
 
   /**
-   * Parse size strings like "28.40 GB", "725.35 MB", "15 GB" into GB numeric value.
-   * Returns NaN if parsing fails.
+   * Return whether a size is the catalog's legacy unknown-size placeholder.
+   */
+  isPlaceholderSize(s) {
+    return s === '15 GB';
+  }
+
+  /**
+   * Parse real size strings like "28.40 GB" and "725.35 MB" into GB.
+   * Returns NaN for unknown placeholder sizes or if parsing fails.
    */
   parseSizeToGB(s) {
-    if (!s) return NaN;
+    if (!s || this.isPlaceholderSize(s)) return NaN;
     const m = s.match(/^([\d.]+)\s*(GB|MB|KB|TB)$/i);
     if (!m) return NaN;
     const num = parseFloat(m[1]);
@@ -94,15 +101,16 @@ class GameDatabase {
         if (!matchesFw) return false;
       }
       
-      // Size range filter
+      // Unknown placeholder sizes cannot satisfy a numeric size filter.
       const sizeStr = game.size?.game;
+      const hasSizeRange = sizeRangeMin !== null || sizeRangeMax !== null;
+      if (this.isPlaceholderSize(sizeStr) && (hidePlaceholderSizes || hasSizeRange)) return false;
+
       const sizeGB = this.parseSizeToGB(sizeStr);
       if (!isNaN(sizeGB)) {
         if (sizeRangeMin !== null && sizeGB < sizeRangeMin) return false;
         if (sizeRangeMax !== null && sizeGB > sizeRangeMax) return false;
       }
-      // Hide placeholder sizes (15 GB)
-      if (hidePlaceholderSizes && sizeStr === '15 GB') return false;
       
       // Search query — scored so the closest title match sorts first
       if (query) {
@@ -170,6 +178,13 @@ class GameDatabase {
         valueB = b[parent]?.[child] ?? '';
       }
       
+      // Keep unknown placeholder sizes at the end in either sort direction.
+      if (sortBy === 'size.game') {
+        const aUnknown = this.isPlaceholderSize(valueA);
+        const bUnknown = this.isPlaceholderSize(valueB);
+        if (aUnknown !== bUnknown) return aUnknown ? 1 : -1;
+      }
+
       const aNum = this.parseSizeToGB(valueA);
       const bNum = this.parseSizeToGB(valueB);
       if (!isNaN(aNum) && !isNaN(bNum)) {
