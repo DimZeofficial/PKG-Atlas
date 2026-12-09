@@ -5,3 +5,7 @@ Thumbs.db
 *.log
 docs/
 .dtrash/
+
+# Local agent history exports — never publish to GitHub Pages
+chat-export*.json
+codex-handoff.json
