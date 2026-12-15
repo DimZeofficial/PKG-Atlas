@@ -344,17 +344,19 @@ const UI = {
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
-        ${this.source(game.links?.superpsx, 'superpsx') ? `
-          <div class="download-item">
-            <div class="download-item__info">
-              <span class="download-item__type">SuperPSX Host</span>
-              <span class="download-item__notes">Alternative Direct Package</span>
-            </div>
-            <div class="download-item__actions">
-              <a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary" target="_blank" rel="noopener">Open SuperPSX Link ↗</a>
-            </div>
+        <div class="download-item">
+          <div class="download-item__info">
+            <span class="download-item__type">SuperPSX Host</span>
+            ${this.source(game.links?.superpsx, 'superpsx')
+              ? '<span class="download-item__notes">Alternative Direct Package</span>'
+              : '<span class="download-item__notes">No matching page found</span>'}
           </div>
-        ` : ''}
+          <div class="download-item__actions">
+            ${this.source(game.links?.superpsx, 'superpsx')
+              ? `<a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary" target="_blank" rel="noopener">Open SuperPSX Link ↗</a>`
+              : `<span class="download-item__unavailable">Unavailable</span>`}
+          </div>
+        </div>
       </div>
 
       <div class="detail__info" style="opacity:1 !important; transform:none !important;">
@@ -778,7 +780,7 @@ const UI = {
 
             <h3 class="notice-modal__heading">Credits</h3>
             <p><a href="https://www.igdb.com/" target="_blank" rel="noopener">IGDB</a> provides the cover art and game metadata.</p>
-            <p><a href="https://dlpsgame.com/" target="_blank" rel="noopener">DLPSGAME</a> and <a href="https://www.pkgps4.click/" target="_blank" rel="noopener">PKGPS4</a> publish the pages this site links to. Those files are theirs, not ours.</p>
+            <p><a href="https://dlpsgame.com/" target="_blank" rel="noopener">DLPSGAME</a>, <a href="https://www.pkgps4.click/" target="_blank" rel="noopener">PKGPS4</a> and <a href="https://www.superpsx.com/" target="_blank" rel="noopener">SuperPSX</a> publish the pages this site links to. Those files are theirs, not ours.</p>
             <p class="notice-modal__fine">Game titles and artwork belong to their respective owners. PKG Atlas is not connected to Sony.</p>
 
             <button class="btn btn--primary notice-modal__ok" id="noticeOkBtn">Got it</button>

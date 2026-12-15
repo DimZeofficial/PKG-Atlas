@@ -61,13 +61,15 @@ Everything on the site comes from `data/games.json`, one object per game:
 | `password` | Archive password for the package |
 | `languages` | Array of languages |
 
-Cover art loads from images.igdb.com. Every entry links to a page on pkgps4.click, and most also have one on dlpsgame.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
+Cover art loads from images.igdb.com. Every entry links to a page on pkgps4.click, most also have one on dlpsgame.com, and over half have a SuperPSX page. Where a source has no page for a game, the game page says so instead of offering a dead link.
 
 ## How it is built
 
 Static files with no build step and no dependencies: eight HTML pages, four stylesheets in `assets/css`, five scripts in `assets/js`, and the catalog as JSON. GitHub Pages serves the repository as it is, and no page loads an analytics or tracking script.
 
-The scripts that build `data/games.json` and keep the sizes current sit in the repository root.
+The scripts that build `data/games.json` and keep the sizes current sit in the repository root. `add-superpsx-links.mjs` finds the matching SuperPSX page for each entry and fills in `links.superpsx`.
+
+SuperPSX pages come from the site's own WordPress index (`superpsx.com/wp-json/wp/v2/posts`, PS4 category). Matching is by title, alias, or slug; unmatched entries leave `links.superpsx` out and the game page shows SuperPSX as unavailable.
 
 ## Credit and scope
 

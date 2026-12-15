@@ -9,6 +9,10 @@ test('catalog URLs allow only HTTPS on the exact host for each field', () => {
   assert.equal(CatalogURLs.valid('https://images.igdb.com/igdb/image/upload/t_cover_big/x.jpg', 'coverImage'), true);
   assert.equal(CatalogURLs.valid('https://www.pkgps4.click/game/', 'pkgps4'), true);
   assert.equal(CatalogURLs.valid('https://dlpsgame.com/game/', 'dlpsgame'), true);
+  assert.equal(CatalogURLs.valid('https://www.superpsx.com/game-ps4/', 'superpsx'), true);
+  assert.equal(CatalogURLs.valid('https://superpsx.com/game-ps4/', 'superpsx'), false);
+  assert.equal(CatalogURLs.valid('http://www.superpsx.com/game-ps4/', 'superpsx'), false);
+  assert.equal(CatalogURLs.valid('https://www.superpsx.com.evil.test/game-ps4/', 'superpsx'), false);
   for (const url of [
     'javascript:alert(1)', 'http://www.pkgps4.click/game/',
     'https://www.pkgps4.click.evil.test/game/',
@@ -110,6 +114,10 @@ test('cards, details, and profile text cannot create markup from data', () => {
   }
   assert.match(detail, /href="https:\/\/dlpsgame.com\/game\/"/);
   assert.doesNotMatch(detail, /Open PKGPS4 Link/);
+  assert.doesNotMatch(detail, /Open SuperPSX Link/);
+  const withSuperPSX = sandbox.testUI.buildDetailElement({ ...game, links: { superpsx: 'https://www.superpsx.com/game-ps4/' } }).innerHTML;
+  assert.match(withSuperPSX, /href="https:\/\/www\.superpsx\.com\/game-ps4\/"/);
+  assert.match(withSuperPSX, /Open SuperPSX Link/);
   const preview = element();
   sandbox.testUI.updateBigAvatarPreview(preview, 'assets/avatars/GAME/hero.png', game.title);
   assert.equal(preview.children[0].alt, game.title);
