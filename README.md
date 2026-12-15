@@ -1,6 +1,6 @@
 # PKG Atlas
 
-Browse PS4 PKG packages: 2,539 entries with cover art, developer, release date, firmware note, download size, and a link to the source page that publishes the file.
+Browse PS4 PKG packages: 6,991 entries pulled from PKGPS4, DLPSGAME, and SuperPSX, with cover art, developer, release date, firmware note, download size, and links to every source page that publishes the file.
 
 [Open the live site](https://dimzeofficial.github.io/PKG-Atlas/)
 
@@ -61,13 +61,13 @@ Everything on the site comes from `data/games.json`, one object per game:
 | `password` | Archive password for the package |
 | `languages` | Array of languages |
 
-Cover art loads from images.igdb.com. Every entry links to a page on pkgps4.click, most also have one on dlpsgame.com, and over half have a SuperPSX page. Where a source has no page for a game, the game page says so instead of offering a dead link.
+Cover art loads from images.igdb.com; entries found only on DLPSGAME or SuperPSX, which have no IGDB artwork, use an image placeholder instead. Entries link to any of the three source pages that carry the game — 2,711 on pkgps4.click, 6,729 on dlpsgame.com, and 2,587 on superpsx.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
 
 ## How it is built
 
 Static files with no build step and no dependencies: eight HTML pages, four stylesheets in `assets/css`, five scripts in `assets/js`, and the catalog as JSON. GitHub Pages serves the repository as it is, and no page loads an analytics or tracking script.
 
-The scripts that build `data/games.json` and keep the sizes current sit in the repository root. `add-superpsx-links.mjs` finds the matching SuperPSX page for each entry and fills in `links.superpsx`.
+The scripts that build `data/games.json` and keep it current sit in the repository root. `harvest-sources.mjs` walks all three public indexes — the pkgps4.click homepage listing, the DLPSGAME WordPress API (PS4 category), and the SuperPSX WordPress API (PS4 category) — linking new pages onto existing entries and creating entries for games no source in the catalog had yet. `add-superpsx-links.mjs` fills in `links.superpsx` for entries added by other sources. `fix-harvest-entries.mjs` decodes leftover HTML entities in titles and merges same-title duplicates across sources.
 
 SuperPSX pages come from the site's own WordPress index (`superpsx.com/wp-json/wp/v2/posts`, PS4 category). Matching is by title, alias, or slug; unmatched entries leave `links.superpsx` out and the game page shows SuperPSX as unavailable.
 

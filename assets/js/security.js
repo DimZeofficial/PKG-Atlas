@@ -1,6 +1,6 @@
 const CatalogURLs = {
   hosts: {
-    coverImage: ['images.igdb.com'],
+    coverImage: ['images.igdb.com', 'images.placeholders.dev'],
     pkgps4: ['www.pkgps4.click'],
     dlpsgame: ['dlpsgame.com'],
     superpsx: ['www.superpsx.com']
