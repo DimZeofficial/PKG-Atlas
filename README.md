@@ -61,15 +61,24 @@ Everything on the site comes from `data/games.json`, one object per game:
 | `password` | Archive password for the package |
 | `languages` | Array of languages |
 
-Cover art loads from images.igdb.com; entries found only on DLPSGAME or SuperPSX, which have no IGDB artwork, use an image placeholder instead. Entries link to any of the three source pages that carry the game — 2,711 on pkgps4.click, 6,729 on dlpsgame.com, and 2,587 on superpsx.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
+Cover art loads from images.igdb.com; entries found only on DLPSGAME or SuperPSX, which have no IGDB artwork, use an image placeholder instead. Entries link to any of the three source pages that carry the game — 2,804 on pkgps4.click, 6,853 on dlpsgame.com, and 2,732 on superpsx.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
 
 ## How it is built
 
 Static files with no build step and no dependencies: eight HTML pages, four stylesheets in `assets/css`, five scripts in `assets/js`, and the catalog as JSON. GitHub Pages serves the repository as it is, and no page loads an analytics or tracking script.
 
-The scripts that build `data/games.json` and keep it current sit in the repository root. `harvest-sources.mjs` walks all three public indexes — the pkgps4.click homepage listing, the DLPSGAME WordPress API (PS4 category), and the SuperPSX WordPress API (PS4 category) — linking new pages onto existing entries and creating entries for games no source in the catalog had yet. `add-superpsx-links.mjs` fills in `links.superpsx` for entries added by other sources. `fix-harvest-entries.mjs` decodes leftover HTML entities in titles and merges same-title duplicates across sources.
+The scripts that build `data/games.json` and keep it current sit in the repository root. `harvest-sources.mjs` walks all three public indexes — the pkgps4.click homepage listing, the DLPSGAME WordPress API (PS4 category), and the SuperPSX WordPress API (PS4 category) — linking new pages onto existing entries and creating entries for games no source in the catalog had yet. `match-source-links.mjs` fills missing links and repairs mismatched ones across all three sources using the cached source indexes. `source-match.mjs` holds the shared title matcher. `add-superpsx-links.mjs` fills in `links.superpsx` for entries added by other sources. `fix-harvest-entries.mjs` decodes leftover HTML entities in titles and merges same-title duplicates across sources.
 
-SuperPSX pages come from the site's own WordPress index (`superpsx.com/wp-json/wp/v2/posts`, PS4 category). Matching is by title, alias, or slug; unmatched entries leave `links.superpsx` out and the game page shows SuperPSX as unavailable.
+Source pages often use a different edition name or slug than the catalog: "Yakuza Kiwami 3 & Dark Ties" is published as "Yakuza Kiwami 3 and Dark Ties Deluxe Edition" with `-ps4-fpkg` / `-free-ps4-pkg` slugs, and games appear as Gold, Ultimate, Complete, Director's Cut, or Game of the Year editions. The matcher folds entities, accents, ampersands and roman numerals, strips trailing edition phrases and packaging suffixes, and links the page onto every matching catalog entry that still needs that source. Parenthetical release years stay significant so retro entries such as `Resident Evil 2 (1998)` never pick up a remake page. Matching never uses loose one-word aliases. Unmatched entries leave the source out and the game page shows it as unavailable.
+
+To refresh the cached source lists and relink the catalog:
+
+```bash
+node harvest-sources.mjs --refresh --apply   # fetch new source pages + create missing games
+node match-source-links.mjs --apply          # fill missing / repair mismatched source links
+node scripts/validate-games.mjs              # verify ids, titles, URLs
+node --test tests/security.test.cjs
+```
 
 ## Credit and scope
 

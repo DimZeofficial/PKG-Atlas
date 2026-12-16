@@ -15,6 +15,10 @@
 import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import vm from 'node:vm';
+import {
+  decodeStable, stripTags, postTitle, baseTitle, compactKey, cusaIds,
+  buildMatchIndex, addGameToIndex, matchExact, matchBase, slugBaseTitle
+} from './source-match.mjs';
 
 const args = process.argv.slice(2);
 const apply = args.includes('--apply');
@@ -45,7 +49,7 @@ const BROWSER_HEADERS = [
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const matchKey = t => compactKey(baseTitle(t || ''));
 const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-');
 
 function curl(url, timeoutMs = 30000) {
@@ -84,29 +88,6 @@ async function get(url, timeout = 30000) {
   }
   return { status: 0, text: '', headers: { get: () => null } };
 }
-
-function decodeHtml(s) {
-  return String(s ?? '')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#8217;|&#x2019;/gi, '\u2019')
-    .replace(/&#8211;|&#x2013;/gi, '-').replace(/&#8212;|&#x2014;/gi, '-')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
-    .replace(/&hellip;/g, '\u2026').replace(/&rsquo;/g, '\u2019').replace(/&lsquo;/g, '\u2018')
-    .replace(/&ldquo;/g, '\u201c').replace(/&rdquo;/g, '\u201d').replace(/&ndash;/g, '-')
-    .replace(/&mdash;/g, '-').replace(/&copy;/g, '\u00a9').replace(/&reg;/g, '\u00ae')
-    .replace(/&eacute;/g, '\u00e9').replace(/&egrave;/g, '\u00e8').replace(/&agrave;/g, '\u00e0')
-    .replace(/&ccedil;/g, '\u00e7').replace(/&uuml;/g, '\u00fc').replace(/&ouml;/g, '\u00f6')
-    .replace(/&auml;/g, '\u00e4').replace(/&ntilde;/g, '\u00f1').replace(/&iacute;/g, '\u00ed');
-}
-
-const stripTags = html => decodeHtml(String(html ?? '')
-  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-  .replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-
-const decodeStable = s => { let prev = String(s ?? ''); for (let i = 0; i < 3; i++) { const next = decodeHtml(prev); if (next === prev) break; prev = next; } return prev; };
-const cleanPostTitle = raw => decodeStable(String(raw || '').replace(/<[^>]+>/g, '')).replace(/\s+PS4\s*$/i, '').trim();
 
 // ---------------------------------------------------------------- source indexes
 
@@ -178,9 +159,9 @@ async function wpRows(source) {
 
 function parseDlpsgame(row) {
   const content = row.content?.rendered || '';
-  const ids = [...new Set([...content.matchAll(/CUSA\d{5}/g)].map(m => m[0]))];
+  const ids = cusaIds(row);
   const regions = {};
-  const decoded = content.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  const decoded = decodeStable(content);
   for (const m of decoded.matchAll(/(CUSA\d{5})\s*(?:-|\u2013|\u2014)?\s*(USA|EUR|JPN|ASIA|KOR|CHN|HK|TWN|AUS|RUS)\b/gi)) {
     regions[m[1]] = m[2].toUpperCase();
   }
@@ -192,7 +173,7 @@ function parseDlpsgame(row) {
   const genres = genreRaw.split(/\s{2,}|,/).map(g => g.trim()).filter(g => g.length > 2 && g.length < 40).slice(0, 6);
   // Description: the prose after the download/region block.
   let description = '';
-  const prose = content.split(/<[^>]+>/).map(x => decodeHtml(x).trim()).filter(Boolean);
+  const prose = content.split(/<[^>]+>/).map(x => decodeStable(x).trim()).filter(Boolean);
   const marker = prose.findIndex(x => /Đang giải mã|Download Link|Link Download/i.test(x));
   const start = marker >= 0 ? marker + 1 : 0;
   const body = prose.slice(start).filter(x => !/^(?:CUSA\d{5}|LINK|DOWNLOAD)/i.test(x) &&
@@ -210,7 +191,7 @@ function parseDlpsgame(row) {
 
 function parseSuperpsx(row) {
   const content = row.content?.rendered || '';
-  const ids = [...new Set([...content.matchAll(/CUSA\d{5}/g)].map(m => m[0]))];
+  const ids = cusaIds(row);
   const flat = stripTags(content);
   const sizeMatch = flat.match(/Size[\s:]*([\d.]+)\s?([GMK]B)/i);
   const size = sizeMatch ? `${sizeMatch[1]} ${sizeMatch[2].toUpperCase()}` : '';
@@ -245,36 +226,32 @@ function parsePkgps4Page(html, slug) {
 
 // ---------------------------------------------------------------- matching
 
-function slugCandidates(slug) {
-  const out = new Set([slug]);
-  for (const suf of ['-ps4-fpkg', '-ps4-pkg', '-ps4-iso', '-ps4', '-fpkg', '-ps4-download-free']) {
-    if (slug.endsWith(suf)) out.add(slug.slice(0, -suf.length));
-    else out.add(slug + suf);
-  }
-  for (const v of [...out]) out.add(v.replace(/-ps4-pkg-2$/, '-ps4-pkg'));
-  return [...out];
-}
-
 function buildIndex(games) {
-  const byTitle = new Map(), bySlug = new Map(), byId = new Map(), byUrl = new Map();
-  for (const g of games) {
-    for (const k of [g.title, ...(g.aliases || [])]) {
-      const n = norm(k);
-      if (n && !byTitle.has(n)) byTitle.set(n, g);
-    }
-    if (g.slug && !bySlug.has(g.slug)) bySlug.set(g.slug, g);
-    if (g.id && !byId.has(g.id)) byId.set(g.id, g);
-    for (const u of Object.values(g.links || {})) byUrl.set(u, g);
-  }
-  return { byTitle, bySlug, byId, byUrl };
+  const idx = buildMatchIndex(games);
+  const byUrl = new Map();
+  for (const g of games) for (const u of Object.values(g.links || {})) if (u && !byUrl.has(u)) byUrl.set(u, g);
+  return { ...idx, byUrl };
 }
 
-function findExisting(index, { title, slug, url }) {
-  if (url && index.byUrl.has(url)) return index.byUrl.get(url);
-  for (const c of slugCandidates(slug)) { const g = index.bySlug.get(c); if (g) return g; }
-  const t = norm(title);
-  if (t && index.byTitle.has(t)) return index.byTitle.get(t);
-  return null;
+// Returns every catalog entry this source page should link to, or [] when the
+// page is a genuinely new game. Uses the same edition-insensitive matching as
+// match-source-links.mjs and intentionally ignores loose short aliases.
+function findExisting(index, { title, slug, url, ids = [] }) {
+  if (url && index.byUrl.has(url)) return [index.byUrl.get(url)];
+  if (title) {
+    const exact = matchExact(index, title);
+    if (exact.length) return exact;
+    const base = matchBase(index, { title, ids });
+    if (base.length) return base;
+  }
+  if (slug) {
+    const sb = slugBaseTitle(slug);
+    const hits = index.bySlug.get(sb) || index.bySlug.get(compactKey(sb));
+    if (hits?.length) return hits;
+    const b = index.byBase.get(sb) || index.byCompact.get(compactKey(sb));
+    if (b?.length) return b;
+  }
+  return [];
 }
 
 // ---------------------------------------------------------------- main
@@ -284,12 +261,19 @@ async function main() {
   const db = JSON.parse(readFileSync(DB_FILE, 'utf8'));
   const games = db.games;
   const index = buildIndex(games);
-  const usedIds = new Set(games.map(g => g.id));
-  let nextPpsa = (() => {
-    const nums = games.map(g => Number((g.legacyId || g.id || '').match(/(\d{5})$/)?.[1] || 0));
-    return Math.max(0, ...nums) + 1;
-  })();
-  const newPpsa = () => `PPSA${String(nextPpsa++).padStart(5, '0')}`;
+  const usedIds = new Set();
+  for (const g of games) {
+    if (g.id) usedIds.add(g.id);
+    if (g.legacyId) usedIds.add(g.legacyId);
+  }
+  let nextPpsa = Math.max(0, ...[...usedIds]
+    .filter(id => /^PPSA\d{5}$/.test(id))
+    .map(id => Number(id.slice(4)))) + 1;
+  const newPpsa = () => {
+    let id;
+    do { id = `PPSA${String(nextPpsa++).padStart(5, '0')}`; } while (usedIds.has(id));
+    return id;
+  };
 
   const jobs = [];  // { source, title, slug, url, row? }
   const linkFixes = [];
@@ -300,10 +284,12 @@ async function main() {
     console.log(`pkgps4 listing: ${slugs.length} PS4 slugs`);
     for (const slug of slugs) {
       const url = `https://www.pkgps4.click/${slug}/`;
-      const existing = findExisting(index, { slug, url });
-      if (existing) {
-        if (!existing.links) existing.links = {};
-        if (!existing.links.pkgps4) { existing.links.pkgps4 = url; linkFixes.push([existing, 'pkgps4']); }
+      const matches = findExisting(index, { slug, url });
+      if (matches.length) {
+        for (const existing of matches) {
+          if (!existing.links) existing.links = {};
+          if (!existing.links.pkgps4) { existing.links.pkgps4 = url; linkFixes.push([existing, 'pkgps4']); }
+        }
         continue;
       }
       jobs.push({ source: 'pkgps4', slug, url, title: null });
@@ -316,12 +302,14 @@ async function main() {
     const rows = await wpRows(source);
     console.log(`${source} PS4 posts: ${rows.length}`);
     for (const row of rows) {
-      const title = cleanPostTitle(row.title?.rendered || '');
+      const title = postTitle(row.title?.rendered || '');
       const slug = row.slug;
-      const existing = findExisting(index, { title, slug, url: row.link });
-      if (existing) {
-        if (!existing.links) existing.links = {};
-        if (!existing.links[source]) { existing.links[source] = row.link; linkFixes.push([existing, source]); }
+      const matches = findExisting(index, { title, slug, url: row.link, ids: cusaIds(row) });
+      if (matches.length) {
+        for (const existing of matches) {
+          if (!existing.links) existing.links = {};
+          if (!existing.links[source]) { existing.links[source] = row.link; linkFixes.push([existing, source]); }
+        }
         continue;
       }
       jobs.push({ source, title, slug, url: row.link, row });
@@ -338,7 +326,7 @@ async function main() {
   });
   const unique = [];
   for (const job of ordered) {
-    const key = job.title ? norm(job.title) : '';
+    const key = job.title ? matchKey(job.title) : '';
     if (key) {
       if (seenTitle.has(key)) { job.mergeInto = seenTitle.get(key); continue; }
       seenTitle.set(key, job);
@@ -364,6 +352,16 @@ async function main() {
       languages = meta.languages;
       if (meta.cusa) ids = [meta.cusa];
       if (meta.region) regions[meta.cusa] = meta.region;
+      // Duplicate pkgps4 pages can carry a -2 slug suffix; once the real page
+      // title is known, link onto the existing catalog entry instead of adding.
+      const recheck = findExisting(index, { title, slug, url, ids });
+      if (recheck.length) {
+        for (const existing of recheck) {
+          if (!existing.links) existing.links = {};
+          if (!existing.links.pkgps4) { existing.links.pkgps4 = url; linkFixes.push([existing, 'pkgps4']); }
+        }
+        continue;
+      }
     } else if (job.source === 'dlpsgame') {
       const meta = parseDlpsgame(job.row);
       ids = meta.ids; regions = meta.regions; description = meta.description;
@@ -377,22 +375,7 @@ async function main() {
       if (meta.size) job.size = meta.size;
     }
 
-    // If this source's CUSA id belongs to a different catalog title, treat the
-    // page as another edition of that title and link instead of duplicating.
-    const idMatch = ids.find(id => {
-      const owner = index.byId.get(id);
-      return owner && owner !== job.owner;
-    });
-    if (idMatch) {
-      const owner = index.byId.get(idMatch);
-      if (owner) {
-        if (!owner.links) owner.links = {};
-        if (!owner.links[job.source]) owner.links[job.source] = url;
-        continue;
-      }
-    }
-
-    const id = ids[0] || newPpsa();
+    const id = ids.find(x => !usedIds.has(x)) || newPpsa();
     const region = Object.values(regions)[0] || (job.source === 'dlpsgame' ? 'USA' : 'Unknown');
     const entry = {
       id,
@@ -413,9 +396,8 @@ async function main() {
       links: { [job.source]: url }
     };
     added.push(entry);
-    index.byTitle.set(norm(title), entry);
-    index.bySlug.set(slug, entry);
-    for (const idxId of ids) if (!index.byId.has(idxId)) index.byId.set(idxId, entry);
+    addGameToIndex(index, entry);
+    for (const u of Object.values(entry.links || {})) index.byUrl.set(u, entry);
     usedIds.add(id);
 
     // Merge cross-source links from jobs that matched this title.
@@ -434,7 +416,7 @@ async function main() {
   const dedupe = () => {
     const byTitle = new Map();
     for (const g of added) {
-      const k = norm(g.title);
+      const k = matchKey(g.title);
       if (!byTitle.has(k)) { byTitle.set(k, [g]); continue; }
       byTitle.get(k).push(g);
     }

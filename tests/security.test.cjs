@@ -125,3 +125,60 @@ test('cards, details, and profile text cannot create markup from data', () => {
   assert.equal(preview.children[0].alt, game.title);
   assert.equal(preview.children[0].src, 'assets/avatars/GAME/hero.png');
 });
+
+
+test('source title matching folds editions, aliases and keeps years distinct', async () => {
+  const {
+    baseTitle, titleTokens, compactKey, buildMatchIndex, matchBase, matchExact
+  } = await import('../source-match.mjs');
+
+  assert.equal(baseTitle('Yakuza Kiwami 3 & Dark Ties Deluxe Edition'), 'yakuza kiwami 3 and dark ties');
+  assert.equal(baseTitle('Ghost of Tsushima Directors Cut'), 'ghost of tsushima');
+  assert.equal(baseTitle('Cities Skylines - PlayStation 4 Edition'), 'cities skylines');
+  assert.equal(baseTitle('Mafia 2 Definitive Edition'), 'mafia 2');
+  assert.equal(baseTitle('Darkest Dungeon Ancestral Edition'), 'darkest dungeon');
+  assert.equal(baseTitle('Persona 5 Tactica Digital Deluxe'), 'persona 5 tactica');
+  assert.equal(baseTitle('LEGO NINJAGO Movie Video Game'), 'lego ninjago movie video game');
+  assert.deepEqual(titleTokens('God of War Ragnarök'), ['god', 'of', 'war', 'ragnarok']);
+  assert.equal(baseTitle('ABZÛ'), 'abzu');
+  assert.equal(baseTitle('Cat Quest III'), baseTitle('Cat Quest 3'));
+  assert.equal(baseTitle('Romance of The Three Kingdoms XIII'), baseTitle('Romance of the Three Kingdoms 13'));
+  assert.equal(
+    compactKey(baseTitle('Dungeons of The Hinterberg')),
+    compactKey(baseTitle('Dungeons of Hinterberg'))
+  );
+
+  const index = buildMatchIndex([
+    { id: 'CUSA00001', title: 'Resident Evil 2', slug: 'resident-evil-2' },
+    { id: 'CUSA00002', title: 'Resident Evil 2 (1998)', slug: 'resident-evil-2-1998' },
+    { id: 'CUSA00003', title: 'DOOM', slug: 'doom' },
+    { id: 'CUSA00004', title: 'DOOM (1993)', slug: 'doom-1993' },
+    { id: 'CUSA00010', title: 'Yakuza Kiwami 3 & Dark Ties', slug: 'yakuza-kiwami-3-dark-ties' },
+    { id: 'PPSA00011', title: 'Yakuza Kiwami 3 & Dark Ties Deluxe Edition', slug: 'yakuza-kiwami-3-deluxe' },
+    { id: 'PPSA00020', title: 'R-Type Final 3 Evolved', slug: 'r-type-final-3-evolved' },
+    { id: 'CUSA00021', title: 'XIII', slug: 'xiii' },
+    { id: 'CUSA00022', title: 'The Persistence', slug: 'the-persistence' },
+    { id: 'CUSA00023', title: 'One Punch Man A Hero Nobody Knows AS', slug: 'one-punch-man-as' },
+    { id: 'CUSA00024', title: 'Resonance of Fate 4K HD Edition', slug: 'resonance-of-fate' },
+    { id: 'CUSA00025', title: 'God of War', slug: 'god-of-war' },
+    { id: 'CUSA00026', title: 'God of War Ragnarök', slug: 'god-of-war-ragnarok' }
+  ]);
+  const ids = title => matchBase(index, { title }).map(g => g.id).sort();
+  const first = title => matchBase(index, { title })[0]?.id;
+
+  assert.deepEqual(ids('Resident Evil 2'), ['CUSA00001']);
+  assert.deepEqual(ids('Resident Evil 2 (1998)'), ['CUSA00002']);
+  assert.deepEqual(ids('Resident Evil 2 Deluxe Edition'), ['CUSA00001']);
+  assert.deepEqual(ids('DOOM'), ['CUSA00003']);
+  assert.deepEqual(ids('DOOM (1993)'), ['CUSA00004']);
+  assert.deepEqual(ids('DOOM (2016)'), ['CUSA00003']);
+  assert.deepEqual(ids('Yakuza Kiwami 3 and Dark Ties Deluxe Edition'), ['CUSA00010', 'PPSA00011']);
+  assert.equal(matchExact(index, 'Yakuza Kiwami 3 and Dark Ties Deluxe Edition').length, 1);
+  assert.equal(first('R Type Final 3'), 'PPSA00020');
+  assert.equal(first('XIII Remake'), 'CUSA00021');
+  assert.equal(first('The Persistence VR'), 'CUSA00022');
+  assert.equal(first('One Punch Man A Hero Nobody Knows'), 'CUSA00023');
+  assert.equal(first('End of Eternity 4K HD Edtion'), 'CUSA00024');
+  assert.equal(first('God of War 2018'), 'CUSA00025');
+  assert.equal(first('God of War Ragnarok'), 'CUSA00026');
+});

@@ -8,6 +8,7 @@
 //   node add-superpsx-links.mjs --refresh        # rebuild the slug index from the WP API
 
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
+import { baseTitle, compactKey, postTitle, slugBaseTitle, titleTokens } from './source-match.mjs';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -22,7 +23,6 @@ const SLUG_FILE = 'data/superpsx-slugs.json';
 const API = 'https://www.superpsx.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36';
 
-const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function getText(url) {
@@ -68,45 +68,50 @@ async function fetchSlugIndex() {
   return map;
 }
 
-const cleanTitle = s => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#8217;/g, '\u2019')
-  .replace(/&ndash;/g, '-').replace(/&mdash;/g, '-').replace(/<[^>]+>/g, '').trim();
-
-const titleFromPost = raw => cleanTitle(raw).replace(/\s+PS4\s*$/i, '').trim();
-
 function slugCandidates(g) {
-  const out = new Set([g.slug]);
-  for (const suffix of ['-ps4-fpkg', '-ps4-pkg', '-ps4-iso', '-ps4', '-fpkg']) out.add(g.slug + suffix);
+  const out = new Set();
+  if (g.slug) out.add(g.slug);
   for (const u of Object.values(g.links || {})) {
     try {
       const v = new URL(u).pathname.replace(/^\/+|\/+$/g, '');
-      if (v) { out.add(v); for (const suffix of ['-ps4-fpkg', '-ps4-pkg']) out.add(v + suffix); }
+      if (v) out.add(v);
     } catch { /* ignore */ }
   }
   return [...out];
 }
 
-async function findForGame(g, byTitle, bySlug) {
-  // 1. Direct title/alias match against the SuperPSX slug index.
-  for (const k of [g.title, ...(g.aliases || [])]) {
-    const hit = byTitle.get(norm(k));
-    if (hit) return hit;
-  }
+function addTo(map, key, entry) {
+  if (!key) return;
+  if (!map.has(key)) map.set(key, entry);
+}
 
-  // 2. Slug match: the catalog slug, or the slug used by the other sources.
+async function findForGame(g, byExactTitle, byBaseTitle, bySlug) {
+  // 1. Exact folded title match against the SuperPSX index.
+  const exact = byExactTitle.get(titleTokens(g.title).join(' '));
+  if (exact) return exact;
+
+  // 2. Edition-insensitive base title match (Deluxe/Gold/Directors Cut/...).
+  const base = byBaseTitle.get(baseTitle(g.title));
+  if (base) return base;
+
+  // 3. Slug match: the catalog slug, or the slug used by the other sources.
   for (const s of slugCandidates(g)) {
-    const hit = bySlug.get(norm(s));
+    const sb = slugBaseTitle(s);
+    const hit = bySlug.get(sb) || bySlug.get(compactKey(sb));
     if (hit) return hit;
   }
 
-  // 3. WordPress search, restricted to category 46 (PS4 games).
-  const found = await getJSON(`${API}/wp-json/wp/v2/posts?search=${encodeURIComponent(cleanTitle(g.title))}&categories=46&per_page=10&_fields=link,title,slug`);
+  // 4. WordPress search fallback, restricted to category 46 (PS4 games) and
+  //    confirmed by exact or base title so loose aliases cannot match.
+  const found = await getJSON(`${API}/wp-json/wp/v2/posts?search=${encodeURIComponent(g.title)}&categories=46&per_page=10&_fields=link,title,slug`);
   if (Array.isArray(found)) {
+    const gExact = titleTokens(g.title).join(' ');
+    const gBase = baseTitle(g.title);
     for (const row of found) {
-      const t = norm(titleFromPost(row.title.rendered));
-      if (t === norm(g.title) || (g.aliases || []).some(a => norm(a) === t))
+      const t = postTitle(row.title.rendered);
+      if (titleTokens(t).join(' ') === gExact || baseTitle(t) === gBase) {
         return { link: row.link, title: row.title.rendered, slug: row.slug };
+      }
     }
   }
   return null;
@@ -124,14 +129,17 @@ async function main() {
     slugIndex = JSON.parse(readFileSync(SLUG_FILE, 'utf8'));
   }
 
-  const byTitle = new Map();
+  const byExactTitle = new Map();
+  const byBaseTitle = new Map();
   const bySlug = new Map();
   for (const [slug, rawTitle] of Object.entries(slugIndex)) {
     const entry = { link: `${API}/${slug}/`, title: rawTitle, slug };
-    const t = norm(titleFromPost(rawTitle));
-    if (t && !byTitle.has(t)) byTitle.set(t, entry);
-    const s = norm(slug);
-    if (s && !bySlug.has(s)) bySlug.set(s, entry);
+    const t = postTitle(rawTitle);
+    addTo(byExactTitle, titleTokens(t).join(' '), entry);
+    addTo(byBaseTitle, baseTitle(t), entry);
+    const sb = slugBaseTitle(slug);
+    addTo(bySlug, sb, entry);
+    addTo(bySlug, compactKey(sb), entry);
   }
 
   const todo = games.filter(g => force || !g.links?.superpsx).slice(0, limit === Infinity ? undefined : limit);
@@ -144,7 +152,7 @@ async function main() {
       const i = index++;
       if (i >= todo.length) return;
       const g = todo[i];
-      const post = await findForGame(g, byTitle, bySlug);
+      const post = await findForGame(g, byExactTitle, byBaseTitle, bySlug);
       if (!post) { skipped++; continue; }
       // Confirm the page still resolves before writing a link.
       const page = await getText(post.link);
