@@ -9,6 +9,11 @@ test('catalog URLs allow only HTTPS on the exact host for each field', () => {
   assert.equal(CatalogURLs.valid('https://images.igdb.com/igdb/image/upload/t_cover_big/x.jpg', 'coverImage'), true);
   assert.equal(CatalogURLs.valid('https://images.placeholders.dev/?width=300&height=400&text=PS4+PKG', 'coverImage'), true);
   assert.equal(CatalogURLs.valid('https://images.placeholders.dev.evil.test/x', 'coverImage'), false);
+  assert.equal(CatalogURLs.valid('assets/covers/cover-0001-game.webp', 'coverImage'), true);
+  assert.equal(CatalogURLs.valid('assets/covers/..%2Fsecret.jpg', 'coverImage'), false);
+  assert.equal(CatalogURLs.valid('assets/covers/../secret.jpg', 'coverImage'), false);
+  assert.equal(CatalogURLs.valid('assets/covers/game.svg', 'coverImage'), false);
+  assert.equal(CatalogURLs.valid('assets/covers/game.jpg', 'dlpsgame'), false);
   assert.equal(CatalogURLs.valid('https://www.pkgps4.click/game/', 'pkgps4'), true);
   assert.equal(CatalogURLs.valid('https://dlpsgame.com/game/', 'dlpsgame'), true);
   assert.equal(CatalogURLs.valid('https://www.superpsx.com/game-ps4/', 'superpsx'), true);

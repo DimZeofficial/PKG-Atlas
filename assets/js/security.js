@@ -7,6 +7,8 @@ const CatalogURLs = {
   },
   valid(value, field) {
     if (typeof value !== 'string' || !value || /[\s\\<>"'`]/.test(value)) return false;
+    if (field === 'coverImage' && !value.includes('..') &&
+      /^assets\/covers\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:jpg|jpeg|png|webp)$/.test(value)) return true;
     try {
       const url = new URL(value);
       return url.protocol === 'https:' && url.port === '' &&

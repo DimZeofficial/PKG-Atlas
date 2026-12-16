@@ -61,7 +61,7 @@ Everything on the site comes from `data/games.json`, one object per game:
 | `password` | Archive password for the package |
 | `languages` | Array of languages |
 
-Cover art loads from images.igdb.com; entries found only on DLPSGAME or SuperPSX, which have no IGDB artwork, use an image placeholder instead. Entries link to any of the three source pages that carry the game — 2,804 on pkgps4.click, 6,853 on dlpsgame.com, and 2,732 on superpsx.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
+Cover art loads from IGDB when a matching cover exists. Remaining games use cover thumbnails cached from their DLPSGAME or SuperPSX source pages under `assets/covers/`; only entries with neither an IGDB match nor a source thumbnail use an image placeholder. Entries link to any of the three source pages that carry the game — 2,804 on pkgps4.click, 6,853 on dlpsgame.com, and 2,732 on superpsx.com. Where a source has no page for a game, the game page says so instead of offering a dead link.
 
 ## How it is built
 
@@ -82,4 +82,4 @@ node --test tests/security.test.cjs
 
 ## Credit and scope
 
-The package links, archive passwords, and firmware notes belong to the sites that publish them. This repository indexes those pages and hosts no game packages. Cover art comes from IGDB, and game titles and artwork belong to their respective owners. Nothing here is connected to Sony.
+The package links, archive passwords, and firmware notes belong to the sites that publish them. This repository indexes those pages and hosts no game packages. Cover art comes from IGDB, with fallback thumbnails from DLPSGAME and SuperPSX source pages; game titles and artwork belong to their respective owners. Nothing here is connected to Sony.
