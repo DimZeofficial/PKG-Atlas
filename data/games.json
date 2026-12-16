@@ -248126,7 +248126,7 @@
       "genre": [],
       "region": "USA",
       "firmware": "5.50",
-      "coverImage": "https://images.placeholders.dev/?width=300&height=400&text=PS4+PKG&bgColor=%231a2332&textColor=%2394a3b8",
+      "coverImage": "assets/covers/playstation-vr-demo-disc-3-ps4-pkg.jpg",
       "size": {
         "game": "",
         "update": "",
@@ -248359,7 +248359,7 @@
       "genre": [],
       "region": "EUR",
       "firmware": "5.05, 11",
-      "coverImage": "https://images.placeholders.dev/?width=300&height=400&text=PS4+PKG&bgColor=%231a2332&textColor=%2394a3b8",
+      "coverImage": "assets/covers/crazy-chicken-traps-and-treasure-2-ps4-pkg.jpg",
       "size": {
         "game": "",
         "update": "",
