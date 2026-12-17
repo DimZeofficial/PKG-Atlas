@@ -63,7 +63,7 @@ const UI = {
     return CatalogURLs.valid(value, field) ? value : '';
   },
   displaySize(value) {
-    return value === '15 GB' ? 'Size unknown' : (value || '');
+    return !value || value === 'Unknown' || value === '15 GB' ? 'Size unknown' : value;
   },
 
   /**

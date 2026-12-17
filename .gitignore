@@ -10,3 +10,6 @@ docs/
 chat-export*.json
 codex-handoff.json
 .cache-harvest/
+
+# Size scrape cache
+.cache-sizes/

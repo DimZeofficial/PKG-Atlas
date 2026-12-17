@@ -57,7 +57,7 @@ class GameDatabase {
    * Return whether a size is the catalog's legacy unknown-size placeholder.
    */
   isPlaceholderSize(s) {
-    return s === '15 GB';
+    return !s || s === 'Unknown' || s === '15 GB';
   }
 
   /**

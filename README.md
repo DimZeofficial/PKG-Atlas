@@ -1,6 +1,6 @@
 # PKG Atlas
 
-Browse PS4 PKG packages: 6,991 entries pulled from PKGPS4, DLPSGAME, and SuperPSX, with cover art, developer, release date, firmware note, download size, and links to every source page that publishes the file.
+Browse PS4 PKG packages: 6,990 entries pulled from PKGPS4, DLPSGAME, and SuperPSX, with cover art, developer, release date, firmware note, download size, and links to every source page that publishes the file.
 
 [Open the live site](https://dimzeofficial.github.io/PKG-Atlas/)
 
@@ -18,7 +18,7 @@ The search page carries the whole catalog and the controls to cut it down:
 
 Firmware notes are not normalized, so "5.xx and higher" sits next to "Works on 10.xx and higher". The sidebar filter matches on the version number inside the note, so read a hit as a rough match and open the game page before downloading.
 
-A size of 15 GB is a placeholder rather than a measurement. It marks the entries whose real size is not known yet, and the size filter has a switch to hide them.
+Sizes come from the source pages themselves: PKGPS4 prints the exact PKG size per region and update, and SuperPSX reports a rounded size for the rest. Entries neither source measures are marked `Unknown` and the UI shows them as "Size unknown"; the size filter has a switch to hide them.
 
 Every filter you set ends up in the address bar, so a filtered list can be bookmarked or sent to someone and it opens for them with the same results.
 
@@ -76,9 +76,12 @@ To refresh the cached source lists and relink the catalog:
 ```bash
 node harvest-sources.mjs --refresh --apply   # fetch new source pages + create missing games
 node match-source-links.mjs --apply          # fill missing / repair mismatched source links
+node fetch-sizes.mjs --workers=6             # fill sizes that are still Unknown from PKGPS4 + SuperPSX
 node scripts/validate-games.mjs              # verify ids, titles, URLs
 node --test tests/security.test.cjs
 ```
+
+`fetch-sizes.mjs` caches the fetched pages in `.cache-sizes/` so a parser change can be re-run offline; `--force` re-scrapes every entry and `--source=superpsx` restricts it to one source.
 
 ## Credit and scope
 

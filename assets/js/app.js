@@ -405,8 +405,8 @@ const LS = {
         counts[status]++;
         const sizeStr = g.size && g.size.game;
         const gb = db.parseSizeToGB(sizeStr);
-        // "15 GB" is the placeholder written when the real size is not known
-        if (!isNaN(gb) && sizeStr !== '15 GB') totalGB += gb;
+        // Count a size only when it is a real measurement.
+        if (!isNaN(gb) && !db.isPlaceholderSize(sizeStr)) totalGB += gb;
         else unknownSize++;
       });
 

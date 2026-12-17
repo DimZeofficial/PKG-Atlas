@@ -31,6 +31,15 @@ gameKeys.add(gameKey);
     if (!CatalogURLs.valid(url, field))
       errors.push(`${where}: invalid ${field} source URL`);
   }
+
+  if (!game.size || typeof game.size !== 'object')
+    errors.push(`${where}: missing size object`);
+  else for (const field of ['game', 'update', 'dlc']) {
+    const value = game.size[field];
+    if (typeof value !== 'string' || (value !== '' && value !== 'Unknown' &&
+        !/^\d+(?:\.\d+)? (?:GB|MB)$/.test(value)))
+      errors.push(`${where}: invalid size.${field} ${JSON.stringify(value)}`);
+  }
 }
 
 if (errors.length) {
