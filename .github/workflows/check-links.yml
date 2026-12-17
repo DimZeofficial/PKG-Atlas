@@ -1,0 +1,38 @@
+name: Check download links
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum links to check this run (0 = unchecked only, no cap)
+        required: false
+        default: '500'
+
+permissions:
+  contents: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Check a batch of mirrors
+        run: node scripts/check-links.mjs --limit=${{ github.event.inputs.limit || '500' }}
+        # The checker writes Unchecked for anything blocked, timed out, or
+        # ambiguous; a non-zero exit only means the run itself failed.
+      - name: Validate catalog and tests
+        run: |
+          node scripts/validate-games.mjs
+          node --test tests/security.test.cjs tests/link-health.test.cjs
+      - name: Commit status updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/links-status.json
+          git diff --cached --quiet || git commit -m "chore: update download link status"
+          git pull --rebase --autostash
+          git push

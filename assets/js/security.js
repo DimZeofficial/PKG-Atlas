@@ -5,6 +5,40 @@ const CatalogURLs = {
     dlpsgame: ['dlpsgame.com'],
     superpsx: ['www.superpsx.com']
   },
+  // Third-party file hosts that package links point to. Keyed by the host part
+  // of the URL; a link's provider element is validated by its own hostname, so
+  // every new provider needs a row here before a game may carry it.
+  mirrorHosts: {
+    '1fichier.com': '1fichier',
+    'filecrypt.cc': 'FileCrypt',
+    'filecrypt.co': 'FileCrypt',
+    'akirabox.com': 'AkiraBox',
+    'akirabox.to': 'AkiraBox',
+    'www.mediafire.com': 'MediaFire',
+    'mediafire.com': 'MediaFire',
+    'vikingfile.com': 'VikingFile',
+    'rootz.so': 'Rootz',
+    'www.rootz.so': 'Rootz',
+    'mega.nz': 'MEGA',
+    'mega.io': 'MEGA',
+    'terabox.com': 'TeraBox',
+    'www.terabox.com': 'TeraBox',
+    'pixeldrain.com': 'Pixeldrain',
+    'gofile.io': 'Gofile',
+    'drive.google.com': 'Google Drive',
+    'qiwi.gg': 'Qiwi',
+    'ranoz.gg': 'Ranoz',
+    'buzzheavier.com': 'BuzzHeavier',
+    'uptobox.com': 'Uptobox',
+    'datanodes.to': 'Datanodes',
+    'filekeeper.net': 'FileKeeper'
+  },
+  // Current redirect targets for hosts that moved domains. Links keep their
+  // original host; the checker follows the redirect and records the target.
+  redirectHosts: {
+    'vik1ngf1le.online': 'VikingFile'
+  },
+  mirrorStatuses: ['Unchecked', 'Working', 'Broken', 'Redirected'],
   valid(value, field) {
     if (typeof value !== 'string' || !value || /[\s\\<>"'`]/.test(value)) return false;
     if (field === 'coverImage' && !value.includes('..') &&
@@ -14,6 +48,37 @@ const CatalogURLs = {
       return url.protocol === 'https:' && url.port === '' &&
         !url.username && !url.password && !url.hash &&
         (this.hosts[field] || []).includes(url.hostname) &&
+        url.href === value;
+    } catch {
+      return false;
+    }
+  },
+  validMirrorUrl(value) {
+    if (typeof value !== 'string' || !value || /[\s\\<>`]/.test(value)) return false;
+    try {
+      const url = new URL(value);
+      // MEGA's share links carry the decryption key in the fragment (#...),
+      // and file names in MediaFire links contain apostrophes. Both are part
+      // of the published URL, not an injection surface.
+      return url.protocol === 'https:' && url.port === '' &&
+        !url.username && !url.password &&
+        Object.prototype.hasOwnProperty.call(this.mirrorHosts, url.hostname) &&
+        url.href === value;
+    } catch {
+      return false;
+    }
+  },
+  mirrorProviderFor(value) {
+    if (!this.validMirrorUrl(value)) return null;
+    return this.mirrorHosts[new URL(value).hostname] || null;
+  },
+  validRedirectTarget(value) {
+    if (typeof value !== 'string' || !value || /[\s\\<>`]/.test(value)) return false;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && url.port === '' &&
+        !url.username && !url.password &&
+        Object.prototype.hasOwnProperty.call(this.redirectHosts, url.hostname) &&
         url.href === value;
     } catch {
       return false;

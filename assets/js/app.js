@@ -32,6 +32,7 @@ const LS = {
 
   // 1. Initialize Database
   const db = new GameDatabase();
+  window.db = db;
   await db.load();
 
   // Old saves were keyed with generated ids (PPSA00003); move them onto the real title IDs
@@ -249,6 +250,10 @@ const LS = {
         </div>
       `;
       gameDetailContainer.appendChild(UI.buildDetailElement(game));
+      const detailMirrors = gameDetailContainer.querySelector(`.download-mirrors`);
+      if (detailMirrors) {
+        UI.renderMirrorLinks(detailMirrors, game.id, db.getPackageLinks(game.id), db.getSharedLinkIndex());
+      }
 
       // Wishlist toggle listener on dedicated page
       const wishlistBtn = gameDetailContainer.querySelector('.modal-wishlist-toggle');

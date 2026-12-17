@@ -62,6 +62,14 @@ const UI = {
   source(value, field) {
     return CatalogURLs.valid(value, field) ? value : '';
   },
+  mirror(value) {
+    if (typeof CatalogURLs.validMirrorUrl !== 'function' || !CatalogURLs.validMirrorUrl(value)) return '';
+    return value;
+  },
+  mirrorProvider(value) {
+    if (typeof CatalogURLs.mirrorProviderFor !== 'function') return '';
+    return CatalogURLs.mirrorProviderFor(value) || '';
+  },
   displaySize(value) {
     return !value || value === 'Unknown' || value === '15 GB' ? 'Size unknown' : value;
   },
@@ -202,6 +210,10 @@ const UI = {
     modal.querySelector('.modal__title').textContent = game.title;
     const bodyEl = modal.querySelector('.modal__body');
     bodyEl.replaceChildren(this.buildDetailElement(game));
+    const modalMirrors = bodyEl.querySelector(`.download-mirrors`);
+    if (modalMirrors && typeof window !== "undefined" && window.db) {
+      this.renderMirrorLinks(modalMirrors, game.id, window.db.getPackageLinks(game.id), window.db.getSharedLinkIndex());
+    }
     modal.classList.add('modal--active');
 
     // Attach wishlist button listener inside modal
@@ -357,7 +369,17 @@ const UI = {
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
+        <div class="download-mirrors" data-downloads-for="${this.attribute(game.id)}">
+          <div class="download-mirrors__header">
+            <h4>Package Mirrors</h4>
+            <span class="download-mirrors__note">Third-party hosts. External links open in a new tab. PKG Atlas hosts no files.</span>
+          </div>
+          <div class="download-mirrors__summary" data-link-summary></div>
+          <div class="download-mirrors__list" data-link-list></div>
+          <div class="download-mirrors__empty">No mirror links recorded for this entry yet.</div>
+        </div>
       </div>
+
 
       <div class="detail__info" style="opacity:1 !important; transform:none !important;">
         <h3>Game Information</h3>
@@ -374,6 +396,131 @@ const UI = {
       </div>
     `;
     return detail.content;
+  },
+
+  /**
+   * Render third-party mirror links for a game detail view.
+   * Links are validated through CatalogURLs (host allowlist) before rendering.
+   * Status comes from LinkHealth, which merges data/links-status.json with
+   * localStorage overrides (manual recheck / broken report).
+   */
+  renderMirrorLinks(container, gameId, links, sharedLinks) {
+    if (!container) return;
+    const list = container.querySelector('[data-link-list]');
+    const summary = container.querySelector('[data-link-summary]');
+    const empty = container.querySelector('.download-mirrors__empty');
+    if (!list) return;
+
+    const valid = [];
+    for (const link of Array.isArray(links) ? links : []) {
+      const url = this.mirror(link?.url);
+      if (!url) continue;
+      valid.push({ ...link, url });
+    }
+
+    if (!valid.length) {
+      list.hidden = true;
+      if (summary) summary.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    list.hidden = false;
+
+    const rows = [];
+    const resolved = [];
+    for (const link of valid) {
+      const health = typeof LinkHealth !== 'undefined' && LinkHealth
+        ? LinkHealth.statusFor(link.url, sharedLinks)
+        : { status: 'Unchecked', lastChecked: null, reason: null, redirectedTo: null };
+      resolved.push(health);
+      const provider = this.text(link.provider || this.mirrorProvider(link.url) || 'Mirror');
+      const status = health.status;
+      const statusClass = typeof LinkHealth !== 'undefined' && LinkHealth
+        ? LinkHealth.statusClass(status) : 'link-status--unchecked';
+      const dateText = typeof LinkHealth !== 'undefined' && LinkHealth
+        ? LinkHealth.formatDate(health.lastChecked) : 'Never checked';
+      const kind = link.kind && link.kind !== 'Game' ? ` · ${this.text(link.kind)}` : '';
+      const part = Number.isInteger(link.part) ? ` · Part ${link.part}` : '';
+      const redirect = health.redirectedTo &&
+        ((CatalogURLs.validRedirectTarget && CatalogURLs.validRedirectTarget(health.redirectedTo)) ||
+         this.mirror(health.redirectedTo))
+        ? ` <span class="download-mirror__redirect">→ ${this.text(new URL(health.redirectedTo).hostname)}</span>` : '';
+      const reason = health.reason ? `<span class="download-mirror__reason">${this.text(health.reason)}</span>` : '';
+      rows.push(`
+        <li class="download-mirror" data-link-url="${this.attribute(link.url)}">
+          <div class="download-mirror__main">
+            <span class="download-mirror__provider">${provider}${kind}${part}</span>
+            <span class="download-mirror__status ${statusClass}" data-link-status>${this.text(status)}</span>${redirect}
+            <span class="download-mirror__date" data-link-date>${this.text(dateText)}</span>
+            ${reason}
+          </div>
+          <div class="download-mirror__actions">
+            <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">Open Mirror ↗ <span class="download-mirror__external" aria-hidden="true">↗</span></a>
+            <button type="button" class="btn btn--ghost btn--sm" data-recheck>Recheck</button>
+            <button type="button" class="btn btn--ghost btn--sm btn--danger-ghost" data-report>Report broken</button>
+          </div>
+        </li>
+      `);
+    }
+    list.innerHTML = rows.join('');
+
+    if (summary) {
+      const counts = typeof LinkHealth !== 'undefined' && LinkHealth
+        ? LinkHealth.summarize(resolved) : null;
+      if (counts) {
+        summary.hidden = false;
+        summary.textContent = `${valid.length} link${valid.length === 1 ? '' : 's'} · ` +
+          `${counts.Working} working · ${counts.Broken} broken · ` +
+          `${counts.Redirected} redirected · ${counts.Unchecked} unchecked`;
+      } else {
+        summary.hidden = true;
+      }
+    }
+
+    list.querySelectorAll('[data-recheck]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.download-mirror');
+        const url = row?.dataset.linkUrl;
+        if (!url || typeof LinkHealth === 'undefined') return;
+        const record = LinkHealth.requestRecheck(url, sharedLinks);
+        this.updateMirrorRow(row, url, sharedLinks);
+        if (typeof this.showToast === 'function') this.showToast(
+          record.confirmed
+            ? 'Recheck recorded. Last verified result is shown.'
+            : 'Recheck requested. The automated checker will verify this link on its next run.'
+        );
+      });
+    });
+
+    list.querySelectorAll('[data-report]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.download-mirror');
+        const url = row?.dataset.linkUrl;
+        if (!url || typeof LinkHealth === 'undefined') return;
+        LinkHealth.reportBroken(url, sharedLinks);
+        this.updateMirrorRow(row, url, sharedLinks);
+        if (typeof this.showToast === 'function') this.showToast('Broken link reported. It will be verified automatically.');
+      });
+    });
+  },
+
+  /** Refresh the visible status cell of one mirror row from LinkHealth. */
+  updateMirrorRow(row, url, sharedLinks) {
+    if (!row || typeof LinkHealth === 'undefined') return;
+    const health = LinkHealth.statusFor(url, sharedLinks);
+    const statusEl = row.querySelector('[data-link-status]');
+    const dateEl = row.querySelector('[data-link-date]');
+    const reasonEl = row.querySelector('.download-mirror__reason');
+    if (statusEl) {
+      statusEl.textContent = health.status;
+      statusEl.className = `download-mirror__status ${LinkHealth.statusClass(health.status)}`;
+    }
+    if (dateEl) dateEl.textContent = LinkHealth.formatDate(health.lastChecked);
+    if (reasonEl) {
+      if (health.reason) reasonEl.textContent = health.reason;
+      else reasonEl.remove();
+    }
   },
 
   /**

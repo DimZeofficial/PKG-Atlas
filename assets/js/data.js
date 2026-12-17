@@ -44,6 +44,9 @@ class GameDatabase {
       const data = await response.json();
       this.games = data.games || [];
       this.filteredGames = [...this.games];
+      this.packageLinks = {};
+      this.linkStatus = { games: {} };
+      await this.loadLinkData(basePath);
       return this;
     } catch (error) {
       console.error('Error loading game database:', error);
@@ -51,6 +54,47 @@ class GameDatabase {
       this.filteredGames = [];
       return this;
     }
+  }
+
+  /**
+   * Load the optional mirror-link catalog and shared link-status data.
+   * Both files are enhancements: a missing or broken one must not stop the
+   * game catalog from loading.
+   */
+  async loadLinkData(basePath) {
+    const get = async name => {
+      for (const url of [`${basePath}/data/${name}`, `data/${name}`]) {
+        try {
+          const res = await fetch(url);
+          if (res && res.ok) return await res.json();
+        } catch { /* try next path */ }
+      }
+      return null;
+    };
+    const [links, status] = await Promise.all([
+      get('package-links.json'),
+      get('links-status.json')
+    ]);
+    this.packageLinks = links?.games || {};
+    this.linkStatus = status && typeof status === 'object' ? status : { games: {} };
+  }
+
+  /** Return the discovered mirror links for one game id. */
+  getPackageLinks(gameId) {
+    return this.packageLinks?.[gameId]?.links || [];
+  }
+
+  /** Flat URL -> status lookup built from data/links-status.json. */
+  getSharedLinkIndex() {
+    if (this._sharedLinkIndex) return this._sharedLinkIndex;
+    const index = {};
+    for (const record of Object.values(this.linkStatus?.games || {})) {
+      for (const [url, info] of Object.entries(record?.links || {})) {
+        index[url] = { ...info, confirmed: true };
+      }
+    }
+    this._sharedLinkIndex = index;
+    return index;
   }
 
   /**

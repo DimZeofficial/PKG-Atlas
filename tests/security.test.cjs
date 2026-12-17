@@ -104,7 +104,8 @@ test('cards, details, and profile text cannot create markup from data', () => {
   const sandbox = {
     document: { createElement: element, addEventListener() {} },
     localStorage: { getItem() { return null; } },
-    CatalogURLs, safeAvatarPath, validateBackup, URL, window: {}
+    CatalogURLs, safeAvatarPath, validateBackup, URL, window: {},
+    LinkHealth: require('../assets/js/link-health.js').LinkHealth
   };
   vm.runInNewContext(readFileSync('assets/js/ui.js', 'utf8') + '\nglobalThis.testUI = UI;', sandbox);
   const game = {
@@ -129,6 +130,51 @@ test('cards, details, and profile text cannot create markup from data', () => {
   sandbox.testUI.updateBigAvatarPreview(preview, 'assets/avatars/GAME/hero.png', game.title);
   assert.equal(preview.children[0].alt, game.title);
   assert.equal(preview.children[0].src, 'assets/avatars/GAME/hero.png');
+});
+
+test('mirror link rows validate URLs and escape provider and reason text', () => {
+  const list = { innerHTML: '', hidden: false, querySelectorAll() { return []; }, querySelector() { return null; } };
+  const summary = { textContent: '', hidden: true };
+  const empty = { hidden: false };
+  const container = {
+    querySelector(selector) {
+      if (selector === '[data-link-list]') return list;
+      if (selector === '[data-link-summary]') return summary;
+      if (selector === '.download-mirrors__empty') return empty;
+      return null;
+    }
+  };
+  const encode = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const sandbox = {
+    document: {
+      createElement: () => ({
+        set textContent(value) { this.innerHTML = encode(value); },
+        setAttribute(name, value) { this[name] = value; },
+        get outerHTML() { return `<span data-value="${encode(this['data-value'] ?? '')}"></span>`; }
+      }),
+      addEventListener() {}
+    },
+    localStorage: { getItem() { return null; } },
+    CatalogURLs, URL, window: {},
+    LinkHealth: require('../assets/js/link-health.js').LinkHealth
+  };
+  vm.runInNewContext(readFileSync('assets/js/ui.js', 'utf8') + '\nglobalThis.testUI = UI;', sandbox);
+  sandbox.testUI.renderMirrorLinks(container, 'CUSA12345', [
+    { url: 'https://1fichier.com/?abc', provider: '<img src=x onerror=alert(1)>', kind: 'Game', part: 1 },
+    { url: 'javascript:alert(1)', provider: 'Evil' },
+    { url: 'https://unknown-host.test/x', provider: 'Unknown' }
+  ], {
+    'https://1fichier.com/?abc': { status: 'Redirected', lastChecked: '2026-01-02', reason: '<script>alert(1)</script>', redirectedTo: 'https://vik1ngf1le.online/f/x' }
+  });
+  assert.doesNotMatch(list.innerHTML, /<img src=x|<script>|javascript:alert|unknown-host/);
+  assert.match(list.innerHTML, /&lt;img src=x/);
+  assert.match(list.innerHTML, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(list.innerHTML, /href="https:\/\/1fichier\.com\/\?abc"/);
+  assert.match(list.innerHTML, /Redirected/);
+  assert.match(list.innerHTML, /Checked 2026-01-02/);
+  assert.match(list.innerHTML, /vik1ngf1le\.online/);
+  assert.match(summary.textContent, /1 link/);
 });
 
 
