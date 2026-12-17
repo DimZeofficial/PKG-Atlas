@@ -147,3 +147,117 @@ if (linkErrors.length) {
 }
 console.log(`✓ ${Object.keys(linkFile?.games || {}).length} mirror link records validated`);
 console.log(`✓ ${Object.keys(statusFile?.games || {}).length} link status records validated`);
+
+// ---------- DLC and update database (data/extras.json) ----------
+
+const extraErrors = [];
+let extrasFile = null;
+try {
+  extrasFile = JSON.parse(readFileSync('data/extras.json', 'utf8'));
+} catch (error) {
+  extraErrors.push(`data/extras.json: ${error.message}`);
+}
+
+const REGIONS = new Set(['USA', 'EUR', 'JPN', 'ASIA']);
+const SOURCE_FIELD = { pkgps4: 'pkgps4', dlpsgame: 'dlpsgame', superpsx: 'superpsx' };
+const sizePattern = /^\d+(?:\.\d+)? (?:GB|MB)$/;
+const updateFirmwarePattern = /^(?:Fix [\d./xX ]+|[\d.]+(?:\+)?)$/;
+
+function checkExtraCommon(kind, id, record, seenIds, mapName) {
+  const where = `${mapName} ${id}`;
+  if (seenIds.has(id)) extraErrors.push(`${where}: duplicate id`);
+  seenIds.add(id);
+  if (typeof record.id !== 'string' || record.id !== id) extraErrors.push(`${where}: id mismatch`);
+  if (!gameIds.has(record.gameId)) extraErrors.push(`${where}: unknown base game ${record.gameId}`);
+  if (!/^[A-Z]{4}\d{5}-(?:update|dlc)-/.test(id)) extraErrors.push(`${where}: unstable id`);
+  if (record.region !== null && !REGIONS.has(record.region)) extraErrors.push(`${where}: invalid region ${record.region}`);
+  if (record.size !== null && !sizePattern.test(record.size)) extraErrors.push(`${where}: invalid size ${record.size}`);
+  if (record.source !== undefined && !SOURCE_FIELD[record.source]) extraErrors.push(`${where}: invalid source ${record.source}`);
+  if (record.sourcePage !== null && record.source !== undefined && record.sourcePage !== undefined) {
+    const field = SOURCE_FIELD[record.source];
+    if (field && !CatalogURLs.valid(record.sourcePage, field)) extraErrors.push(`${where}: invalid sourcePage ${record.sourcePage}`);
+  }
+  if (!Array.isArray(record.links)) {
+    extraErrors.push(`${where}: links must be an array`);
+    return;
+  }
+  for (const link of record.links) {
+    if (!CatalogURLs.validMirrorUrl(link.url)) {
+      extraErrors.push(`${where}: invalid mirror URL ${link.url}`);
+      continue;
+    }
+    if (link.provider !== CatalogURLs.mirrorProviderFor(link.url)) {
+      extraErrors.push(`${where}: provider mismatch ${link.provider}`);
+    }
+    if (link.part !== null && !(Number.isInteger(link.part) && link.part > 0)) {
+      extraErrors.push(`${where}: invalid part ${link.part}`);
+    }
+    if (!health.STATUSES.includes(link.status)) extraErrors.push(`${where}: invalid status ${link.status}`);
+    if (link.lastChecked !== null && !datePattern.test(link.lastChecked)) {
+      extraErrors.push(`${where}: invalid lastChecked ${link.lastChecked}`);
+    }
+  }
+  if (kind === 'update') {
+    if (!/^\d+(?:\.\d+)+$/.test(record.version ?? '')) extraErrors.push(`${where}: invalid version ${record.version}`);
+    if (record.firmware !== null && !updateFirmwarePattern.test(record.firmware)) {
+      extraErrors.push(`${where}: invalid firmware ${record.firmware}`);
+    }
+    if (!id.includes(`-update-`) || !id.includes(`-${record.version}-`)) extraErrors.push(`${where}: id does not carry the version`);
+  } else if (kind === 'dlc') {
+    if (typeof record.name !== 'string' || !record.name.trim()) extraErrors.push(`${where}: missing DLC name`);
+    if (record.count !== null && !(Number.isInteger(record.count) && record.count > 0)) {
+      extraErrors.push(`${where}: invalid count ${record.count}`);
+    }
+  }
+}
+
+if (extrasFile) {
+  const { games: extraGames, updates: extraUpdates, dlc: extraDlc } = extrasFile;
+  if (!extraGames || typeof extraGames !== 'object') extraErrors.push('extras: missing games map');
+  if (!extraUpdates || typeof extraUpdates !== 'object') extraErrors.push('extras: missing updates map');
+  if (!extraDlc || typeof extraDlc !== 'object') extraErrors.push('extras: missing dlc map');
+
+  if (extraUpdates && typeof extraUpdates === 'object') {
+    const seen = new Set();
+    for (const [id, record] of Object.entries(extraUpdates)) {
+      checkExtraCommon('update', id, record, seen, 'extras.updates');
+    }
+  }
+  if (extraDlc && typeof extraDlc === 'object') {
+    const seen = new Set();
+    for (const [id, record] of Object.entries(extraDlc)) {
+      checkExtraCommon('dlc', id, record, seen, 'extras.dlc');
+    }
+  }
+  if (extraGames && typeof extraGames === 'object') {
+    for (const [id, record] of Object.entries(extraGames)) {
+      if (!gameIds.has(id)) extraErrors.push(`extras.games: unknown game ${id}`);
+      if (!Array.isArray(record.updates)) extraErrors.push(`extras.games ${id}: updates must be an array`);
+      if (!Array.isArray(record.dlc)) extraErrors.push(`extras.games ${id}: dlc must be an array`);
+      for (const updateId of record.updates ?? []) {
+        const target = extraUpdates?.[updateId];
+        if (!target) extraErrors.push(`extras.games ${id}: dangling update ${updateId}`);
+        else if (target.gameId !== id) extraErrors.push(`extras.games ${id}: update ${updateId} belongs to ${target.gameId}`);
+      }
+      for (const dlcId of record.dlc ?? []) {
+        const target = extraDlc?.[dlcId];
+        if (!target) extraErrors.push(`extras.games ${id}: dangling dlc ${dlcId}`);
+        else if (target.gameId !== id) extraErrors.push(`extras.games ${id}: dlc ${dlcId} belongs to ${target.gameId}`);
+      }
+    }
+    // Every update/DLC record must be reachable from its base game's list.
+    if (extraUpdates) for (const [id, record] of Object.entries(extraUpdates)) {
+      if (!(extraGames[record.gameId]?.updates || []).includes(id)) extraErrors.push(`extras.updates ${id}: not listed under ${record.gameId}`);
+    }
+    if (extraDlc) for (const [id, record] of Object.entries(extraDlc)) {
+      if (!(extraGames[record.gameId]?.dlc || []).includes(id)) extraErrors.push(`extras.dlc ${id}: not listed under ${record.gameId}`);
+    }
+  }
+}
+
+if (extraErrors.length) {
+  console.error(extraErrors.join('\n'));
+  process.exit(1);
+}
+console.log(`✓ ${Object.keys(extrasFile?.updates || {}).length} update records validated`);
+console.log(`✓ ${Object.keys(extrasFile?.dlc || {}).length} DLC records validated`);

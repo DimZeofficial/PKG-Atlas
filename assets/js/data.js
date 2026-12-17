@@ -46,7 +46,8 @@ class GameDatabase {
       this.filteredGames = [...this.games];
       this.packageLinks = {};
       this.linkStatus = { games: {} };
-      await this.loadLinkData(basePath);
+      this.extras = { games: {}, updates: {}, dlc: {} };
+      await Promise.all([this.loadLinkData(basePath), this.loadExtras(basePath)]);
       return this;
     } catch (error) {
       console.error('Error loading game database:', error);
@@ -77,6 +78,110 @@ class GameDatabase {
     ]);
     this.packageLinks = links?.games || {};
     this.linkStatus = status && typeof status === 'object' ? status : { games: {} };
+  }
+
+  /**
+   * Load the optional DLC / update database (data/extras.json).
+   * Records are keyed by stable IDs and reference their base game by gameId.
+   * Like the link data, a missing file must not stop the catalog loading.
+   */
+  async loadExtras(basePath) {
+    const get = async () => {
+      for (const url of [`${basePath}/data/extras.json`, 'data/extras.json']) {
+        try {
+          const res = await fetch(url);
+          if (res && res.ok) return await res.json();
+        } catch { /* try next path */ }
+      }
+      return null;
+    };
+    const doc = await get();
+    if (doc && typeof doc === 'object') {
+      this.extras = {
+        games: doc.games && typeof doc.games === 'object' ? doc.games : {},
+        updates: doc.updates && typeof doc.updates === 'object' ? doc.updates : {},
+        dlc: doc.dlc && typeof doc.dlc === 'object' ? doc.dlc : {}
+      };
+    } else {
+      this.extras = { games: {}, updates: {}, dlc: {} };
+    }
+  }
+
+  /** The DLC and update IDs recorded for a base game. */
+  getExtrasForGame(gameId) {
+    const rec = this.extras?.games?.[gameId];
+    return { updates: rec?.updates || [], dlc: rec?.dlc || [] };
+  }
+
+  /** Resolve ID lists to their records, dropping dangling references. */
+  resolveRecords(ids, map) {
+    const out = [];
+    for (const id of Array.isArray(ids) ? ids : []) {
+      const record = map?.[id];
+      if (record) out.push(record);
+    }
+    return out;
+  }
+
+  /** Update records associated with a base game. */
+  getUpdatesForGame(gameId) {
+    const { updates } = this.getExtrasForGame(gameId);
+    return this.resolveRecords(updates, this.extras?.updates);
+  }
+
+  /** DLC records associated with a base game. */
+  getDlcForGame(gameId) {
+    const { dlc } = this.getExtrasForGame(gameId);
+    return this.resolveRecords(dlc, this.extras?.dlc);
+  }
+
+  /** All update records in the database. */
+  getAllUpdates() {
+    return Object.values(this.extras?.updates || {});
+  }
+
+  /** All DLC records in the database. */
+  getAllDlc() {
+    return Object.values(this.extras?.dlc || {});
+  }
+
+  /**
+   * Search and filter the DLC database.
+   * Query matches DLC name, its base game title/id, region and source page.
+   */
+  filterDlc({ query = '', region = '', gameId = '', count = '' } = {}) {
+    const q = String(query || '').toLowerCase().trim();
+    const regionFilter = String(region || '').toUpperCase().trim();
+    const countFilter = String(count || '').trim();
+    return this.getAllDlc().filter(item => {
+      const game = this.getGameById(item.gameId);
+      if (gameId && item.gameId.toLowerCase() !== String(gameId).toLowerCase()) return false;
+      if (regionFilter && (item.region || '').toUpperCase() !== regionFilter) return false;
+      if (countFilter === 'with' && !(item.count > 0)) return false;
+      if (countFilter === 'unknown' && item.count != null) return false;
+      if (!q) return true;
+      const haystack = [
+        item.id, item.name, item.gameId, item.region, game?.title || ''
+      ].join(' ').toLowerCase();
+      return q.split(/\s+/).every(part => haystack.includes(part));
+    });
+  }
+
+  /** Search and filter the game updates database. */
+  filterUpdates({ query = '', region = '', gameId = '' } = {}) {
+    const q = String(query || '').toLowerCase().trim();
+    const regionFilter = String(region || '').toUpperCase().trim();
+    return this.getAllUpdates().filter(item => {
+      const game = this.getGameById(item.gameId);
+      if (gameId && item.gameId.toLowerCase() !== String(gameId).toLowerCase()) return false;
+      if (regionFilter && (item.region || '').toUpperCase() !== regionFilter) return false;
+      if (!q) return true;
+      const haystack = [
+        item.id, item.version, item.firmware || '', item.kind, item.gameId, item.region,
+        game?.title || ''
+      ].join(' ').toLowerCase();
+      return q.split(/\s+/).every(part => haystack.includes(part));
+    });
   }
 
   /** Return the discovered mirror links for one game id. */

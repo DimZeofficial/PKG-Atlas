@@ -214,6 +214,15 @@ const UI = {
     if (modalMirrors && typeof window !== "undefined" && window.db) {
       this.renderMirrorLinks(modalMirrors, game.id, window.db.getPackageLinks(game.id), window.db.getSharedLinkIndex());
     }
+    const modalExtras = bodyEl.querySelector('.detail__extras');
+    if (modalExtras && typeof window !== "undefined" && window.db && typeof window.db.getUpdatesForGame === 'function') {
+      this.renderExtras(
+        modalExtras,
+        window.db.getUpdatesForGame(game.id),
+        window.db.getDlcForGame(game.id),
+        window.db.getSharedLinkIndex()
+      );
+    }
     modal.classList.add('modal--active');
 
     // Attach wishlist button listener inside modal
@@ -384,8 +393,13 @@ const UI = {
       <div class="detail__info" style="opacity:1 !important; transform:none !important;">
         <h3>Game Information</h3>
         <dl class="info-grid">
+          <dt>Entry Type</dt><dd><span class="badge badge--base">Base Game</span></dd>
+          <dt>CUSA / PPSA ID</dt><dd><code>${this.text(game.id)}</code></dd>
+          ${game.region ? `<dt>Region</dt><dd>${this.text(game.region)}</dd>` : ''}
           ${game.developer ? `<dt>Developer</dt><dd>${this.text(game.developer)}</dd>` : ''}
+          ${game.publisher ? `<dt>Publisher</dt><dd>${this.text(game.publisher)}</dd>` : ''}
           ${game.releaseDate ? `<dt>Release Date</dt><dd>${this.text(game.releaseDate)}</dd>` : ''}
+          ${Array.isArray(game.genre) && game.genre.length ? `<dt>Genre</dt><dd>${this.text(game.genre.join(', '))}</dd>` : ''}
           ${game.firmware ? `<dt>Firmware</dt><dd><span class="badge">${this.text(game.firmware)}</span></dd>` : ''}
           <dt>Password</dt><dd><code>${this.text(game.password || 'N/A')}</code></dd>
           ${Array.isArray(game.languages) && game.languages.length ? `<dt>Languages</dt><dd>${this.text(game.languages.join(', '))}</dd>` : ''}
@@ -394,8 +408,96 @@ const UI = {
           ${game.size?.dlc ? `<dt>DLC Size</dt><dd>${this.text(this.displaySize(game.size.dlc))}</dd>` : ''}
         </dl>
       </div>
+
+      <section class="detail__extras" data-extras-for="${this.attribute(game.id)}">
+        <div class="extras-block" data-updates-block>
+          <div class="extras-block__header">
+            <h3>Game Updates</h3>
+            <span class="extras-block__note">Separate from the base game. Version, firmware and region compatibility as published by the source page.</span>
+          </div>
+          <div class="extras-list" data-updates-list></div>
+          <div class="extras-empty" data-updates-empty>No updates recorded for this entry yet.</div>
+        </div>
+        <div class="extras-block" data-dlc-block>
+          <div class="extras-block__header">
+            <h3>DLC</h3>
+            <span class="extras-block__note">Downloadable content stored separately from the base game.</span>
+          </div>
+          <div class="extras-list" data-dlc-list></div>
+          <div class="extras-empty" data-dlc-empty>No DLC recorded for this entry yet.</div>
+        </div>
+      </section>
     `;
     return detail.content;
+  },
+
+  /**
+   * Render the related updates and DLC of a base game inside the detail view.
+   * Data comes from data/extras.json through GameDatabase; each record keeps
+   * its own stable ID and references its base game by gameId.
+   */
+  renderExtras(container, updates, dlc, sharedLinks) {
+    if (!container) return;
+    if (typeof CatalogURLs === "undefined") return;
+    const renderList = (listEl, emptyEl, records, kind) => {
+      if (!listEl) return;
+      const items = Array.isArray(records) ? records : [];
+      if (!items.length) {
+        listEl.hidden = true;
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+      listEl.hidden = false;
+      listEl.innerHTML = items.map(record => {
+        const links = Array.isArray(record.links) ? record.links : [];
+        const linkRows = links.map(link => {
+          const url = this.mirror(link?.url);
+          if (!url) return '';
+          const health = typeof LinkHealth !== 'undefined' && LinkHealth
+            ? LinkHealth.statusFor(url, sharedLinks)
+            : { status: 'Unchecked', lastChecked: null, reason: null, redirectedTo: null };
+          const provider = this.text(link.provider || this.mirrorProvider(url) || 'Mirror');
+          const statusClass = typeof LinkHealth !== 'undefined' && LinkHealth
+            ? LinkHealth.statusClass(health.status) : 'link-status--unchecked';
+          const dateText = typeof LinkHealth !== 'undefined' && LinkHealth
+            ? LinkHealth.formatDate(health.lastChecked) : 'Never checked';
+          const part = Number.isInteger(link.part) ? ` · Part ${link.part}` : '';
+          return `
+            <li class="download-mirror extras-link" data-link-url="${this.attribute(url)}">
+              <div class="download-mirror__main">
+                <span class="download-mirror__provider">${provider}${part}</span>
+                <span class="download-mirror__status ${statusClass}" data-link-status>${this.text(health.status)}</span>
+                <span class="download-mirror__date" data-link-date>${this.text(dateText)}</span>
+              </div>
+              <div class="download-mirror__actions">
+                <a href="${this.attribute(url)}" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">Open Mirror ↗</a>
+              </div>
+            </li>`;
+        }).join('');
+        const meta = [];
+        if (record.version) meta.push(`<span class="extras-item__meta"><strong>Version</strong> ${this.text(record.version)}</span>`);
+        if (record.kind) meta.push(`<span class="extras-item__meta"><strong>Build</strong> ${this.text(record.kind)}</span>`);
+        if (record.firmware) meta.push(`<span class="extras-item__meta"><strong>Firmware</strong> ${this.text(record.firmware)}</span>`);
+        if (record.size) meta.push(`<span class="extras-item__meta"><strong>Size</strong> ${this.text(this.displaySize(record.size))}</span>`);
+        if (record.region) meta.push(`<span class="extras-item__meta"><strong>Region</strong> ${this.text(record.region)}</span>`);
+        if (record.count != null) meta.push(`<span class="extras-item__meta"><strong>Packs</strong> ${this.text(record.count)}</span>`);
+        const sourcePage = record.sourcePage && CatalogURLs.valid(record.sourcePage, record.source === 'pkgps4' ? 'pkgps4' : record.source === 'superpsx' ? 'superpsx' : 'dlpsgame')
+          ? `<a class="extras-item__source" href="${this.attribute(record.sourcePage)}" target="_blank" rel="noopener noreferrer">Source page ↗</a>` : '';
+        return `
+          <article class="extras-item extras-item--${kind}" data-extra-id="${this.attribute(record.id)}">
+            <div class="extras-item__head">
+              <h4 class="extras-item__title">${this.text(record.name || `Update ${record.version}`)}</h4>
+              <span class="badge badge--${kind === 'dlc' ? 'dlc' : 'update'}">${kind === 'dlc' ? 'DLC' : 'Update'}</span>
+              <code class="extras-item__id" title="Stable ID">${this.text(record.id)}</code>
+            </div>
+            <div class="extras-item__meta-row">${meta.join('')}${sourcePage}</div>
+            <ul class="extras-links">${linkRows}</ul>
+          </article>`;
+      }).join('');
+    };
+    renderList(container.querySelector('[data-updates-list]'), container.querySelector('[data-updates-empty]'), updates, 'update');
+    renderList(container.querySelector('[data-dlc-list]'), container.querySelector('[data-dlc-empty]'), dlc, 'dlc');
   },
 
   /**

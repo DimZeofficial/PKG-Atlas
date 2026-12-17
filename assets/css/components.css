@@ -1756,3 +1756,182 @@
   line-height: 1.65;
   color: var(--color-text-primary);
 }
+
+/* ---------- Phase 2: DLC and update records on the detail view ---------- */
+
+.detail__extras {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.extras-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.extras-block__header h3 {
+  margin: 0;
+}
+
+.extras-block__note {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.extras-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.extras-list[hidden],
+.extras-empty[hidden],
+.extras-link[hidden],
+.extras-results[hidden] {
+  display: none;
+}
+
+.extras-empty {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  padding: var(--space-sm) 0;
+}
+
+.extras-item {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+}
+
+.extras-item--dlc {
+  border-left-color: #c084fc;
+}
+
+.extras-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.extras-item__title {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.extras-item__id {
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+.extras-item__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-md);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.extras-item__meta strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.extras-item__source {
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.extras-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.extras-link {
+  padding: 4px var(--space-sm);
+}
+
+.badge--base {
+  border-color: var(--color-accent-primary);
+}
+
+.badge--update {
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+.badge--dlc {
+  border-color: #c084fc;
+  color: #d8b4fe;
+}
+
+@media (max-width: 720px) {
+  .extras-item__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Phase 2: DLC / updates search section on the search page ---------- */
+
+.extras-search {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.extras-search__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.extras-search__title {
+  margin: 0 var(--space-sm) 0 0;
+  font-size: 1rem;
+}
+
+.extras-search__hint {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.extras-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.extras-search__more {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin: var(--space-sm) 0 0;
+}
+
+.extras-item__game {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  overflow-wrap: anywhere;
+}

@@ -27,7 +27,7 @@ jobs:
       - name: Validate catalog and tests
         run: |
           node scripts/validate-games.mjs
-          node --test tests/security.test.cjs tests/link-health.test.cjs
+          node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs
       - name: Commit status updates
         run: |
           git config user.name "github-actions[bot]"

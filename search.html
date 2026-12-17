@@ -118,6 +118,39 @@
             </div>
           </div>
 
+          <div class="filter-group">
+            <h4 class="filter-group__title">DLC</h4>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <input type="search" id="dlcQuery" class="form-input form-input--sm" placeholder="Search DLC by name or game" aria-label="Search DLC by name or game">
+              <select id="dlcRegion" class="form-select form-select--sm" aria-label="Filter DLC by region">
+                <option value="">All regions</option>
+                <option value="USA">USA</option>
+                <option value="EUR">EUR</option>
+                <option value="JPN">JPN</option>
+                <option value="ASIA">ASIA</option>
+              </select>
+              <select id="dlcCount" class="form-select form-select--sm" aria-label="Filter DLC by pack count">
+                <option value="">Any pack count</option>
+                <option value="with">Pack count known</option>
+                <option value="unknown">Pack count unknown</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 class="filter-group__title">Updates</h4>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <input type="search" id="updateQuery" class="form-input form-input--sm" placeholder="Search updates by version or game" aria-label="Search updates by version or game">
+              <select id="updateRegion" class="form-select form-select--sm" aria-label="Filter updates by region">
+                <option value="">All regions</option>
+                <option value="USA">USA</option>
+                <option value="EUR">EUR</option>
+                <option value="JPN">JPN</option>
+                <option value="ASIA">ASIA</option>
+              </select>
+            </div>
+          </div>
+
           <button class="btn btn--secondary btn--full" id="resetFilters">
             Reset Filters
           </button>
@@ -171,6 +204,18 @@
 
           <!-- Single Pagination Container -->
           <div id="pagination" class="pagination"></div>
+
+          <!-- DLC & Updates Databases (separate from the base game grid) -->
+          <section class="extras-search" id="extrasSearch" aria-label="DLC and updates databases">
+            <div class="extras-search__tabs" role="tablist">
+              <h3 class="extras-search__title">Extras database</h3>
+              <button type="button" class="btn btn--secondary btn--sm" id="extrasTabDlc" role="tab" aria-selected="true">DLC (<span id="dlcCountBadge">0</span>)</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="extrasTabUpdates" role="tab" aria-selected="false">Updates (<span id="updateCountBadge">0</span>)</button>
+              <span class="extras-search__hint">Base games, DLC and updates are listed separately.</span>
+            </div>
+            <div id="dlcResults" class="extras-results" role="tabpanel"></div>
+            <div id="updateResults" class="extras-results" role="tabpanel" hidden></div>
+          </section>
         </div>
       </div>
 

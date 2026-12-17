@@ -254,6 +254,15 @@ const LS = {
       if (detailMirrors) {
         UI.renderMirrorLinks(detailMirrors, game.id, db.getPackageLinks(game.id), db.getSharedLinkIndex());
       }
+      const detailExtras = gameDetailContainer.querySelector('.detail__extras');
+      if (detailExtras) {
+        UI.renderExtras(
+          detailExtras,
+          db.getUpdatesForGame(game.id),
+          db.getDlcForGame(game.id),
+          db.getSharedLinkIndex()
+        );
+      }
 
       // Wishlist toggle listener on dedicated page
       const wishlistBtn = gameDetailContainer.querySelector('.modal-wishlist-toggle');
@@ -812,6 +821,119 @@ const LS = {
           UI.showGameDetail(chosen);
         }
       });
+    }
+
+    // ---------- DLC & Updates database (search page) ----------
+    const dlcResultsEl = document.getElementById('dlcResults');
+    const updateResultsEl = document.getElementById('updateResults');
+    if (dlcResultsEl && updateResultsEl) {
+      const dlcQueryEl = document.getElementById('dlcQuery');
+      const dlcRegionEl = document.getElementById('dlcRegion');
+      const dlcCountEl = document.getElementById('dlcCount');
+      const updateQueryEl = document.getElementById('updateQuery');
+      const updateRegionEl = document.getElementById('updateRegion');
+      const dlcCountBadge = document.getElementById('dlcCountBadge');
+      const updateCountBadge = document.getElementById('updateCountBadge');
+      const tabDlc = document.getElementById('extrasTabDlc');
+      const tabUpdates = document.getElementById('extrasTabUpdates');
+      const sharedLinks = db.getSharedLinkIndex();
+
+      const showExtrasTab = (which) => {
+        const isDlc = which === 'dlc';
+        dlcResultsEl.hidden = !isDlc;
+        updateResultsEl.hidden = isDlc;
+        if (tabDlc) {
+          tabDlc.setAttribute('aria-selected', String(isDlc));
+          tabDlc.className = `btn btn--sm ${isDlc ? 'btn--secondary' : 'btn--ghost'}`;
+        }
+        if (tabUpdates) {
+          tabUpdates.setAttribute('aria-selected', String(!isDlc));
+          tabUpdates.className = `btn btn--sm ${!isDlc ? 'btn--secondary' : 'btn--ghost'}`;
+        }
+      };
+
+      const extrasItemHtml = (record, kind) => {
+        const game = db.getGameById(record.gameId);
+        const gameLabel = game ? game.title : record.gameId;
+        const meta = [];
+        if (record.version) meta.push(`<span class="extras-item__meta"><strong>Version</strong> ${UI.text(record.version)}</span>`);
+        if (record.kind) meta.push(`<span class="extras-item__meta"><strong>Build</strong> ${UI.text(record.kind)}</span>`);
+        if (record.firmware) meta.push(`<span class="extras-item__meta"><strong>Firmware</strong> ${UI.text(record.firmware)}</span>`);
+        if (record.size) meta.push(`<span class="extras-item__meta"><strong>Size</strong> ${UI.text(UI.displaySize(record.size))}</span>`);
+        if (record.region) meta.push(`<span class="extras-item__meta"><strong>Region</strong> ${UI.text(record.region)}</span>`);
+        if (record.count != null) meta.push(`<span class="extras-item__meta"><strong>Packs</strong> ${UI.text(record.count)}</span>`);
+        const providerNames = [...new Set((record.links || []).map(l => l.provider).filter(Boolean))];
+        const mirrors = providerNames.length
+          ? `<span class="extras-item__meta"><strong>Mirrors</strong> ${providerNames.map(p => UI.text(p)).join(', ')}</span>` : '';
+        return `
+          <article class="extras-item extras-item--${kind}" data-extra-id="${UI.attribute(record.id)}">
+            <div class="extras-item__head">
+              <h4 class="extras-item__title">${UI.text(record.name || `Update ${record.version}`)}</h4>
+              <span class="badge badge--${kind}">${kind === 'dlc' ? 'DLC' : 'Update'}</span>
+              <a class="extras-item__game" href="game-detail.html?id=${encodeURIComponent(record.gameId)}" data-nav="smooth">${UI.text(gameLabel)} (${UI.text(record.gameId)})</a>
+            </div>
+            <div class="extras-item__meta-row">${meta.join('')}${mirrors}</div>
+          </article>`;
+      };
+
+      const renderDlcResults = () => {
+        const records = db.filterDlc({
+          query: dlcQueryEl ? dlcQueryEl.value : '',
+          region: dlcRegionEl ? dlcRegionEl.value : '',
+          count: dlcCountEl ? dlcCountEl.value : ''
+        });
+        if (dlcCountBadge) dlcCountBadge.textContent = String(records.length);
+        dlcResultsEl.innerHTML = records.length
+          ? `${records.slice(0, 60).map(r => extrasItemHtml(r, 'dlc')).join('')}
+             ${records.length > 60 ? `<p class="extras-search__more">Showing 60 of ${records.length} DLC records. Narrow the search to see more.</p>` : ''}`
+          : '<p class="extras-search__more">No DLC records match these filters.</p>';
+      };
+
+      const renderUpdateResults = () => {
+        const records = db.filterUpdates({
+          query: updateQueryEl ? updateQueryEl.value : '',
+          region: updateRegionEl ? updateRegionEl.value : ''
+        });
+        if (updateCountBadge) updateCountBadge.textContent = String(records.length);
+        updateResultsEl.innerHTML = records.length
+          ? `${records.slice(0, 60).map(r => extrasItemHtml(r, 'update')).join('')}
+             ${records.length > 60 ? `<p class="extras-search__more">Showing 60 of ${records.length} update records. Narrow the search to see more.</p>` : ''}`
+          : '<p class="extras-search__more">No update records match these filters.</p>';
+      };
+
+      let debounce;
+      const rerender = () => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+          renderDlcResults();
+          renderUpdateResults();
+        }, 160);
+      };
+
+      if (dlcQueryEl) dlcQueryEl.addEventListener('input', rerender);
+      if (dlcRegionEl) dlcRegionEl.addEventListener('change', rerender);
+      if (dlcCountEl) dlcCountEl.addEventListener('change', rerender);
+      if (updateQueryEl) updateQueryEl.addEventListener('input', rerender);
+      if (updateRegionEl) updateRegionEl.addEventListener('change', rerender);
+      if (tabDlc) tabDlc.addEventListener('click', () => showExtrasTab('dlc'));
+      if (tabUpdates) tabUpdates.addEventListener('click', () => showExtrasTab('updates'));
+
+      // The reset button in the sidebar predates the extras controls; keep it resetting them too.
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (dlcQueryEl) dlcQueryEl.value = '';
+          if (dlcRegionEl) dlcRegionEl.value = '';
+          if (dlcCountEl) dlcCountEl.value = '';
+          if (updateQueryEl) updateQueryEl.value = '';
+          if (updateRegionEl) updateRegionEl.value = '';
+          renderDlcResults();
+          renderUpdateResults();
+        });
+      }
+
+      showExtrasTab('dlc');
+      renderDlcResults();
+      renderUpdateResults();
     }
 
     // Initial render: the search page starts from the URL so filtered lists stay shareable
