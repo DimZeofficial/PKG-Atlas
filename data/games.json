@@ -711,8 +711,8 @@
       "firmware": "Works on 10.xx and higher",
       "coverImage": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6mbt.jpg",
       "size": {
-        "game": "Unknown",
-        "update": "",
+        "game": "741.02 MB",
+        "update": "791.22 MB",
         "dlc": ""
       },
       "downloads": [
@@ -825,8 +825,8 @@
       "firmware": "Works on 11.xx and higher",
       "coverImage": "https://images.igdb.com/igdb/image/upload/t_cover_big/co46gi.jpg",
       "size": {
-        "game": "Unknown",
-        "update": "",
+        "game": "452.53 MB",
+        "update": "459.87 MB",
         "dlc": ""
       },
       "downloads": [
@@ -16360,7 +16360,7 @@
       "firmware": "5.05, 11",
       "coverImage": "https://images.igdb.com/igdb/image/upload/t_cover_big/co56ty.jpg",
       "size": {
-        "game": "Unknown",
+        "game": "903.09 MB",
         "update": "",
         "dlc": ""
       },

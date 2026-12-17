@@ -51,7 +51,12 @@ function isReal(value) {
 
 /* ---------- PKGPS4 ---------- */
 
-const PKG_SIZE = /\(\s*PKG\s*[-\u2013\u2014]\s*(\d+(?:[.,]\d+)?)\s*(TB|GB|MB|KB)\s*\)/i;
+// Groups: 1 = optional tilde, 2 = number, 3 = unit. The label between "(" and
+// "PKG" varies ("(初情スプリンクル - PKG - 903.09 MB)"), so it is skipped rather
+// than required to be empty. A tilde means the source hedged: keep it only when
+// the number still carries decimal precision ("~741.02 MB"), drop round hedges
+// ("~1 GB", "~300MB") because those are approximations, not measurements.
+const PKG_SIZE = /\(\s*[^()]{0,40}?PKG\s*[-\u2013\u2014]\s*(~?)\s*(\d+(?:[.,]\d+)?)\s*(TB|GB|MB|KB)\s*\)/i;
 const BLOCK_HEAD = /\b(CUSA\d{5})\s*[-\u2013\u2014]\s*([A-Z]{3})/g;
 
 function htmlToText(rawHtml) {
@@ -76,18 +81,24 @@ function classifySize(label) {
   return 'game';
 }
 
-// Every "<label> (PKG - size): hosts" in one block. The label is the text since
-// the previous size, minus the region header ("... - CUSA54714 - JPN:").
+// Every "<label> (PKG - size): hosts" in one block. Only the trailing window
+// before a marker is inspected: a "DLC Contents" line in the description sits
+// hundreds of characters above the real game entry, and searching the whole
+// preceding text classifies the game as DLC (CUSA33369 lost 10.11 GB that way).
+const LABEL_WINDOW = 100;
+
 function blockSizes(block) {
   const sizes = {};
   for (const match of block.matchAll(new RegExp(PKG_SIZE.source, 'gi'))) {
-    const before = block.slice(0, match.index);
+    const [, tilde, num, unit] = match;
+    if (tilde && !num.includes('.')) continue;
+    const before = block.slice(Math.max(0, match.index - LABEL_WINDOW), match.index);
     const cut = Math.max(before.lastIndexOf('): '), before.lastIndexOf(' Update'), before.lastIndexOf(' DLC'));
-    const label = (cut > 0 ? before.slice(cut + 1) : before.slice(-80))
+    const label = (cut > 0 ? before.slice(cut + 1) : before)
       .replace(/^.*CUSA\d{5}[^A-Za-z]*[A-Z]{3}:?\s*/, '')
       .trim();
     const kind = classifySize(label);
-    if (!sizes[kind]) sizes[kind] = { size: fmtSize(match[1], match[2]), label: label.slice(0, 120) };
+    if (!sizes[kind]) sizes[kind] = { size: fmtSize(num, unit), label: label.slice(0, 120) };
   }
   return Object.keys(sizes).length ? sizes : null;
 }
