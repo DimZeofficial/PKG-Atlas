@@ -12,4 +12,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate-games.mjs
-      - run: node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs
+      - run: node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs

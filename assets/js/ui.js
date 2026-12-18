@@ -93,18 +93,10 @@ const UI = {
   /**
    * Render games grid into container
    */
-  renderGameGrid(games, container) {
+  renderGameGrid(games, container, emptyOptions = {}) {
     if (!container) return;
     if (!games || games.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <svg class="empty-state__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <h3>No games found</h3>
-          <p>Try adjusting your search query or filters.</p>
-        </div>
-      `;
+      container.innerHTML = this.emptyStateHtml(emptyOptions);
       return;
     }
     const fragment = document.createDocumentFragment();
@@ -114,6 +106,91 @@ const UI = {
     });
     container.innerHTML = '';
     container.appendChild(fragment);
+  },
+
+  /**
+   * Empty-state markup for a grid with no matching entries.
+   * Options: title, body, actionHref, actionLabel, secondary (all optional).
+   */
+  emptyStateHtml(options = {}) {
+    const title = options.title || 'No games found';
+    const body = options.body || 'Try adjusting your search query or filters.';
+    const action = options.actionHref
+      ? `<a href="${this.attribute(options.actionHref)}" class="btn btn--primary empty-state__action" ${options.actionNav ? 'data-nav="smooth"' : ''}>${this.text(options.actionLabel || 'Browse Games')}</a>`
+      : '';
+    const secondary = options.secondaryHref
+      ? `<a href="${this.attribute(options.secondaryHref)}" class="btn btn--secondary empty-state__action" data-nav="smooth">${this.text(options.secondaryLabel || 'Clear filters')}</a>`
+      : '';
+    return `
+      <div class="empty-state empty-state--rich">
+        <svg class="empty-state__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <h3>${this.text(title)}</h3>
+        <p>${this.text(body)}</p>
+        ${(action || secondary) ? `<div class="empty-state__actions">${action}${secondary}</div>` : ''}
+      </div>
+    `;
+  },
+
+  /** Loading skeleton cards shown while the catalog is being fetched. */
+  renderSkeletonGrid(container, count = 8) {
+    if (!container) return;
+    const cards = Array.from({ length: count }, () => `
+      <div class="game-card skeleton-card" aria-hidden="true">
+        <div class="skeleton skeleton--cover"></div>
+        <div class="skeleton-card__body">
+          <div class="skeleton skeleton--line skeleton--line-lg"></div>
+          <div class="skeleton skeleton--line skeleton--line-sm"></div>
+        </div>
+      </div>
+    `).join('');
+    container.innerHTML = `<div class="skeleton-grid" role="status" aria-label="Loading catalog">${cards}</div>`;
+  },
+
+  /** Escape a user string for use inside a RegExp. */
+  escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  },
+
+  /**
+   * Wrap every occurrence of the query terms in <mark> after escaping the text.
+   * Returns escaped HTML; a blank query returns the escaped text unchanged.
+   */
+  highlight(text, query) {
+    const raw = String(text ?? '');
+    const tokens = String(query || '').toLowerCase().split(/\s+/).filter(t => t.length >= 2);
+    if (!tokens.length) return this.text(raw);
+    const pattern = new RegExp(`(${tokens.map(t => this.escapeRegExp(t)).join('|')})`, 'gi');
+    return raw.split(pattern).map((part, index) => index % 2 === 1
+      ? `<mark class="search-hit">${this.text(part)}</mark>`
+      : this.text(part)).join('');
+  },
+
+  /** External-link indicator markup used on links that leave the site. */
+  externalIcon() {
+    return '<span class="external-indicator" aria-hidden="true">↗</span>';
+  },
+
+  /** Whether an anchor is an external link that should show the indicator. */
+  isExternalLink(anchor) {
+    if (!anchor || !anchor.getAttribute) return false;
+    const href = anchor.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:')) return false;
+    const target = anchor.getAttribute('target') || '';
+    if (target === '_blank') return true;
+    return /^https?:\/\//i.test(href) && !href.startsWith(window.location.origin);
+  },
+
+  /** Add rel/target hardening and the visual external indicator to an anchor. */
+  markExternalLink(anchor) {
+    if (!this.isExternalLink(anchor)) return;
+    anchor.classList.add('is-external');
+    anchor.setAttribute('rel', 'noopener noreferrer');
+    anchor.setAttribute('target', '_blank');
+    if (!anchor.querySelector('.external-indicator')) {
+      anchor.insertAdjacentHTML('beforeend', ' ' + this.externalIcon());
+    }
   },
 
   /**
@@ -135,6 +212,7 @@ const UI = {
     const size = this.displaySize(game.size?.game);
 
     const meta = [game.id, game.region, year].filter(Boolean).join(' \u2022 ');
+    const activeQuery = (typeof window !== 'undefined' && window.__searchHighlight) || '';
 
     article.innerHTML = `
       <div class="game-card__cover">
@@ -159,7 +237,7 @@ const UI = {
       </div>
       <div class="game-card__info">
         <div class="game-card__titlerow">
-          <h3 class="game-card__title" title="${this.attribute(game.title)}">${this.text(game.title)}</h3>
+          <h3 class="game-card__title" title="${this.attribute(game.title)}">${this.highlight(game.title, activeQuery)}</h3>
           ${size ? `<span class="game-card__size">${this.text(size)}</span>` : ''}
         </div>
         ${(game.aliases || []).length ? `<p class="game-card__aliases">${game.aliases.map(a => `<span class="alias-chip">${this.text(a)}</span>`).join('')}</p>` : ''}
@@ -350,7 +428,7 @@ const UI = {
               ${game.firmware ? `<span class="download-item__notes" style="color: var(--color-accent-text); font-weight: 600;">Firmware requirements: ${this.text(game.firmware)}</span>` : ''}
             </div>
             <div class="download-item__actions">
-              <a href="${this.source(game.links?.pkgps4, 'pkgps4')}" class="btn btn--primary" target="_blank" rel="noopener">Open PKGPS4 Link ↗</a>
+              <a href="${this.source(game.links?.pkgps4, 'pkgps4')}" class="btn btn--primary is-external" target="_blank" rel="noopener noreferrer">Open PKGPS4 Link ${this.externalIcon()}</a>
             </div>
           </div>
         ` : ''}
@@ -361,7 +439,7 @@ const UI = {
           </div>
           <div class="download-item__actions">
             ${this.source(game.links?.dlpsgame, 'dlpsgame')
-              ? `<a href="${this.source(game.links?.dlpsgame, 'dlpsgame')}" class="btn btn--secondary" target="_blank" rel="noopener">Open DLPSGAME Link ↗</a>`
+              ? `<a href="${this.source(game.links?.dlpsgame, 'dlpsgame')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open DLPSGAME Link ${this.externalIcon()}</a>`
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
@@ -374,7 +452,7 @@ const UI = {
           </div>
           <div class="download-item__actions">
             ${this.source(game.links?.superpsx, 'superpsx')
-              ? `<a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary" target="_blank" rel="noopener">Open SuperPSX Link ↗</a>`
+              ? `<a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open SuperPSX Link ${this.externalIcon()}</a>`
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
@@ -471,7 +549,7 @@ const UI = {
                 <span class="download-mirror__date" data-link-date>${this.text(dateText)}</span>
               </div>
               <div class="download-mirror__actions">
-                <a href="${this.attribute(url)}" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">Open Mirror ↗</a>
+                <a href="${this.attribute(url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
               </div>
             </li>`;
         }).join('');
@@ -483,7 +561,7 @@ const UI = {
         if (record.region) meta.push(`<span class="extras-item__meta"><strong>Region</strong> ${this.text(record.region)}</span>`);
         if (record.count != null) meta.push(`<span class="extras-item__meta"><strong>Packs</strong> ${this.text(record.count)}</span>`);
         const sourcePage = record.sourcePage && CatalogURLs.valid(record.sourcePage, record.source === 'pkgps4' ? 'pkgps4' : record.source === 'superpsx' ? 'superpsx' : 'dlpsgame')
-          ? `<a class="extras-item__source" href="${this.attribute(record.sourcePage)}" target="_blank" rel="noopener noreferrer">Source page ↗</a>` : '';
+          ? `<a class="extras-item__source is-external" href="${this.attribute(record.sourcePage)}" target="_blank" rel="noopener noreferrer">Source page ${this.externalIcon()}</a>` : '';
         return `
           <article class="extras-item extras-item--${kind}" data-extra-id="${this.attribute(record.id)}">
             <div class="extras-item__head">
@@ -558,7 +636,7 @@ const UI = {
             ${reason}
           </div>
           <div class="download-mirror__actions">
-            <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">Open Mirror ↗ <span class="download-mirror__external" aria-hidden="true">↗</span></a>
+            <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
             <button type="button" class="btn btn--ghost btn--sm" data-recheck>Recheck</button>
             <button type="button" class="btn btn--ghost btn--sm btn--danger-ghost" data-report>Report broken</button>
           </div>

@@ -14,8 +14,18 @@ class GameDatabase {
       sortOrder: 'asc',
       sizeRangeMin: null,
       sizeRangeMax: null,
-      hidePlaceholderSizes: false
+      hidePlaceholderSizes: false,
+      region: [],
+      developer: [],
+      publisher: [],
+      language: [],
+      linkStatus: '',
+      hasDlc: false,
+      hasUpdates: false,
+      addedMin: null,
+      addedMax: null
     };
+    this.addedDates = {};
   }
 
   /**
@@ -48,6 +58,7 @@ class GameDatabase {
       this.linkStatus = { games: {} };
       this.extras = { games: {}, updates: {}, dlc: {} };
       await Promise.all([this.loadLinkData(basePath), this.loadExtras(basePath)]);
+      await this.loadAddedDates(basePath);
       return this;
     } catch (error) {
       console.error('Error loading game database:', error);
@@ -105,6 +116,113 @@ class GameDatabase {
     } else {
       this.extras = { games: {}, updates: {}, dlc: {} };
     }
+  }
+
+  /**
+   * Load the optional catalog addition dates (data/added-dates.json), keyed by
+   * game ID. These are the dates a catalog entry first appeared on its source
+   * page (the DLPSGAME post date), so "database addition date" sorting and
+   * filtering use real recorded dates and never a guessed one.
+   */
+  async loadAddedDates(basePath) {
+    const get = async () => {
+      for (const url of [`${basePath}/data/added-dates.json`, 'data/added-dates.json']) {
+        try {
+          const res = await fetch(url);
+          if (res && res.ok) return await res.json();
+        } catch { /* try next path */ }
+      }
+      return null;
+    };
+    const doc = await get();
+    const dates = doc && typeof doc === 'object' && doc.dates && typeof doc.dates === 'object' ? doc.dates : {};
+    this.addedDates = {};
+    for (const [id, date] of Object.entries(dates)) {
+      if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(date)) this.addedDates[id] = date;
+    }
+  }
+
+  /** Timestamp of the catalog addition date for sorting, or NaN when not known. */
+  addedTime(gameId) {
+    const value = this.addedDates?.[gameId];
+    if (!value) return NaN;
+    const time = Date.parse(value);
+    return Number.isFinite(time) ? time : NaN;
+  }
+
+  /** Link-health status recorded for a game in data/links-status.json, or ''. */
+  linkStatusOf(gameId) {
+    const record = this.linkStatus?.games?.[gameId];
+    if (!record || !record.links) return '';
+    const values = Object.values(record.links).map(info => info?.status).filter(Boolean);
+    if (!values.length) return '';
+    for (const status of ['Working', 'Redirected', 'Broken', 'Unchecked']) {
+      if (values.includes(status)) return status;
+    }
+    return '';
+  }
+
+  /** Known regions in a stable list, plus any odd values present in the catalog. */
+  allRegions() {
+    const known = ['USA', 'EUR', 'JPN', 'ASIA'];
+    const extra = new Set();
+    for (const game of this.games) {
+      const region = (game.region || '').trim();
+      if (region && !known.includes(region)) extra.add(region);
+    }
+    return [...known, ...[...extra].sort()];
+  }
+
+  /** Distinct developer names, sorted, excluding the placeholder value. */
+  allDevelopers() {
+    const set = new Set();
+    for (const game of this.games) {
+      const developer = (game.developer || '').trim();
+      if (developer && developer.toLowerCase() !== 'unknown') set.add(developer);
+    }
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }
+
+  /** Distinct publisher names, sorted, excluding the placeholder value. */
+  allPublishers() {
+    const set = new Set();
+    for (const game of this.games) {
+      const publisher = (game.publisher || '').trim();
+      if (publisher && publisher.toLowerCase() !== 'unknown') set.add(publisher);
+    }
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }
+
+  /** Distinct language names, sorted. */
+  allLanguages() {
+    const set = new Set();
+    for (const game of this.games) {
+      for (const language of game.languages || []) {
+        const value = String(language || '').trim();
+        if (value) set.add(value);
+      }
+    }
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }
+
+  /** Distinct link-status values present in the catalog (Working, Broken, ...). */
+  allLinkStatuses() {
+    const set = new Set();
+    for (const record of Object.values(this.linkStatus?.games || {})) {
+      for (const info of Object.values(record?.links || {})) {
+        if (info?.status) set.add(info.status);
+      }
+    }
+    return ['Working', 'Redirected', 'Broken', 'Unchecked'].filter(s => set.has(s) || s === 'Unchecked');
+  }
+
+  /** Whether a base game has any update or DLC records in the extras database. */
+  hasDlc(gameId) {
+    return this.getDlcForGame(gameId).length > 0;
+  }
+
+  hasUpdates(gameId) {
+    return this.getUpdatesForGame(gameId).length > 0;
   }
 
   /** The DLC and update IDs recorded for a base game. */
@@ -250,6 +368,46 @@ class GameDatabase {
         if (!matchesFw) return false;
       }
       
+      // Region filter (exact, case-insensitive)
+      if (this.filters.region.length > 0) {
+        const region = (game.region || '').toUpperCase();
+        if (!this.filters.region.some(r => String(r).toUpperCase() === region)) return false;
+      }
+
+      // Developer / publisher filters (exact, case-insensitive)
+      if (this.filters.developer.length > 0) {
+        const developer = (game.developer || '').toLowerCase();
+        if (!this.filters.developer.some(d => String(d).toLowerCase() === developer)) return false;
+      }
+      if (this.filters.publisher.length > 0) {
+        const publisher = (game.publisher || '').toLowerCase();
+        if (!this.filters.publisher.some(p => String(p).toLowerCase() === publisher)) return false;
+      }
+
+      // Language filter: the game must offer at least one selected language
+      if (this.filters.language.length > 0) {
+        const languages = (game.languages || []).map(l => String(l).toLowerCase());
+        if (!this.filters.language.some(l => languages.includes(String(l).toLowerCase()))) return false;
+      }
+
+      // Download-link status filter (matches the worst recorded status for the game)
+      if (this.filters.linkStatus) {
+        if (this.linkStatusOf(game.id) !== this.filters.linkStatus) return false;
+      }
+
+      // Availability of DLC / updates in the extras database
+      if (this.filters.hasDlc && !this.hasDlc(game.id)) return false;
+      if (this.filters.hasUpdates && !this.hasUpdates(game.id)) return false;
+
+      // Catalog addition date range (ISO date strings, inclusive)
+      const added = this.addedTime(game.id);
+      if (this.filters.addedMin !== null && this.filters.addedMin !== undefined) {
+        if (isNaN(added) || added < Date.parse(this.filters.addedMin)) return false;
+      }
+      if (this.filters.addedMax !== null && this.filters.addedMax !== undefined) {
+        if (isNaN(added) || added > Date.parse(this.filters.addedMax) + 24 * 3600 * 1000 - 1) return false;
+      }
+
       // Unknown placeholder sizes cannot satisfy a numeric size filter.
       const sizeStr = game.size?.game;
       const hasSizeRange = sizeRangeMin !== null || sizeRangeMax !== null;
@@ -288,26 +446,54 @@ class GameDatabase {
   searchScore(game, query) {
     const title = (game.title || '').toLowerCase();
     const id = (game.id || '').toLowerCase();
+    const legacyId = (game.legacyId || '').toLowerCase();
     const slug = (game.slug || '').toLowerCase();
     const developer = (game.developer || '').toLowerCase();
     const publisher = (game.publisher || '').toLowerCase();
     const firmware = (game.firmware || '').toLowerCase();
+    const region = (game.region || '').toLowerCase();
+    const genres = (game.genre || []).map(g => String(g).toLowerCase());
+    const languages = (game.languages || []).map(l => String(l).toLowerCase());
     const aliases = (game.aliases || []).map(a => String(a).toLowerCase());
 
-    const startsWord = text => text.split(/[^a-z0-9]+/).some(word => word.startsWith(query));
-    const matchesCredit = text => startsWord(text) || (query.length >= 4 && text.includes(query));
+    const startsWord = (text, token) => text.split(/[^a-z0-9]+/).some(word => word.startsWith(token));
+    const matchesCredit = (text, token) => startsWord(text, token) || (token.length >= 4 && text.includes(token));
+
+    // Multi-word queries match when every token appears somewhere; the tokens
+    // then each get a granularity check so "resident evil" finds the series
+    // and an exact full-title query still ranks first.
+    const tokens = query.split(/\s+/).filter(Boolean);
+    if (tokens.length > 1) {
+      const haystack = [title, id, legacyId, slug, developer, publisher, firmware, region,
+        ...genres, ...languages, ...aliases].join(' ');
+      if (!tokens.every(token => haystack.includes(token))) return null;
+      // Exact full title match always wins
+      if (title === query) return 0;
+      // Score by the best token match, plus a small penalty per extra token
+      let best = Infinity;
+      for (const token of tokens) {
+        const tokenScore = this.searchScore(game, token);
+        if (tokenScore === null) return null;
+        best = Math.min(best, tokenScore);
+      }
+      return best + 0.5;
+    }
 
     if (title === query) return 0;
     if (title.startsWith(query)) return 1;
-    if (startsWord(title)) return 2;
+    if (startsWord(title, query)) return 2;
     if (aliases.some(alias => alias === query)) return 3;
     if (aliases.some(alias => alias.startsWith(query))) return 4;
     if (title.includes(query)) return 5;
     if (aliases.some(alias => alias.includes(query))) return 6;
     if (id === query) return 7;
-    if (id.includes(query) || slug.includes(query)) return 8;
-    if (matchesCredit(developer) || matchesCredit(publisher)) return 9;
-    if (firmware.includes(query)) return 10;
+    if (id.includes(query) || legacyId.includes(query) || slug.includes(query)) return 8;
+    if (matchesCredit(developer, query) || matchesCredit(publisher, query)) return 9;
+    if (genres.some(g => g === query || g.startsWith(query))) return 10;
+    if (firmware.includes(query)) return 11;
+    if (region === query) return 12;
+    if (languages.some(l => l === query || l.startsWith(query))) return 13;
+    if (slug.includes(query)) return 14;
     return null;
   }
 
@@ -316,22 +502,44 @@ class GameDatabase {
    */
   sortGames() {
     const { sortBy, sortOrder } = this.filters;
+    // 'title' and 'name' are sort keys for the same field (catalog entries use title)
+    const sortKey = sortBy === 'name' ? 'title' : sortBy;
     this.filteredGames.sort((a, b) => {
-      let valueA = a[sortBy];
-      let valueB = b[sortBy];
+      let valueA = a[sortKey];
+      let valueB = b[sortKey];
       
       // Handle nested properties (e.g., 'size.game')
-      if (sortBy.includes('.')) {
-        const [parent, child] = sortBy.split('.');
+      if (sortKey.includes('.')) {
+        const [parent, child] = sortKey.split('.');
         valueA = a[parent]?.[child] ?? '';
         valueB = b[parent]?.[child] ?? '';
       }
       
       // Keep unknown placeholder sizes at the end in either sort direction.
-      if (sortBy === 'size.game') {
+      if (sortKey === 'size.game') {
         const aUnknown = this.isPlaceholderSize(valueA);
         const bUnknown = this.isPlaceholderSize(valueB);
         if (aUnknown !== bUnknown) return aUnknown ? 1 : -1;
+      }
+
+      // Database addition date: numeric timestamp, unknown dates always last
+      if (sortKey === 'addedAt') {
+        const aTime = this.addedTime(a.id);
+        const bTime = this.addedTime(b.id);
+        const aMissing = isNaN(aTime);
+        const bMissing = isNaN(bTime);
+        if (aMissing !== bMissing) return aMissing ? 1 : -1;
+        if (!aMissing && aTime !== bTime) return sortOrder === 'asc' ? aTime - bTime : bTime - aTime;
+        return 0;
+      }
+
+      // CUSA / PPSA ID: alphanumeric comparison of the ID itself
+      if (sortKey === 'id') {
+        const aId = String(a.id || '').toLowerCase();
+        const bId = String(b.id || '').toLowerCase();
+        if (aId < bId) return sortOrder === 'asc' ? -1 : 1;
+        if (aId > bId) return sortOrder === 'asc' ? 1 : -1;
+        return 0;
       }
 
       const aNum = this.parseSizeToGB(valueA);
@@ -359,6 +567,57 @@ class GameDatabase {
   updateFilter(key, value) {
     this.filters[key] = value;
     return this.applyFilters();
+  }
+
+  /**
+   * Most recently added catalog entries by recorded addition date.
+   * Entries without a date are never included rather than guessed.
+   */
+  recentlyAddedGames(limit = 8) {
+    const dated = this.games
+      .map(game => ({ game, time: this.addedTime(game.id) }))
+      .filter(entry => !isNaN(entry.time))
+      .sort((a, b) => b.time - a.time);
+    if (dated.length >= limit) return dated.slice(0, limit).map(entry => entry.game);
+    // Fallback when fewer dates are on file: the catalog order is the
+    // publication order of the harvest, newest first.
+    const seen = new Set(dated.map(entry => entry.game.id));
+    const rest = this.games.filter(game => !seen.has(game.id));
+    return [...dated.map(entry => entry.game), ...rest].slice(0, limit);
+  }
+
+  /**
+   * Extras (updates / DLC) ordered by the addition date of their base game,
+   * newest first. `kind` is 'update' or 'dlc'.
+   */
+  recentExtras(kind = 'dlc', limit = 6) {
+    const records = kind === 'update' ? this.getAllUpdates() : this.getAllDlc();
+    const dated = records
+      .map(record => ({ record, time: this.addedTime(record.gameId) }))
+      .filter(entry => !isNaN(entry.time))
+      .sort((a, b) => b.time - a.time || String(a.record.id).localeCompare(String(b.record.id)))
+      .map(entry => entry.record);
+    if (dated.length >= limit) return dated.slice(0, limit);
+    // Undated records come after the dated ones, in stable catalog order.
+    const seen = new Set(dated.map(r => r.id));
+    const rest = records.filter(r => !seen.has(r.id));
+    return [...dated, ...rest].slice(0, limit);
+  }
+
+  /**
+   * Pick a random game from a list, avoiding the currently shown game when the
+   * list has more than one entry.
+   */
+  randomGame(pool, avoidId = null, rng = Math.random) {
+    const list = Array.isArray(pool) && pool.length ? pool : this.games;
+    if (!list || !list.length) return null;
+    let candidates = list;
+    if (avoidId && list.length > 1) {
+      const filtered = list.filter(game => game.id !== avoidId);
+      if (filtered.length) candidates = filtered;
+    }
+    const index = Math.min(candidates.length - 1, Math.floor(rng() * candidates.length));
+    return candidates[index];
   }
 
   /**

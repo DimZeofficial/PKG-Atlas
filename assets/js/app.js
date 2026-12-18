@@ -30,10 +30,16 @@ const LS = {
   // Current page name, tolerant of clean URLs (no .html extension)
   const pageName = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
 
-  // 1. Initialize Database
+  // 1. Initialize Database (show a loading skeleton while the catalog fetches)
+  const bootGrid = document.getElementById('gameGrid');
+  if (bootGrid && typeof UI.renderSkeletonGrid === 'function') UI.renderSkeletonGrid(bootGrid, 8);
+  const bootDetail = document.getElementById('gameDetailContainer');
+  if (bootDetail) bootDetail.setAttribute('aria-busy', 'true');
+
   const db = new GameDatabase();
   window.db = db;
   await db.load();
+  if (bootDetail) bootDetail.removeAttribute('aria-busy');
 
   // Old saves were keyed with generated ids (PPSA00003); move them onto the real title IDs
   const legacyIds = {};
@@ -81,21 +87,6 @@ const LS = {
         }
       }, 0);
     }
-
-    // Listen for hash changes (back/forward, direct link, manual hash change)
-    window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.slice(1);
-      let query = '';
-      query = safeSearchHash(hash);
-      if (query && query !== (db.filters.searchQuery || '')) {
-        const searchInput = document.getElementById('searchInput');
-        if (searchInput) {
-          searchInput.value = query;
-          db.updateFilter('searchQuery', query);
-          applyFilterAndReset();
-        }
-      }
-    });
 
   }
   // 3. First visit: notice first, then the username & avatar prompt once it is dismissed
@@ -488,7 +479,19 @@ const LS = {
       const end = start + state.pageSize;
       const pageItems = state.results.slice(start, end);
 
-      UI.renderGameGrid(pageItems, gridContainer);
+      // Highlight the active search terms inside result titles
+      window.__searchHighlight = db.filters.searchQuery || '';
+      if (total === 0) {
+        UI.renderGameGrid([], gridContainer, {
+          title: db.filters.searchQuery ? `No games match "${db.filters.searchQuery}"` : 'No games match these filters',
+          body: 'Try a different spelling, fewer filters, or clear everything and start again.',
+          actionHref: 'search.html',
+          actionLabel: 'Reset search',
+          actionNav: true
+        });
+      } else {
+        UI.renderGameGrid(pageItems, gridContainer);
+      }
       updateResultCount(total, start, end);
       renderPaginationControls(totalPages);
 
@@ -563,6 +566,15 @@ const LS = {
       const params = new URLSearchParams();
       db.filters.genre.forEach(g => params.append('genre', g));
       db.filters.firmware.forEach(f => params.append('fw', f));
+      db.filters.region.forEach(r => params.append('region', r));
+      db.filters.developer.forEach(d => params.append('dev', d));
+      db.filters.publisher.forEach(pv => params.append('pub', pv));
+      db.filters.language.forEach(l => params.append('lang', l));
+      if (db.filters.linkStatus) params.set('links', db.filters.linkStatus);
+      if (db.filters.hasDlc) params.set('dlc', '1');
+      if (db.filters.hasUpdates) params.set('updates', '1');
+      if (db.filters.addedMin) params.set('addedMin', db.filters.addedMin);
+      if (db.filters.addedMax) params.set('addedMax', db.filters.addedMax);
       if (db.filters.sizeRangeMin !== null) params.set('min', String(db.filters.sizeRangeMin));
       if (db.filters.sizeRangeMax !== null) params.set('max', String(db.filters.sizeRangeMax));
       if (db.filters.hidePlaceholderSizes) params.set('hide', '1');
@@ -601,6 +613,29 @@ const LS = {
         });
       }
 
+      const regions = params.getAll('region');
+      if (regions.length) db.filters.region = regions;
+
+      const developers = params.getAll('dev');
+      if (developers.length) db.filters.developer = developers;
+
+      const publishers = params.getAll('pub');
+      if (publishers.length) db.filters.publisher = publishers;
+
+      const languages = params.getAll('lang');
+      if (languages.length) db.filters.language = languages;
+
+      const linkStatus = params.get('links') || '';
+      if (/^(Working|Redirected|Broken|Unchecked)$/.test(linkStatus)) db.filters.linkStatus = linkStatus;
+
+      if (params.get('dlc') === '1') db.filters.hasDlc = true;
+      if (params.get('updates') === '1') db.filters.hasUpdates = true;
+
+      const addedMin = params.get('addedMin') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(addedMin)) db.filters.addedMin = addedMin;
+      const addedMax = params.get('addedMax') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(addedMax)) db.filters.addedMax = addedMax;
+
       const min = parseFloat(params.get('min'));
       if (!isNaN(min)) {
         db.filters.sizeRangeMin = min;
@@ -629,12 +664,30 @@ const LS = {
       updateSizeFilterUI();
     }
 
+    function updateActiveFilterCount() {
+      const countEl = document.getElementById('activeFilterCount');
+      if (!countEl) return;
+      const f = db.filters;
+      const active = f.genre.length + f.firmware.length + f.region.length + f.developer.length +
+        f.publisher.length + f.language.length + (f.linkStatus ? 1 : 0) + (f.hasDlc ? 1 : 0) +
+        (f.hasUpdates ? 1 : 0) + (f.addedMin ? 1 : 0) + (f.addedMax ? 1 : 0) +
+        (f.sizeRangeMin !== null ? 1 : 0) + (f.sizeRangeMax !== null ? 1 : 0) +
+        (f.hidePlaceholderSizes ? 1 : 0) + (f.searchQuery ? 1 : 0);
+      countEl.textContent = active ? `${active} active` : '';
+      countEl.hidden = active === 0;
+    }
+
     function applyFilterAndReset() {
       state.results = db.applyFilters();
       state.currentPage = 1;
       renderMainGrid();
       writeUrl();
+      updateActiveFilterCount();
+      document.dispatchEvent(new CustomEvent('filters:applied'));
     }
+
+    // Custom event from the reset button (which clears filters before calling applyFilterAndReset)
+    document.addEventListener('filters:reset', updateActiveFilterCount);
 
     // Read URL query on search page
     if (searchInput) {
@@ -750,17 +803,6 @@ const LS = {
 
 
 
-    const resetBtn = document.getElementById('resetFilters');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-        if (searchInput) searchInput.value = '';
-        db.filters.genre = [];
-        db.filters.firmware = [];
-        db.filters.searchQuery = '';
-        applyFilterAndReset();
-      });
-    }
 
     // Genre Filters Sidebar Setup
     const genreListContainer = document.getElementById('genreFiltersList');
@@ -809,17 +851,48 @@ const LS = {
       });
     }
 
-    // Random Game Surprise Me Button
+    // ---------- Mobile filter drawer (below 900px the sidebar becomes a slide-in panel) ----------
+    const filterToggleEl = document.getElementById('filterToggle');
+    const filterCloseEl = document.getElementById('filterClose');
+    const filterBackdropEl = document.getElementById('filterBackdrop');
+    const filterApplyEl = document.getElementById('filterApply');
+    const filterToggleCountEl = document.getElementById('filterToggleCount');
+    const setFiltersOpen = (open) => {
+      document.body.classList.toggle('filters-open', open);
+      if (filterToggleEl) filterToggleEl.setAttribute('aria-expanded', String(open));
+      if (filterBackdropEl) filterBackdropEl.hidden = !open;
+    };
+    if (filterToggleEl) filterToggleEl.addEventListener('click', () => setFiltersOpen(!document.body.classList.contains('filters-open')));
+    if (filterCloseEl) filterCloseEl.addEventListener('click', () => setFiltersOpen(false));
+    if (filterApplyEl) filterApplyEl.addEventListener('click', () => setFiltersOpen(false));
+    if (filterBackdropEl) filterBackdropEl.addEventListener('click', () => setFiltersOpen(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('filters-open')) setFiltersOpen(false);
+    });
+    // Mirror the active count onto the mobile Filters button
+    const syncFilterToggleCount = () => {
+      if (!filterToggleCountEl) return;
+      const countEl = document.getElementById('activeFilterCount');
+      const text = countEl && !countEl.hidden ? countEl.textContent : '';
+      const match = text.match(/^(\d+)/);
+      filterToggleCountEl.textContent = match ? match[1] : '';
+      filterToggleCountEl.hidden = !match;
+    };
+    document.addEventListener('filters:applied', syncFilterToggleCount);
+    document.addEventListener('filters:reset', syncFilterToggleCount);
+    syncFilterToggleCount();
+
+    // Random Game Surprise Me Button: pick from filtered results, never the same twice in a row
     const randomBtn = document.getElementById('randomGameBtn');
     if (randomBtn) {
+      let lastRandomId = null;
       randomBtn.addEventListener('click', () => {
         const pool = state.results && state.results.length > 0 ? state.results : db.games;
-        if (pool && pool.length > 0) {
-          const randomIndex = Math.floor(Math.random() * pool.length);
-          const chosen = pool[randomIndex];
-          UI.showToast(`Rolling random game: ${chosen.title}`);
-          UI.showGameDetail(chosen);
-        }
+        const chosen = db.randomGame(pool, lastRandomId);
+        if (!chosen) return;
+        lastRandomId = chosen.id;
+        UI.showToast(`Random pick: ${chosen.title}`);
+        UI.showGameDetail(chosen);
       });
     }
 
@@ -832,16 +905,37 @@ const LS = {
       const dlcCountEl = document.getElementById('dlcCount');
       const updateQueryEl = document.getElementById('updateQuery');
       const updateRegionEl = document.getElementById('updateRegion');
+      const updateStatusEl = document.getElementById('updateStatus');
+      const dlcStatusEl = document.getElementById('dlcStatus');
+      const updateVersionEl = document.getElementById('updateVersion');
       const dlcCountBadge = document.getElementById('dlcCountBadge');
       const updateCountBadge = document.getElementById('updateCountBadge');
       const tabDlc = document.getElementById('extrasTabDlc');
       const tabUpdates = document.getElementById('extrasTabUpdates');
       const sharedLinks = db.getSharedLinkIndex();
 
+      const populateStatusSelect = (selectEl) => {
+        if (!selectEl) return;
+        ['Unchecked', 'Working', 'Broken', 'Redirected'].forEach(status => {
+          const option = document.createElement('option');
+          option.value = status;
+          option.textContent = status;
+          selectEl.appendChild(option);
+        });
+      };
+      populateStatusSelect(dlcStatusEl);
+      populateStatusSelect(updateStatusEl);
+
       const showExtrasTab = (which) => {
         const isDlc = which === 'dlc';
         dlcResultsEl.hidden = !isDlc;
         updateResultsEl.hidden = isDlc;
+        document.querySelectorAll('#extrasSearch [data-extras-tab]').forEach(el => {
+          const forDlc = el.getAttribute('data-extras-tab') === 'dlc';
+          el.hidden = forDlc !== isDlc;
+          const field = el.closest('.extras-search__field');
+          if (field) field.hidden = forDlc !== isDlc;
+        });
         if (tabDlc) {
           tabDlc.setAttribute('aria-selected', String(isDlc));
           tabDlc.className = `btn btn--sm ${isDlc ? 'btn--secondary' : 'btn--ghost'}`;
@@ -876,12 +970,24 @@ const LS = {
           </article>`;
       };
 
+      const extrasStatusMatches = (record, wanted) => {
+        if (!wanted) return true;
+        const links = Array.isArray(record.links) ? record.links : [];
+        if (!links.length) return wanted === 'Unchecked';
+        return links.some(link => {
+          const health = typeof LinkHealth !== 'undefined' && LinkHealth
+            ? LinkHealth.statusFor(link.url, sharedLinks) : { status: 'Unchecked' };
+          return health.status === wanted;
+        });
+      };
+
       const renderDlcResults = () => {
+        const statusWanted = dlcStatusEl ? dlcStatusEl.value : '';
         const records = db.filterDlc({
           query: dlcQueryEl ? dlcQueryEl.value : '',
           region: dlcRegionEl ? dlcRegionEl.value : '',
           count: dlcCountEl ? dlcCountEl.value : ''
-        });
+        }).filter(record => extrasStatusMatches(record, statusWanted));
         if (dlcCountBadge) dlcCountBadge.textContent = String(records.length);
         dlcResultsEl.innerHTML = records.length
           ? `${records.slice(0, 60).map(r => extrasItemHtml(r, 'dlc')).join('')}
@@ -890,9 +996,15 @@ const LS = {
       };
 
       const renderUpdateResults = () => {
+        const statusWanted = updateStatusEl ? updateStatusEl.value : '';
+        const versionWanted = (updateVersionEl ? updateVersionEl.value : '').trim().toLowerCase();
         const records = db.filterUpdates({
           query: updateQueryEl ? updateQueryEl.value : '',
           region: updateRegionEl ? updateRegionEl.value : ''
+        }).filter(record => {
+          if (statusWanted && !extrasStatusMatches(record, statusWanted)) return false;
+          if (versionWanted && !String(record.version || '').toLowerCase().startsWith(versionWanted)) return false;
+          return true;
         });
         if (updateCountBadge) updateCountBadge.textContent = String(records.length);
         updateResultsEl.innerHTML = records.length
@@ -915,21 +1027,17 @@ const LS = {
       if (dlcCountEl) dlcCountEl.addEventListener('change', rerender);
       if (updateQueryEl) updateQueryEl.addEventListener('input', rerender);
       if (updateRegionEl) updateRegionEl.addEventListener('change', rerender);
+      if (updateStatusEl) updateStatusEl.addEventListener('change', rerender);
+      if (dlcStatusEl) dlcStatusEl.addEventListener('change', rerender);
       if (tabDlc) tabDlc.addEventListener('click', () => showExtrasTab('dlc'));
       if (tabUpdates) tabUpdates.addEventListener('click', () => showExtrasTab('updates'));
 
-      // The reset button in the sidebar predates the extras controls; keep it resetting them too.
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          if (dlcQueryEl) dlcQueryEl.value = '';
-          if (dlcRegionEl) dlcRegionEl.value = '';
-          if (dlcCountEl) dlcCountEl.value = '';
-          if (updateQueryEl) updateQueryEl.value = '';
-          if (updateRegionEl) updateRegionEl.value = '';
-          renderDlcResults();
-          renderUpdateResults();
-        });
-      }
+      // The reset button also clears the extras controls; resetAllFilters fires
+      // a reset event so this block can stay independent of the sidebar wiring.
+      document.addEventListener('filters:reset', () => {
+        renderDlcResults();
+        renderUpdateResults();
+      });
 
       showExtrasTab('dlc');
       renderDlcResults();
@@ -944,6 +1052,282 @@ const LS = {
       state.results = db.games;
     }
     renderMainGrid();
+    updateActiveFilterCount();
+    document.dispatchEvent(new CustomEvent('filters:applied'));
+
+    const resetBtn = document.getElementById('resetFilters');
+    const resetAllFilters = () => {
+      document.querySelectorAll('.filter-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.filter-sidebar input[type="search"], .filter-sidebar input[type="date"], .filter-sidebar select').forEach(el => {
+        if (el.tagName === 'SELECT') el.selectedIndex = 0;
+        else el.value = '';
+      });
+      if (searchInput) searchInput.value = '';
+      db.filters.genre = [];
+      db.filters.firmware = [];
+      db.filters.region = [];
+      db.filters.developer = [];
+      db.filters.publisher = [];
+      db.filters.language = [];
+      db.filters.linkStatus = '';
+      db.filters.hasDlc = false;
+      db.filters.hasUpdates = false;
+      db.filters.addedMin = null;
+      db.filters.addedMax = null;
+      db.filters.sizeRangeMin = null;
+      db.filters.sizeRangeMax = null;
+      db.filters.hidePlaceholderSizes = false;
+      db.filters.searchQuery = '';
+      if (sizeMin) sizeMin.value = '';
+      if (sizeMax) sizeMax.value = '';
+      if (sizeHide) sizeHide.checked = false;
+      updateSizeFilterUI();
+      applyFilterAndReset();
+      document.dispatchEvent(new CustomEvent('filters:reset'));
+    };
+    if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
+
+    // ---------- Advanced filters (Region, Developer, Publisher, Language, Link status, DLC, Updates, Added date) ----------
+    const advancedFilters = document.getElementById('advancedFilters');
+    if (advancedFilters && pageName === 'search') {
+      const regionEl = document.getElementById('regionFilter');
+      const developerEl = document.getElementById('developerFilter');
+      const developerOptionsEl = document.getElementById('developerOptions');
+      const publisherEl = document.getElementById('publisherFilter');
+      const publisherOptionsEl = document.getElementById('publisherOptions');
+      const languageEl = document.getElementById('languageFilter');
+      const linkStatusEl = document.getElementById('linkStatusFilter');
+      const hasDlcEl = document.getElementById('hasDlcFilter');
+      const hasUpdatesEl = document.getElementById('hasUpdatesFilter');
+      const addedMinEl = document.getElementById('addedMin');
+      const addedMaxEl = document.getElementById('addedMax');
+      const advancedResetEl = document.getElementById('advancedReset');
+
+      // Region: one checkbox per region value present in the catalog
+      const populateCheckboxGroup = (container, name, values, onChange, selected = []) => {
+        if (!container) return;
+        values.forEach(value => {
+          const label = document.createElement('label');
+          label.className = 'filter-option';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.name = name;
+          cb.value = value;
+          if (selected.includes(value)) cb.checked = true;
+          cb.addEventListener('change', onChange);
+          const text = document.createElement('span');
+          text.textContent = value;
+          label.append(cb, text);
+          container.appendChild(label);
+        });
+      };
+
+      populateCheckboxGroup(
+        regionEl,
+        'regionFilter',
+        db.allRegions(),
+        () => {
+          db.updateFilter('region', Array.from(document.querySelectorAll('input[name="regionFilter"]:checked')).map(el => el.value));
+          applyFilterAndReset();
+        },
+        db.filters.region
+      );
+
+      // Developer / publisher: a filter box narrows the checkbox list, so 1,300+
+      // names stay usable without a giant static list.
+      const populateSearchableGroup = (inputEl, container, name, allValues, filterKey, searchKey, selected = []) => {
+        if (!container) return;
+        const build = () => {
+          const q = (inputEl?.value || '').trim().toLowerCase();
+          const current = new Set(Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value));
+          for (const value of selected) current.add(value);
+          const visible = allValues.filter(value => !q || value.toLowerCase().includes(q) || current.has(value));
+          container.replaceChildren();
+          // Selected values always stay visible, then the first 24 matches.
+          const selectedFirst = [...visible.filter(v => current.has(v)), ...visible.filter(v => !current.has(v))];
+          const limit = selectedFirst.slice(0, Math.max(24, current.size));
+          limit.forEach(value => {
+            const label = document.createElement('label');
+            label.className = 'filter-option';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.name = name;
+            cb.value = value;
+            cb.checked = current.has(value);
+            cb.addEventListener('change', () => {
+              const picked = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+              db.updateFilter(filterKey, picked);
+              applyFilterAndReset();
+              build();
+            });
+            const text = document.createElement('span');
+            text.textContent = value;
+            label.append(cb, text);
+            container.appendChild(label);
+          });
+          if (visible.length > limit.length) {
+            const note = document.createElement('p');
+            note.className = 'filter-option__more';
+            note.textContent = `+${visible.length - limit.length} more — keep typing to narrow`;
+            container.appendChild(note);
+          }
+          if (!visible.length) {
+            const note = document.createElement('p');
+            note.className = 'filter-option__more';
+            note.textContent = 'No match in the catalog';
+            container.appendChild(note);
+          }
+        };
+        if (inputEl) inputEl.addEventListener('input', build);
+        build();
+      };
+
+      populateSearchableGroup(developerEl, developerOptionsEl, 'developerFilter', db.allDevelopers(), 'developer', 'ps4_devFilter', db.filters.developer);
+      populateSearchableGroup(publisherEl, publisherOptionsEl, 'publisherFilter', db.allPublishers(), 'publisher', 'ps4_pubFilter', db.filters.publisher);
+
+      populateCheckboxGroup(
+        languageEl,
+        'languageFilter',
+        db.allLanguages(),
+        () => {
+          db.updateFilter('language', Array.from(document.querySelectorAll('input[name="languageFilter"]:checked')).map(el => el.value));
+          applyFilterAndReset();
+        },
+        db.filters.language
+      );
+
+      if (linkStatusEl) {
+        const statuses = db.allLinkStatuses();
+        statuses.forEach(status => {
+          const option = document.createElement('option');
+          option.value = status;
+          option.textContent = status;
+          linkStatusEl.appendChild(option);
+        });
+        linkStatusEl.value = db.filters.linkStatus || '';
+        linkStatusEl.addEventListener('change', () => {
+          db.updateFilter('linkStatus', linkStatusEl.value);
+          applyFilterAndReset();
+        });
+      }
+
+      if (hasDlcEl) {
+        hasDlcEl.checked = Boolean(db.filters.hasDlc);
+        hasDlcEl.addEventListener('change', () => {
+          db.updateFilter('hasDlc', hasDlcEl.checked);
+          applyFilterAndReset();
+        });
+      }
+      if (hasUpdatesEl) {
+        hasUpdatesEl.checked = Boolean(db.filters.hasUpdates);
+        hasUpdatesEl.addEventListener('change', () => {
+          db.updateFilter('hasUpdates', hasUpdatesEl.checked);
+          applyFilterAndReset();
+        });
+      }
+
+      const applyAddedDates = () => {
+        const min = addedMinEl && /^\d{4}-\d{2}-\d{2}$/.test(addedMinEl.value) ? addedMinEl.value : null;
+        const max = addedMaxEl && /^\d{4}-\d{2}-\d{2}$/.test(addedMaxEl.value) ? addedMaxEl.value : null;
+        db.updateFilter('addedMin', min);
+        db.updateFilter('addedMax', max);
+        applyFilterAndReset();
+      };
+      if (addedMinEl) addedMinEl.addEventListener('change', applyAddedDates);
+      if (addedMaxEl) addedMaxEl.addEventListener('change', applyAddedDates);
+
+      if (advancedResetEl) {
+        advancedResetEl.addEventListener('click', resetAllFilters);
+      }
+
+      // Reflect values read from the URL back into the widgets
+      if (db.filters.addedMin && addedMinEl) addedMinEl.value = db.filters.addedMin;
+      if (db.filters.addedMax && addedMaxEl) addedMaxEl.value = db.filters.addedMax;
+
+    }
+
+
+    // Discovery sections on the home page: Recently Added, Random pick, recent DLC/updates
+    const discoverySection = document.getElementById('discoverySections');
+    if (discoverySection) {
+      const miniGameHtml = (game) => `
+        <a class="discovery-mini" href="game-detail.html?id=${encodeURIComponent(game.id)}" data-nav="smooth">
+          <img class="discovery-mini__cover" src="${UI.attribute(UI.cover(game.coverImage))}" alt="" loading="lazy" data-fallback-src="https://images.placeholders.dev/?width=300&amp;height=400&amp;text=PS4+PKG&amp;bgColor=%2318181b&amp;textColor=%23a1a1aa">
+          <span class="discovery-mini__title">${UI.text(game.title)}</span>
+          <span class="discovery-mini__meta">${UI.text(game.id)} · ${UI.text(UI.displaySize(game.size?.game))}</span>
+        </a>`;
+
+      const recentlyAddedRow = document.getElementById('recentlyAddedRow');
+      if (recentlyAddedRow) {
+        const newest = db.recentlyAddedGames(6);
+        recentlyAddedRow.innerHTML = newest.length
+          ? newest.map(miniGameHtml).join('')
+          : '<p class="discovery-panel__note">No addition dates are on file yet.</p>';
+      }
+
+      const recentExtrasItemHtml = (record, kind) => {
+        const game = db.getGameById(record.gameId);
+        const title = record.name || (record.version ? `Update ${record.version}` : record.id);
+        const bits = [];
+        if (record.version) bits.push(`v${record.version}`);
+        if (record.firmware) bits.push(`FW ${record.firmware}`);
+        if (record.size) bits.push(UI.displaySize(record.size));
+        if (record.region) bits.push(record.region);
+        return `
+          <a class="discovery-extra" href="game-detail.html?id=${encodeURIComponent(record.gameId)}" data-nav="smooth">
+            <span class="badge badge--${kind}">${kind === 'dlc' ? 'DLC' : 'Update'}</span>
+            <span class="discovery-extra__title">${UI.text(title)}</span>
+            <span class="discovery-extra__game">${UI.text(game ? game.title : record.gameId)} · ${UI.text(record.gameId)}</span>
+            <span class="discovery-extra__meta">${UI.text(bits.join(' · '))}</span>
+          </a>`;
+      };
+
+      const recentUpdatesList = document.getElementById('recentUpdatesList');
+      if (recentUpdatesList) {
+        const recentUpdates = db.recentExtras('update', 5);
+        recentUpdatesList.innerHTML = recentUpdates.length
+          ? recentUpdates.map(r => recentExtrasItemHtml(r, 'update')).join('')
+          : '<p class="discovery-panel__note">No update records yet.</p>';
+      }
+      const recentDlcList = document.getElementById('recentDlcList');
+      if (recentDlcList) {
+        const recentDlc = db.recentExtras('dlc', 5);
+        recentDlcList.innerHTML = recentDlc.length
+          ? recentDlc.map(r => recentExtrasItemHtml(r, 'dlc')).join('')
+          : '<p class="discovery-panel__note">No DLC records yet.</p>';
+      }
+
+      // Random pick card: never identical to the previous roll
+      const randomCard = document.getElementById('homeRandomCard');
+      const randomRollBtn = document.getElementById('homeRandomBtn');
+      let lastRandomId = null;
+      const rollRandom = () => {
+        if (!randomCard) return;
+        const chosen = db.randomGame(db.games, lastRandomId);
+        if (!chosen) return;
+        lastRandomId = chosen.id;
+        const genres = Array.isArray(chosen.genre) ? chosen.genre.slice(0, 2).join(' · ') : '';
+        randomCard.innerHTML = `
+          <img class="discovery-random__cover" src="${UI.attribute(UI.cover(chosen.coverImage))}" alt="" loading="lazy" data-fallback-src="https://images.placeholders.dev/?width=300&amp;height=400&amp;text=PS4+PKG&amp;bgColor=%2318181b&amp;textColor=%23a1a1aa">
+          <div class="discovery-random__body">
+            <p class="discovery-random__title">${UI.text(chosen.title)}</p>
+            <p class="discovery-random__meta">${UI.text([chosen.id, chosen.region, genres, UI.displaySize(chosen.size?.game)].filter(Boolean).join(' · '))}</p>
+            <div class="discovery-random__actions">
+              <a class="btn btn--primary btn--sm" href="game-detail.html?id=${encodeURIComponent(chosen.id)}" data-nav="smooth">Open game page</a>
+              <button type="button" class="btn btn--ghost btn--sm" data-roll-again>Roll again</button>
+            </div>
+          </div>`;
+        randomCard.querySelector('[data-roll-again]')?.addEventListener('click', rollRandom);
+      };
+      if (randomCard) rollRandom();
+      if (randomRollBtn) {
+        randomRollBtn.addEventListener('click', () => {
+          rollRandom();
+          const chosen = lastRandomId ? db.getGameById(lastRandomId) : null;
+          if (chosen) UI.showGameDetail(chosen);
+        });
+      }
+    }
 
     // Recently viewed strip (home page only)
     const recentStrip = document.getElementById('recentStrip');

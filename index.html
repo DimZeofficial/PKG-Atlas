@@ -111,6 +111,42 @@
           <div class="recent-strip__row" id="recentStripRow"></div>
         </section>
 
+        <!-- Discovery: recently added, random pick, recent DLC & updates -->
+        <section class="discovery" id="discoverySections" aria-label="Discovery">
+          <div class="discovery__grid">
+            <div class="discovery-panel discovery-panel--random">
+              <div class="discovery-panel__head">
+                <h2 class="discovery-panel__title">Random pick</h2>
+                <button type="button" class="btn btn--secondary btn--sm" id="homeRandomBtn">Roll a game</button>
+              </div>
+              <div class="discovery-random" id="homeRandomCard" aria-live="polite"></div>
+            </div>
+            <div class="discovery-panel discovery-panel--recent">
+              <div class="discovery-panel__head">
+                <h2 class="discovery-panel__title">Recently added</h2>
+                <a class="discovery-panel__link" href="search.html?sort=addedAt:desc" data-nav="smooth">View newest first</a>
+              </div>
+              <div class="discovery-mini-row" id="recentlyAddedRow"></div>
+            </div>
+          </div>
+          <div class="discovery-panel discovery-panel--extras">
+            <div class="discovery-panel__head">
+              <h2 class="discovery-panel__title">Recently added DLC &amp; updates</h2>
+              <span class="discovery-panel__note">Separate records from the base games, linked to their parent entries.</span>
+            </div>
+            <div class="discovery-extras-grid">
+              <div class="discovery-extras-col">
+                <h3 class="discovery-extras-col__title">Updates</h3>
+                <div class="discovery-extras-list" id="recentUpdatesList"></div>
+              </div>
+              <div class="discovery-extras-col">
+                <h3 class="discovery-extras-col__title">DLC</h3>
+                <div class="discovery-extras-list" id="recentDlcList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Result count + Page size (12, 24, 48) -->
         <div class="reveal reveal--fade result-toolbar">
           <span id="resultCount" style="color: var(--color-text-secondary); font-size: 0.9rem; font-weight: 500;"></span>

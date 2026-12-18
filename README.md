@@ -8,19 +8,27 @@ Browse PS4 PKG packages: 6,990 entries pulled from PKGPS4, DLPSGAME, and SuperPS
 
 The search page carries the whole catalog and the controls to cut it down:
 
-- Search by title, package ID (CUSA or PPSA), developer, or slug.
+- Search by title, package ID (CUSA or PPSA), developer, language, or slug. Multi-word queries match when every word appears somewhere (title, ID, developer, genre, region, language) and rank exact titles first.
 - Filter by genre, using the list built from the catalog itself.
 - Filter by firmware, using the eight versions listed in the sidebar.
+- Filter by region, developer, publisher, language, download-link status (Working, Redirected, Broken, Unchecked), and whether a game has DLC or updates. Developer and publisher names come from the catalog itself and are searchable inside the sidebar.
 - Set a minimum and maximum download size in GB.
-- Sort by title, release date, or size, in either direction.
-- Show 12, 24, or 48 games per page.
-- Take one at random when you have nothing particular in mind.
+- Set an added-to-database date range, and filter DLC and updates by their own region, pack count, version and link-status fields.
+- Sort by title, release date, file size, CUSA ID, or database addition date, in either direction.
+- Show 12, 24, or 48 games per page, and combine any number of filters at once.
+- On narrow screens the filter sidebar collapses into a slide-in panel with a Filters button, and the result toolbar stays usable.
 
 Firmware notes are not normalized, so "5.xx and higher" sits next to "Works on 10.xx and higher". The sidebar filter matches on the version number inside the note, so read a hit as a rough match and open the game page before downloading.
 
 Sizes come from the source pages themselves: PKGPS4 prints the exact PKG size per region and update, and SuperPSX reports a rounded size for the rest. Entries neither source measures are marked `Unknown` and the UI shows them as "Size unknown"; the size filter has a switch to hide them.
 
 Every filter you set ends up in the address bar, so a filtered list can be bookmarked or sent to someone and it opens for them with the same results.
+
+## Discovery
+
+The home page has a discovery section: six recently added games, the newest DLC and updates with the game each belongs to, and a random-game panel ("Roll again" never repeats the current pick). Recently added ordering and the addition-date filter and sort read `data/added-dates.json`, which records the date a catalog entry first appeared on its source page. Entries without a recorded date are never given a guessed one: they sort last and drop out when a date range is set.
+
+External links (source pages and mirror downloads) carry an arrow indicator and open in a new tab with `rel="noopener noreferrer"`. Detail pages list base game, updates and DLC separately, each related record linking back to its game page. Loading states show a skeleton grid while the catalog is fetched, and empty results offer a reset link.
 
 ## Your lists
 
@@ -77,8 +85,10 @@ To refresh the cached source lists and relink the catalog:
 node harvest-sources.mjs --refresh --apply   # fetch new source pages + create missing games
 node match-source-links.mjs --apply          # fill missing / repair mismatched source links
 node fetch-sizes.mjs --workers=6             # fill sizes that are still Unknown from PKGPS4 + SuperPSX
-node scripts/validate-games.mjs              # verify ids, titles, URLs
-node --test tests/security.test.cjs
+node scripts/build-extras.mjs                # rebuild data/extras.json (updates + DLC)
+node scripts/build-added-dates.mjs           # rebuild data/added-dates.json from cached post dates
+node scripts/validate-games.mjs              # verify ids, titles, URLs, extras and dates
+node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs
 ```
 
 `fetch-sizes.mjs` caches the fetched pages in `.cache-sizes/` so a parser change can be re-run offline; `--force` re-scrapes every entry and `--source=superpsx` restricts it to one source.
