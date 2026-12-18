@@ -1,0 +1,31 @@
+name: Update changelog
+on:
+  schedule:
+    - cron: '43 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Append an entry from the latest snapshot
+        # Exits 0 with a note when nothing changed since the last snapshot.
+        run: node scripts/build-changelog.mjs
+      - name: Commit the changelog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/changelog.json data/changelog-snapshot.json
+          git diff --cached --quiet && { echo "no changelog changes"; exit 0; }
+          git commit -m "chore: update catalog changelog"
+          git pull --rebase --autostash
+          git push
