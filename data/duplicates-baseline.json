@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-18T07:19:31.413Z",
+  "gameCount": 6989,
+  "duplicateCount": 10,
+  "duplicates": [
+    {
+      "id": "CUSA00570",
+      "count": 2,
+      "titles": [
+        "Tiny Troopers Joint Ops Zombie Edition",
+        "Tiny Troopers Joint Ops"
+      ],
+      "indexes": [
+        820,
+        2519
+      ]
+    },
+    {
+      "id": "CUSA00803",
+      "count": 2,
+      "titles": [
+        "Call of Duty Advanced Warfare Atlas Limited Edition",
+        "Call of Duty Advanced Warfare"
+      ],
+      "indexes": [
+        1470,
+        2269
+      ]
+    },
+    {
+      "id": "CUSA00900",
+      "count": 2,
+      "titles": [
+        "Bloodborne Complete Edition",
+        "Bloodborne Game of the Year Edition"
+      ],
+      "indexes": [
+        1511,
+        2437
+      ]
+    },
+    {
+      "id": "CUSA01200",
+      "count": 3,
+      "titles": [
+        "Street Fighter V Champion Edition",
+        "Street Fighter V: Arcade Edition",
+        "STREET FIGHTER V"
+      ],
+      "indexes": [
+        2050,
+        2428,
+        2515
+      ]
+    },
+    {
+      "id": "CUSA03980",
+      "count": 2,
+      "titles": [
+        "BioShock Infinite The Complete Edition",
+        "BioShock Infinite"
+      ],
+      "indexes": [
+        1554,
+        2310
+      ]
+    },
+    {
+      "id": "CUSA05174",
+      "count": 2,
+      "titles": [
+        "Battlezone VR",
+        "Battlezone Gold Edition"
+      ],
+      "indexes": [
+        1560,
+        2317
+      ]
+    },
+    {
+      "id": "CUSA05969",
+      "count": 2,
+      "titles": [
+        "Call of Duty WWII Digital Deluxe",
+        "Call of Duty: WWII"
+      ],
+      "indexes": [
+        1464,
+        2436
+      ]
+    },
+    {
+      "id": "CUSA07023",
+      "count": 2,
+      "titles": [
+        "Sonic Mania",
+        "Sonic Mania Plus"
+      ],
+      "indexes": [
+        1448,
+        1449
+      ]
+    },
+    {
+      "id": "CUSA07713",
+      "count": 2,
+      "titles": [
+        "Monster Hunter World Iceborne Master Edition",
+        "Monster Hunter World"
+      ],
+      "indexes": [
+        1076,
+        2469
+      ]
+    },
+    {
+      "id": "CUSA32183",
+      "count": 2,
+      "titles": [
+        "Cult of the Lamb",
+        "Cult of the Lamb Heretic Pack"
+      ],
+      "indexes": [
+        1165,
+        1424
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: Wrong region
+description: The region or region compatibility shown for this game is not right.
+title: "Wrong region: "
+labels: []
+body:
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+  - type: input
+    id: cusa-id
+    attributes:
+      label: CUSA ID
+    validations:
+      required: true
+  - type: input
+    id: link-url
+    attributes:
+      label: Link URL
+      description: The link whose region is wrong, if it is a link.
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      placeholder: e.g. the package is EUR, not USA; the update is compatible with USA only
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: false

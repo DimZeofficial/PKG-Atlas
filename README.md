@@ -40,6 +40,19 @@ Your theme, profile name and avatar, page size, and the other settings save in t
 
 Because all of it lives in browser storage, it does not follow you to another device, and clearing this site's data deletes it. Settings has Export and Import for a JSON file of your collection, wishlist, profile, and settings, which is how you move a library to another browser or keep a copy of it.
 
+## Exporting data
+
+Settings has an Export Database row that downloads the catalog itself, and the results toolbar has Export CSV and JSON buttons for whatever the current search or filter shows. Every export runs through `assets/js/exporter.js`, which holds the serializers as pure functions so the same code produces the bytes the tests assert on.
+
+| Where | What you get |
+| --- | --- |
+| Settings → Database | The whole catalog as one JSON document: games, updates and DLC, with counts |
+| Settings → Games / Updates / DLC CSV | One table as CSV, with a UTF-8 BOM so spreadsheets read it correctly |
+| Results toolbar → Export CSV / JSON | Only the games matching the current search and filters |
+| Game page → Export Metadata | One game as JSON, including its updates, DLC and mirror links |
+
+CSV fields are escaped per RFC 4180, and a leading `=`, `+`, `@`, tab or carriage return is quoted so a spreadsheet will not evaluate it as a formula; a leading hyphen is left alone because real descriptions start with one. Mirror links are left out of the bulk documents and included in the single-game export, because the full mirror set is several megabytes. The existing library backup keeps its own format and validation and is unaffected.
+
 ## Look and feel
 
 Ten themes are in the header, from PS5 Clean white to Cyberpunk, and each one swaps the sidebar mark and the tab icon to match. Two switches in Settings turn the background orbs off and put the page into a low resource mode that drops the heavy blur and animation.
@@ -73,7 +86,7 @@ Cover art loads from IGDB when a matching cover exists. Remaining games use cove
 
 ## How it is built
 
-Static files with no build step and no dependencies: eight HTML pages, four stylesheets in `assets/css`, five scripts in `assets/js`, and the catalog as JSON. GitHub Pages serves the repository as it is, and no page loads an analytics or tracking script.
+Static files with no build step and no dependencies: ten HTML pages, four stylesheets in `assets/css`, twelve scripts in `assets/js`, and the catalog as JSON. GitHub Pages serves the repository as it is, and no page loads an analytics or tracking script.
 
 The scripts that build `data/games.json` and keep it current sit in the repository root. `harvest-sources.mjs` walks all three public indexes — the pkgps4.click homepage listing, the DLPSGAME WordPress API (PS4 category), and the SuperPSX WordPress API (PS4 category) — linking new pages onto existing entries and creating entries for games no source in the catalog had yet. `match-source-links.mjs` fills missing links and repairs mismatched ones across all three sources using the cached source indexes. `source-match.mjs` holds the shared title matcher. `add-superpsx-links.mjs` fills in `links.superpsx` for entries added by other sources. `fix-harvest-entries.mjs` decodes leftover HTML entities in titles and merges same-title duplicates across sources.
 
@@ -88,8 +101,12 @@ node fetch-sizes.mjs --workers=6             # fill sizes that are still Unknown
 node scripts/build-extras.mjs                # rebuild data/extras.json (updates + DLC)
 node scripts/build-added-dates.mjs           # rebuild data/added-dates.json from cached post dates
 node scripts/validate-games.mjs              # verify ids, titles, URLs, extras and dates
-node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs
+node scripts/check-integrity.mjs             # cross-file references: extras, mirrors, dates
+node scripts/check-duplicates.mjs            # fail on a duplicate id that is not in the baseline
+node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs tests/export.test.cjs
 ```
+
+`check-duplicates.mjs` compares against `data/duplicates-baseline.json`, which records the duplicate ids the catalog already carries; a new duplicate fails the run, and a resolved one is reported as a note. `--update` rewrites the baseline once a merge has landed.
 
 `fetch-sizes.mjs` caches the fetched pages in `.cache-sizes/` so a parser change can be re-run offline; `--force` re-scrapes every entry and `--source=superpsx` restricts it to one source.
 

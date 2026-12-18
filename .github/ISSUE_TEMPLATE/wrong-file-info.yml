@@ -1,0 +1,37 @@
+name: Incorrect file information
+description: Size, firmware, version, languages, or other file details are wrong.
+title: "Incorrect file information: "
+labels: []
+body:
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+  - type: input
+    id: cusa-id
+    attributes:
+      label: CUSA ID
+    validations:
+      required: true
+  - type: input
+    id: link-url
+    attributes:
+      label: Link URL
+      description: The link the information belongs to, if it applies to one link.
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      placeholder: e.g. the size is 12.4 GB, not 10 GB; firmware is 9.50; version should be 1.04
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: false

@@ -1,0 +1,344 @@
+{
+  "generatedAt": "2026-12-18T00:20:40.626Z",
+  "source": "data/changelog-snapshot.json diffs and git history",
+  "entries": [
+    {
+      "date": "2026-12-18T00:20:40.614Z",
+      "commit": "3ddbe3e",
+      "summary": "Initial changelog: catalog snapshot recorded",
+      "newGames": [],
+      "newGamesTotal": 0,
+      "removedGames": [],
+      "removedGamesTotal": 0,
+      "newUpdates": [],
+      "newUpdatesTotal": 0,
+      "newDlc": [],
+      "newDlcTotal": 0,
+      "metadataCorrections": [],
+      "metadataCorrectionsTotal": 0,
+      "duplicateIdsRemoved": [],
+      "history": [
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "cacee0a23f43f0019bad3c13397e685c4a4aa20e",
+          "date": "2026-12-17T23:28:06Z",
+          "subject": "feat: improve download link management",
+          "files": [
+            ".github/workflows/check-links.yml",
+            ".github/workflows/validate.yml",
+            "assets/css/components.css",
+            "assets/js/app.js",
+            "assets/js/data.js",
+            "assets/js/link-health.js",
+            "assets/js/security.js",
+            "assets/js/ui.js",
+            "backlog.html",
+            "data/links-status.json",
+            "data/package-links.json",
+            "game-detail.html"
+          ]
+        },
+        {
+          "type": "removed-duplicates",
+          "types": [
+            "removed-duplicates"
+          ],
+          "hash": "c6b1eab62693ec7dd61a52c270149e772d9a031c",
+          "date": "2026-12-17T23:21:54Z",
+          "subject": "Merge duplicate As Dusk Falls entries under CUSA44527",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "f67b9af1d798ccb45d00b7ef5804f5cd02d77171",
+          "date": "2026-12-17T23:16:23Z",
+          "subject": "Tighten PKG size parsing and recover three more sizes",
+          "files": [
+            "data/games.json",
+            "fetch-sizes.mjs"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "ba5a2fc25420339cd4cdd962d9353bf1671d664e",
+          "date": "2026-12-17T22:11:22Z",
+          "subject": "Fill real download sizes and correct catalog entries",
+          "files": [
+            ".gitignore",
+            "README.md",
+            "assets/js/app.js",
+            "assets/js/data.js",
+            "assets/js/ui.js",
+            "data/games.json",
+            "fetch-sizes.mjs",
+            "scripts/validate-games.mjs",
+            "search.html"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "30d83447aab735361efd4f9c055e8f81b56f1b68",
+          "date": "2026-12-16T17:44:47Z",
+          "subject": "Reuse covers for duplicate title variants",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "3b616166244b70b8a96d5ae52ca7461d8d5995a8",
+          "date": "2026-12-16T07:55:49Z",
+          "subject": "Match source links across edition and slug variants",
+          "files": [
+            "README.md",
+            "add-superpsx-links.mjs",
+            "data/games.json",
+            "harvest-sources.mjs",
+            "match-source-links.mjs",
+            "source-match.mjs",
+            "tests/security.test.cjs"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "4d3d323b1b42f2f319588e24ac7a28a99de87420",
+          "date": "2026-12-15T23:44:35Z",
+          "subject": "Expand PS4 catalog to every game on PKGPS4, DLPSGAME, and SuperPSX",
+          "files": [
+            ".gitignore",
+            "README.md",
+            "assets/js/security.js",
+            "data/games.json",
+            "fix-harvest-entries.mjs",
+            "harvest-sources.mjs",
+            "tests/security.test.cjs"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "f025fa938b85faa5d128e53cb24a18519eb627b2",
+          "date": "2026-12-15T22:23:06Z",
+          "subject": "Add SuperPSX as a catalog source with link matcher and UI row",
+          "files": [
+            "README.md",
+            "add-superpsx-links.mjs",
+            "assets/js/ui.js",
+            "data/games.json",
+            "data/superpsx-slugs.json",
+            "tests/security.test.cjs"
+          ]
+        },
+        {
+          "type": "removed-duplicates",
+          "types": [
+            "removed-duplicates",
+            "corrected-metadata"
+          ],
+          "hash": "b5decbfacde437d1ab5a59d9d106e709b6f98d49",
+          "date": "2026-11-14T22:18:22Z",
+          "subject": "Remove duplicate catalog entries",
+          "files": [
+            "data/games.json",
+            "scripts/validate-games.mjs"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "18283402d947f7a13b06ce61e805066a9a0b599e",
+          "date": "2026-11-09T23:44:57Z",
+          "subject": "Rank search hits by relevance and expand aliases to 202 games",
+          "files": [
+            "assets/js/data.js",
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata",
+            "updated-download-links"
+          ],
+          "hash": "6354317f19a0fd988398b5e25c12a198c65d4eb8",
+          "date": "2026-11-09T18:27:32Z",
+          "subject": "Add short-name aliases for search and display, and drop dead pkgps4 links",
+          "files": [
+            "assets/css/components.css",
+            "assets/js/data.js",
+            "assets/js/ui.js",
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "7e9eb539c62795d4edcd2e227adfa5076582125d",
+          "date": "2026-10-17T15:34:50+01:00",
+          "subject": "Give every game its real PS4 title code and region",
+          "files": [
+            "README.md",
+            "assets/js/app.js",
+            "assets/js/data.js",
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "28aa8f21adc27b2c78ecef956535515a8354cd65",
+          "date": "2026-10-15T21:16:32+01:00",
+          "subject": "Update real game sizes for additional placeholder games from Ducumon and MediaFire",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "ad7637b092a3af7df46f69f4e427f5b7930c1a5b",
+          "date": "2026-10-15T21:10:38+01:00",
+          "subject": "Add backup & restore, genre filters, random game picker, firmware requirements, and real sizes",
+          "files": [
+            "assets/js/app.js",
+            "assets/js/data.js",
+            "assets/js/ui.js",
+            "data/games.json",
+            "search.html"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "d8b8bd19f259f23c3b73d0dd7d4543741028c828",
+          "date": "2026-10-12T22:01:57+01:00",
+          "subject": "Update dlpsgame links with improved edition-aware matching (Roman numerals, WWII->WW2, digital-deluxe-edition, gold-edition, deluxe-edition)",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "d9290651ee5f462025690f7a7f1ad192e82b33d8",
+          "date": "2026-10-10T20:09:47+01:00",
+          "subject": "Restore valid data/games.json from commit 046eee4",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "450dd97b55ebbe9550d865ca8ab58e844cd0a1ab",
+          "date": "2026-10-10T20:04:00+01:00",
+          "subject": "Update sizes for several games (28.40 GB, 2.45 GB, 1.85 GB, 6.50 GB etc.)",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata",
+            "updated-download-links"
+          ],
+          "hash": "046eee42e52867774ab8e6aac91f2fcfa2982bf7",
+          "date": "2026-10-10T18:57:37+01:00",
+          "subject": "Update data/games.json: Blueys firmware 5.05, size 725.35 MB, dlpsgame link added",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "ba7643554f96347207975a5cbb6ec3a89ee6fbee",
+          "date": "2026-10-10T18:39:35+01:00",
+          "subject": "Fix JSON syntax: missing comma after pkgps4 field (re-commit to ensure push)",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "64f83e390c1e4d082d83468181886d27c1719136",
+          "date": "2026-10-09T17:27:16+01:00",
+          "subject": "Fix JSON syntax: missing comma after pkgps4 field",
+          "files": [
+            "data/games.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata",
+            "updated-download-links"
+          ],
+          "hash": "20d9194d1d937f238fd26f20aefa4fd8b5111cf6",
+          "date": "2026-10-09T17:19:15+01:00",
+          "subject": "Fetch real PS4 game sizes: populate size.game from pkgps4/ducumon/host sources; update data/games.json",
+          "files": [
+            "data/games.json",
+            "fetch-sizes.py"
+          ]
+        },
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "328018fb7edc5e900d84d535a4896478249f6237",
+          "date": "2026-10-09T12:51:41+01:00",
+          "subject": "feat: add sitemap-verified DLPSGAME source to every game",
+          "files": [
+            "assets/css/components.css",
+            "assets/js/ui.js",
+            "data/games.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

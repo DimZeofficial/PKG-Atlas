@@ -468,6 +468,17 @@ const LS = {
       results: db.games
     };
 
+    // Export the current result set. These buttons only exist on index and
+    // search, so both lookups are guarded.
+    const csvExportBtn = document.getElementById('exportResultsCsvBtn');
+    if (csvExportBtn) {
+      csvExportBtn.addEventListener('click', () => UI.exportResults(state.results, 'csv'));
+    }
+    const jsonExportBtn = document.getElementById('exportResultsJsonBtn');
+    if (jsonExportBtn) {
+      jsonExportBtn.addEventListener('click', () => UI.exportResults(state.results, 'json'));
+    }
+
     function renderMainGrid() {
       const total = state.results.length;
       const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
@@ -1400,6 +1411,29 @@ const LS = {
     const wishlistBtn = e.target.closest('.btn--wishlist');
     const shareBtn = e.target.closest('[data-share-id]');
     const gameCard = e.target.closest('.game-card');
+    const reportBtn = e.target.closest('.report-btn');
+    const exportGameBtn = e.target.closest('[data-export-game-id]');
+
+    if (exportGameBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const game = db.getGameById(exportGameBtn.dataset.exportGameId);
+      if (game) UI.exportGameMetadata(game);
+      return;
+    }
+
+    if (reportBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      UI.openReportDialog({
+        gameId: reportBtn.dataset.reportGame || '',
+        url: reportBtn.dataset.reportUrl || '',
+        category: reportBtn.dataset.reportCategory || 'broken-link',
+        extraId: reportBtn.dataset.reportExtra || '',
+        extraKind: reportBtn.dataset.reportExtraKind || ''
+      });
+      return;
+    }
 
     if (downloadBtn) {
       e.stopPropagation();

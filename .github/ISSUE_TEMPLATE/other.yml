@@ -1,0 +1,36 @@
+name: Other issue
+description: Anything else about a catalog entry, DLC, update, or link.
+title: "Issue: "
+labels: []
+body:
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+    validations:
+      required: true
+  - type: input
+    id: cusa-id
+    attributes:
+      label: CUSA ID
+    validations:
+      required: true
+  - type: input
+    id: link-url
+    attributes:
+      label: Link URL
+      description: If the issue is about a specific link.
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: false

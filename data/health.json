@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-12-18T07:20:02.295Z",
+  "valid": true,
+  "checks": {
+    "entries": 6989,
+    "mirror link records": 6978,
+    "link status records": 60,
+    "update records": 2486,
+    "DLC records": 853
+  },
+  "errors": [],
+  "totals": {
+    "games": 6989,
+    "dlc": 853,
+    "updates": 2486,
+    "extras": 3339,
+    "datedGames": 6840,
+    "mirrorLinks": 29495
+  },
+  "duplicates": {
+    "ids": 10,
+    "extraEntries": 11,
+    "list": [
+      {
+        "id": "CUSA01200",
+        "count": 3
+      },
+      {
+        "id": "CUSA00570",
+        "count": 2
+      },
+      {
+        "id": "CUSA00803",
+        "count": 2
+      },
+      {
+        "id": "CUSA00900",
+        "count": 2
+      },
+      {
+        "id": "CUSA03980",
+        "count": 2
+      },
+      {
+        "id": "CUSA05174",
+        "count": 2
+      },
+      {
+        "id": "CUSA05969",
+        "count": 2
+      },
+      {
+        "id": "CUSA07023",
+        "count": 2
+      },
+      {
+        "id": "CUSA07713",
+        "count": 2
+      },
+      {
+        "id": "CUSA32183",
+        "count": 2
+      }
+    ]
+  },
+  "missingMetadata": {
+    "total": 19955,
+    "fields": {
+      "developer": 4615,
+      "publisher": 6989,
+      "releaseDate": 211,
+      "genre": 197,
+      "languages": 0,
+      "description": 3,
+      "firmware": 4377,
+      "size": 3563
+    }
+  },
+  "missingArtwork": {
+    "count": 0,
+    "list": []
+  },
+  "invalidUrls": {
+    "count": 0,
+    "list": []
+  },
+  "links": {
+    "checked": 236,
+    "unchecked": 75,
+    "broken": 57,
+    "redirected": 114,
+    "working": 65,
+    "gamesWithStatus": 60,
+    "totalCheckedRecords": 311,
+    "extras": {
+      "updateLinks": 5894,
+      "updateUnchecked": 5894,
+      "dlcLinks": 1069,
+      "dlcUnchecked": 1069,
+      "updateBroken": 0,
+      "dlcBroken": 0
+    }
+  },
+  "lastValidation": "2026-12-18T07:20:02.295Z",
+  "completeness": 64.3,
+  "validation": {
+    "valid": true,
+    "checks": {
+      "entries": 6989,
+      "mirror link records": 6978,
+      "link status records": 60,
+      "update records": 2486,
+      "DLC records": 853
+    },
+    "errors": 0
+  }
+}

@@ -53,6 +53,14 @@
             <a href="owned" class="sidebar__subitem" data-nav="smooth">Owned</a>
           </div>
         </div>
+        <a href="health.html" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          Health
+        </a>
+        <a href="changelog.html" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Changelog
+        </a>
         <button type="button" class="sidebar__nav-item" id="sidebarProfileLink">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
           Profile
@@ -151,6 +159,8 @@
         <div class="reveal reveal--fade result-toolbar">
           <span id="resultCount" style="color: var(--color-text-secondary); font-size: 0.9rem; font-weight: 500;"></span>
           <div class="result-toolbar__controls">
+            <button type="button" id="exportResultsCsvBtn" class="btn btn--ghost" title="Download the current results as CSV">Export CSV</button>
+            <button type="button" id="exportResultsJsonBtn" class="btn btn--ghost" title="Download the current results as JSON">JSON</button>
             <label class="result-toolbar__label" for="pageSize">Per page:</label>
             <select id="pageSize" class="form-select form-select--sm">
               <option value="12">12</option>
@@ -187,6 +197,8 @@
   <script src="assets/js/security.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/link-health.js"></script>
+  <script src="assets/js/exporter.js"></script>
+  <script src="assets/js/report-issues.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/sidebar-nav.js"></script>
   <script src="assets/js/mobile-nav.js"></script>

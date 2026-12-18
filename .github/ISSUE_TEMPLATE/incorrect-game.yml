@@ -1,0 +1,39 @@
+name: Incorrect game
+description: The entry points to a different game, or the title and details do not match the package.
+title: "Incorrect game: "
+labels: []
+body:
+  - type: input
+    id: game-title
+    attributes:
+      label: Game title
+      description: The title currently shown in the catalog.
+    validations:
+      required: true
+  - type: input
+    id: cusa-id
+    attributes:
+      label: CUSA ID
+      placeholder: e.g. CUSA27914
+    validations:
+      required: true
+  - type: input
+    id: link-url
+    attributes:
+      label: Link URL
+      description: The link that points to the wrong game, if it is a link.
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      placeholder: e.g. this page is for a different region, or the title belongs to another package
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: false

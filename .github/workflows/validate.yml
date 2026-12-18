@@ -12,4 +12,6 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate-games.mjs
-      - run: node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs
+      - run: node scripts/check-integrity.mjs
+      - run: node scripts/check-duplicates.mjs
+      - run: node --test tests/security.test.cjs tests/link-health.test.cjs tests/extras.test.cjs tests/discovery.test.cjs tests/export.test.cjs

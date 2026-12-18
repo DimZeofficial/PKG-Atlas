@@ -364,6 +364,102 @@ const UI = {
     if (closeBtn) closeBtn.focus();
   },
 
+
+  /**
+   * Report button for an external link or a game record. Opens the report
+   * dialog, which builds a GitHub issue draft carrying the game title, CUSA ID
+   * and URL so no account on this site is needed.
+   */
+  reportButton(target, attrs = {}) {
+    const { category, url = '', extraId = '', extraKind = '' } = attrs;
+    const parts = ['type="button"', 'class="btn btn--ghost btn--sm report-btn"', `data-report-category="${this.attribute(category || 'broken-link')}"`];
+    if (url) parts.push(`data-report-url="${this.attribute(url)}"`);
+    if (target?.id) parts.push(`data-report-game="${this.attribute(target.id)}"`);
+    if (extraId) parts.push(`data-report-extra="${this.attribute(extraId)}"`);
+    if (extraKind) parts.push(`data-report-extra-kind="${this.attribute(extraKind)}"`);
+    return `<button ${parts.join(' ')} title="Report a problem">Report</button>`;
+  },
+
+  /** Build the report dialog markup for the current page. */
+  openReportDialog({ gameId, url = '', category = 'broken-link', extraId = '', extraKind = '' } = {}) {
+    if (typeof ReportIssues === 'undefined') return;
+    const db = (typeof window !== 'undefined' && window.db) ? window.db : null;
+    const game = gameId && db ? db.getGameById(gameId) : null;
+    if (!game) { if (typeof this.showToast === 'function') this.showToast('Could not open report: game not found.'); return; }
+    let modal = document.getElementById('reportModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'reportModal';
+      modal.className = 'modal report-modal';
+      modal.innerHTML = `
+        <div class="modal__content modal__content--report" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+          <div class="modal__header">
+            <h2 class="modal__title" id="reportModalTitle">Report an issue</h2>
+            <button class="modal__close" type="button" aria-label="Close report dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="modal__body"></div>
+        </div>`;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('modal--active'); });
+      modal.querySelector('.modal__close').addEventListener('click', () => modal.classList.remove('modal--active'));
+    }
+    const body = modal.querySelector('.modal__body');
+    let extra = null;
+    if (extraId && db) {
+      const map = extraKind === 'dlc' ? db.extras?.dlc : db.extras?.updates;
+      const rec = map && map[extraId];
+      if (rec) extra = { id: rec.id || extraId, kind: extraKind === 'dlc' ? 'dlc' : 'update' };
+    }
+    const options = ReportIssues.CATEGORIES.map(c =>
+      `<option value="${this.attribute(c.id)}" ${c.id === category ? 'selected' : ''}>${this.text(c.label)}</option>`).join('');
+    const gameLine = [game.id, game.region, game.developer].filter(Boolean).map(v => this.text(v)).join(' · ');
+    body.innerHTML = `
+      <form class="report-form" novalidate>
+        <div class="report-form__context">
+          <div class="report-form__cover-wrap"><img class="report-form__cover" src="${this.attribute(this.cover(game.coverImage))}" alt=""></div>
+          <div class="report-form__context-text">
+            <p class="report-form__game-title">${this.text(game.title)}</p>
+            <p class="report-form__game-meta">${gameLine}</p>
+            ${url ? `<p class="report-form__url"><span class="report-form__label">Link</span> <code>${this.text(url)}</code></p>` : ''}
+            ${extra ? `<p class="report-form__url"><span class="report-form__label">Related record</span> <code>${this.text(extra.id)}</code> <span class="badge badge--${extra.kind === 'dlc' ? 'dlc' : 'update'}">${extra.kind === 'dlc' ? 'DLC' : 'Update'}</span></p>` : ''}
+          </div>
+        </div>
+        <label class="report-form__field">
+          <span class="report-form__label">What kind of issue is it?</span>
+          <select class="form-select" name="category">${options}</select>
+        </label>
+        <label class="report-form__field">
+          <span class="report-form__label">Tell us more (optional)</span>
+          <textarea class="form-input report-form__textarea" name="description" rows="3" placeholder="e.g. 404 not found, file removed, wrong region, size should be 12.4 GB"></textarea>
+        </label>
+        <p class="report-form__hint">This opens a prefilled GitHub issue in a new tab. No PKG Atlas account is needed; GitHub will ask you to sign in to submit.</p>
+        <div class="report-form__actions">
+          <button type="submit" class="btn btn--primary report-form__submit">Open GitHub issue</button>
+          <button type="button" class="btn btn--ghost" data-report-cancel>Cancel</button>
+        </div>
+      </form>`;
+    const form = body.querySelector('form');
+    form.querySelector('[data-report-cancel]').addEventListener('click', () => modal.classList.remove('modal--active'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selected = form.querySelector('[name="category"]').value;
+      const description = form.querySelector('[name="description"]').value.trim();
+      const report = ReportIssues.buildReport({
+        category: selected,
+        game,
+        url,
+        extra: extra ? { id: extra.id, kind: extra.kind === 'dlc' ? 'DLC' : 'Update' } : null,
+        description,
+        page: window.location.pathname.split('/').pop() + window.location.search
+      });
+      window.open(report.url, '_blank', 'noopener');
+      modal.classList.remove('modal--active');
+      if (typeof this.showToast === 'function') this.showToast('GitHub issue opened in a new tab.');
+    });
+    modal.classList.add('modal--active');
+    form.querySelector('[name="category"]').focus();
+  },
+
   /**
    * Build HTML for game detail modal / dedicated game page
    * (Removed .reveal classes so contents are immediately visible)
@@ -415,6 +511,9 @@ const UI = {
             <button class="btn btn--ghost" data-share-id="${this.attribute(game.id)}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;"><path d="M9 9h10v10H9zM5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Link
             </button>
+            <button class="btn btn--ghost" data-export-game-id="${this.attribute(game.id)}" title="Download this game's full metadata as JSON">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Export Metadata
+            </button>
           </div>
         </div>
       </div>
@@ -429,6 +528,7 @@ const UI = {
             </div>
             <div class="download-item__actions">
               <a href="${this.source(game.links?.pkgps4, 'pkgps4')}" class="btn btn--primary is-external" target="_blank" rel="noopener noreferrer">Open PKGPS4 Link ${this.externalIcon()}</a>
+              ${this.reportButton(game, { category: 'broken-link', url: this.source(game.links?.pkgps4, 'pkgps4') })}
             </div>
           </div>
         ` : ''}
@@ -439,7 +539,8 @@ const UI = {
           </div>
           <div class="download-item__actions">
             ${this.source(game.links?.dlpsgame, 'dlpsgame')
-              ? `<a href="${this.source(game.links?.dlpsgame, 'dlpsgame')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open DLPSGAME Link ${this.externalIcon()}</a>`
+              ? `<a href="${this.source(game.links?.dlpsgame, 'dlpsgame')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open DLPSGAME Link ${this.externalIcon()}</a>
+                 ${this.reportButton(game, { category: 'broken-link', url: this.source(game.links?.dlpsgame, 'dlpsgame') })}`
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
@@ -452,7 +553,8 @@ const UI = {
           </div>
           <div class="download-item__actions">
             ${this.source(game.links?.superpsx, 'superpsx')
-              ? `<a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open SuperPSX Link ${this.externalIcon()}</a>`
+              ? `<a href="${this.source(game.links?.superpsx, 'superpsx')}" class="btn btn--secondary is-external" target="_blank" rel="noopener noreferrer">Open SuperPSX Link ${this.externalIcon()}</a>
+                 ${this.reportButton(game, { category: 'broken-link', url: this.source(game.links?.superpsx, 'superpsx') })}`
               : `<span class="download-item__unavailable">Unavailable</span>`}
           </div>
         </div>
@@ -550,6 +652,7 @@ const UI = {
               </div>
               <div class="download-mirror__actions">
                 <a href="${this.attribute(url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
+                <button type="button" class="btn btn--ghost btn--sm report-btn" data-report-issue data-report-url="${this.attribute(url)}" data-report-game="${this.attribute(record.gameId)}" data-report-extra="${this.attribute(record.id)}" data-report-extra-kind="${kind}">Report issue</button>
               </div>
             </li>`;
         }).join('');
@@ -561,7 +664,8 @@ const UI = {
         if (record.region) meta.push(`<span class="extras-item__meta"><strong>Region</strong> ${this.text(record.region)}</span>`);
         if (record.count != null) meta.push(`<span class="extras-item__meta"><strong>Packs</strong> ${this.text(record.count)}</span>`);
         const sourcePage = record.sourcePage && CatalogURLs.valid(record.sourcePage, record.source === 'pkgps4' ? 'pkgps4' : record.source === 'superpsx' ? 'superpsx' : 'dlpsgame')
-          ? `<a class="extras-item__source is-external" href="${this.attribute(record.sourcePage)}" target="_blank" rel="noopener noreferrer">Source page ${this.externalIcon()}</a>` : '';
+          ? `<a class="extras-item__source is-external" href="${this.attribute(record.sourcePage)}" target="_blank" rel="noopener noreferrer">Source page ${this.externalIcon()}</a>
+             <button type="button" class="btn btn--ghost btn--sm report-btn" data-report-issue data-report-url="${this.attribute(record.sourcePage)}" data-report-game="${this.attribute(record.gameId)}" data-report-extra="${this.attribute(record.id)}" data-report-extra-kind="${kind}" data-report-category="wrong-file-info">Report</button>` : '';
         return `
           <article class="extras-item extras-item--${kind}" data-extra-id="${this.attribute(record.id)}">
             <div class="extras-item__head">
@@ -639,6 +743,7 @@ const UI = {
             <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
             <button type="button" class="btn btn--ghost btn--sm" data-recheck>Recheck</button>
             <button type="button" class="btn btn--ghost btn--sm btn--danger-ghost" data-report>Report broken</button>
+            <button type="button" class="btn btn--ghost btn--sm report-btn" data-report-issue data-report-url="${this.attribute(link.url)}" data-report-game="${this.attribute(gameId)}">Report issue</button>
           </div>
         </li>
       `);
@@ -872,6 +977,146 @@ const UI = {
    * Open Settings Modal
    * Controls: Lower Resource Mode (on/off), Games Per Page (12, 24, 48), Backup & Restore
    */
+  /**
+   * Save serialized export content. Every catalog export ends up here so a
+   * blocked download is reported instead of silently doing nothing.
+   */
+  saveExport(filename, content, mime, message) {
+    if (typeof CatalogExport === 'undefined' || !CatalogExport.download(filename, content, mime)) {
+      this.showToast('Export failed: this browser blocked the download.');
+      return false;
+    }
+    this.showToast(message || `Exported ${filename}`);
+    return true;
+  },
+
+  /** Context for the serializers, built from whatever the catalog has loaded. */
+  exportContext(games) {
+    if (typeof CatalogExport === 'undefined') return null;
+    const db = window.db;
+    return CatalogExport.makeContext({
+      games: Array.isArray(games) ? games : [],
+      extras: db?.extras || null,
+      addedDates: db?.addedDates || null,
+      linkStatus: db?.linkStatus || null,
+      packageLinks: db?.packageLinks || null
+    });
+  },
+
+  /**
+   * Catalog-level export. `kind` selects the document: 'database' (full JSON),
+   * 'gamesCsv', 'updatesCsv', 'dlcCsv', or 'extrasJson'. Mirror links are left
+   * out of the bulk documents — they are the largest part of the catalog.
+   */
+  exportCatalog(kind) {
+    if (typeof CatalogExport === 'undefined') {
+      this.showToast('Export unavailable: the exporter did not load.');
+      return false;
+    }
+    const db = window.db;
+    if (!db || !Array.isArray(db.games)) {
+      this.showToast('Export unavailable: the catalog is still loading.');
+      return false;
+    }
+    const extras = db.extras || null;
+    const ctx = this.exportContext(db.games);
+    const stamp = CatalogExport.stamp();
+    const updates = Object.values(extras?.updates || {});
+    const dlc = Object.values(extras?.dlc || {});
+
+    if (kind === 'gamesCsv') {
+      return this.saveExport(
+        `pkg-atlas-games-${stamp}.csv`,
+        CatalogExport.gamesToCsv(db.games, ctx, { bom: true }),
+        'text/csv;charset=utf-8',
+        `Exported ${db.games.length} games as CSV.`
+      );
+    }
+    if (kind === 'updatesCsv') {
+      return this.saveExport(
+        `pkg-atlas-updates-${stamp}.csv`,
+        CatalogExport.updatesToCsv(updates, ctx, { bom: true }),
+        'text/csv;charset=utf-8',
+        `Exported ${updates.length} updates as CSV.`
+      );
+    }
+    if (kind === 'dlcCsv') {
+      return this.saveExport(
+        `pkg-atlas-dlc-${stamp}.csv`,
+        CatalogExport.dlcToCsv(dlc, ctx, { bom: true }),
+        'text/csv;charset=utf-8',
+        `Exported ${dlc.length} DLC packs as CSV.`
+      );
+    }
+    if (kind === 'extrasJson') {
+      return this.saveExport(
+        `pkg-atlas-extras-${stamp}.json`,
+        JSON.stringify(CatalogExport.extrasToJson(updates, dlc, ctx), null, 2),
+        'application/json',
+        `Exported ${updates.length} updates and ${dlc.length} DLC packs.`
+      );
+    }
+    return this.saveExport(
+      `pkg-atlas-database-${stamp}.json`,
+      JSON.stringify(CatalogExport.databaseToJson({
+        games: db.games, extras,
+        addedDates: db.addedDates || null,
+        linkStatus: db.linkStatus || null,
+        packageLinks: db.packageLinks || null
+      }), null, 2),
+      'application/json',
+      `Exported the full database (${db.games.length} games).`
+    );
+  },
+
+  /** Export an arbitrary game set — the current search or filter results. */
+  exportResults(games, format = 'csv', label = 'filtered results') {
+    if (typeof CatalogExport === 'undefined') {
+      this.showToast('Export unavailable: the exporter did not load.');
+      return false;
+    }
+    const list = Array.isArray(games) ? games : [];
+    if (!list.length) {
+      this.showToast('Nothing to export: no games match right now.');
+      return false;
+    }
+    const ctx = this.exportContext(list);
+    const stamp = CatalogExport.stamp();
+    if (format === 'json') {
+      const doc = CatalogExport.gamesToJson(list, ctx, { label, includeMirrorLinks: false });
+      return this.saveExport(
+        `pkg-atlas-results-${stamp}.json`,
+        JSON.stringify(doc, null, 2),
+        'application/json',
+        `Exported ${list.length} games as JSON.`
+      );
+    }
+    return this.saveExport(
+      `pkg-atlas-results-${stamp}.csv`,
+      CatalogExport.gamesToCsv(list, ctx, { bom: true }),
+      'text/csv;charset=utf-8',
+      `Exported ${list.length} games as CSV.`
+    );
+  },
+
+  /** Export one game's complete metadata, mirror links included. */
+  exportGameMetadata(game) {
+    if (typeof CatalogExport === 'undefined' || !game) {
+      this.showToast('Export unavailable for this game.');
+      return false;
+    }
+    // The game is passed as its own set so its extras records resolve a title.
+    const ctx = this.exportContext([game]);
+    const doc = CatalogExport.gameToDocument(game, ctx, { includeMirrorLinks: true });
+    const safeId = String(game.id).replace(/[^A-Za-z0-9._-]+/g, '_');
+    return this.saveExport(
+      `pkg-atlas-${safeId}-${CatalogExport.stamp()}.json`,
+      JSON.stringify(doc, null, 2),
+      'application/json',
+      `Exported metadata for ${game.title}.`
+    );
+  },
+
   openSettingsModal() {
     let modal = document.getElementById('settingsModal');
     if (!modal) {
@@ -942,6 +1187,20 @@ const UI = {
                     Import
                     <input type="file" id="importDataInput" accept=".json" style="display:none;" />
                   </label>
+                </div>
+              </div>
+
+              <!-- Setting 5: Database export -->
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-title" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/></svg>Export Database</span>
+                  <span class="setting-desc">Download the whole catalog as JSON, or individual tables as CSV</span>
+                </div>
+                <div style="display:inline-flex; flex-wrap:wrap; gap:8px;">
+                  <button class="btn btn--secondary" id="exportDatabaseBtn" type="button" title="Full database as JSON">Database</button>
+                  <button class="btn btn--secondary" id="exportGamesCsvBtn" type="button" title="All games as CSV">Games CSV</button>
+                  <button class="btn btn--secondary" id="exportUpdatesCsvBtn" type="button" title="All updates as CSV">Updates CSV</button>
+                  <button class="btn btn--secondary" id="exportDlcCsvBtn" type="button" title="All DLC packs as CSV">DLC CSV</button>
                 </div>
               </div>
             </div>
@@ -1028,11 +1287,16 @@ const UI = {
           lowRes: LS.get('ps4_lowRes', 'false')
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = url;
         a.download = `ps4_content_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        // Append before the click: Firefox ignores clicks on detached anchors.
+        // Revoke on the next tick so the download has started first.
+        document.body.appendChild(a);
         a.click();
-        URL.revokeObjectURL(a.href);
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
         UI.showToast('Library data exported successfully.');
       };
     }
@@ -1073,6 +1337,20 @@ const UI = {
         reader.readAsText(file);
       };
     }
+
+    // Database export row. Each button maps to one CatalogExport document.
+    const databaseExports = {
+      '#exportDatabaseBtn': 'database',
+      '#exportGamesCsvBtn': 'gamesCsv',
+      '#exportUpdatesCsvBtn': 'updatesCsv',
+      '#exportDlcCsvBtn': 'dlcCsv'
+    };
+    for (const [selector, kind] of Object.entries(databaseExports)) {
+      const btn = modal.querySelector(selector);
+      if (btn) btn.onclick = () => UI.exportCatalog(kind);
+    }
+    const extrasExportBtn = modal.querySelector('#exportExtrasJsonBtn');
+    if (extrasExportBtn) extrasExportBtn.onclick = () => UI.exportCatalog('extrasJson');
   },
 
   /**
