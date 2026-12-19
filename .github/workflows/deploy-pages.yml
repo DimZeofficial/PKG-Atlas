@@ -16,6 +16,8 @@ name: Deploy Pages
 # Required repository secret: FIREBASE_WEB_CONFIG
 #   a single-line JSON object, e.g.
 #   {"apiKey":"AIza...","projectId":"your-project"}
+#   When unset, the committed placeholder config is deployed and a warning is
+#   raised rather than failing the build.
 #
 # Data access is still governed by Firestore security rules, not by this
 # workflow. See firestore.rules.
@@ -49,8 +51,10 @@ jobs:
           FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
         run: |
           if [ -z "$FIREBASE_WEB_CONFIG" ]; then
-            echo "::error::FIREBASE_WEB_CONFIG secret is not set. Copying the placeholder config instead; sign-in will report that it is unconfigured."
-            cp assets/js/firebase-config.example.js assets/js/firebase-config.js
+            # The committed config already holds empty values, so there is
+            # nothing to write. Warn and deploy as-is: sign-in will report that
+            # it is unconfigured rather than failing obscurely at runtime.
+            echo "::warning::FIREBASE_WEB_CONFIG secret is not set. Deploying with the placeholder config; account sign-in will report itself as unconfigured."
             exit 0
           fi
           # Validate before writing so a malformed secret fails loudly at
