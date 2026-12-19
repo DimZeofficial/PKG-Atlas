@@ -3506,3 +3506,31 @@ mark.search-hit {
   opacity: 0.6;
   cursor: progress;
 }
+
+/* --- Google sign-in -------------------------------------------------- */
+/* The Google Identity Services button is drawn by Google into #accountGoogle,
+   so its own styling comes from Google. These rules only position the
+   container and the "or" divider that separates it from the email form. */
+
+.account-google {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0;
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.account-divider::before,
+.account-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}

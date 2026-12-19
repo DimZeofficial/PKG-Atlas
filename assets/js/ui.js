@@ -1685,6 +1685,8 @@ const UI = {
 
             <!-- Signed out: credential form -->
             <form class="account-form" id="accountForm" hidden novalidate>
+              <div class="account-google" id="accountGoogle" hidden></div>
+              <div class="account-divider" id="accountDivider" hidden><span>or</span></div>
               <label class="account-field">
                 <span class="account-field__label">Email address</span>
                 <input type="email" class="form-input" id="accountEmail" placeholder="you@example.com" autocomplete="email" />
@@ -1768,6 +1770,10 @@ const UI = {
         authenticate('in');
       });
 
+      // Google button rendering is handled by UI.renderGoogleButton, called
+      // from renderAccountModal whenever the signed-out form becomes visible.
+      // The click path lives there so it survives a re-render of the panel.
+
       modal.querySelector('#accountSyncNowBtn').addEventListener('click', async () => {
         const button = modal.querySelector('#accountSyncNowBtn');
         button.disabled = true;
@@ -1840,10 +1846,45 @@ const UI = {
         ? `Lists merge across devices; where both have changed, nothing is dropped.`
         : 'Create an account to keep your wishlist and library on every device.';
       UI.renderAccountStatus(modal, session && session.email);
+      if (!session) UI.renderGoogleButton(modal);
     }).catch(() => {
       form.hidden = false;
       panel.hidden = true;
       UI.renderAccountStatus(modal, null);
+      UI.renderGoogleButton(modal);
+    });
+  },
+
+  /**
+   * Show and wire the Google sign-in button. Rendered only when the deployed
+   * config carries a Google OAuth client ID, so an unconfigured deployment
+   * never presents a button that would fail. The GIS script is loaded on first
+   * render, and the official button is drawn into its container by Google
+   * itself rather than a popup opened here.
+   */
+  renderGoogleButton(modal) {
+    const host = modal.querySelector('#accountGoogle');
+    const divider = modal.querySelector('#accountDivider');
+    if (!host) return;
+
+    const hasGoogle = typeof Auth !== 'undefined'
+      && (window.PKG_FIREBASE || {}).googleClientId;
+    host.hidden = !hasGoogle;
+    if (divider) divider.hidden = !hasGoogle;
+    if (!hasGoogle) return;
+
+    // Render once. Re-rendering would stack buttons or re-trigger the popup.
+    if (host.dataset.googleRendered === '1') return;
+    host.dataset.googleRendered = '1';
+
+    Auth.googleSignIn(host).then(session => {
+      UI.syncWithAccount(modal, session);
+    }).catch(err => {
+      const errorEl = modal.querySelector('#accountError');
+      if (errorEl) {
+        errorEl.textContent = err && err.message ? err.message : 'Google sign-in failed.';
+        errorEl.hidden = false;
+      }
     });
   },
 
