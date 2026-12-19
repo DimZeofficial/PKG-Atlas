@@ -78,7 +78,12 @@ const Auth = (() => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
-    } catch {
+    } catch (err) {
+      // fetch rejects without saying why: a CSP refusal, a request blocked by
+      // an extension, a DNS failure, or a dead network all surface as one
+      // opaque TypeError. Log the raw error so the real cause is visible in
+      // devtools instead of leaving this dead-end message.
+      console.error('[auth] sign-in request failed (' + path + '):', err);
       throw new AuthError('Could not reach the sign-in service. Check your connection.');
     }
 
@@ -126,7 +131,8 @@ const Auth = (() => {
           refresh_token: refreshToken
         })
       });
-    } catch {
+    } catch (err) {
+      console.error('[auth] token refresh failed:', err);
       throw new AuthError('Could not reach the sign-in service. Check your connection.');
     }
 
