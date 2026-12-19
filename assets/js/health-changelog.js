@@ -27,6 +27,20 @@
     return `<a class="health-link" href="search.html?${qs}" data-nav="smooth">${esc(label)}</a>`;
   };
 
+  const REPO = 'DimZeofficial/PKG-Atlas';
+
+  /**
+   * Render a commit hash as a link to GitHub. A short SHA resolves fine, so
+   * the seven-character form the changelog stores is enough.
+   */
+  const commitLink = (sha) => {
+    const short = String(sha || '').slice(0, 7);
+    if (!/^[0-9a-f]{4,40}$/i.test(short)) return `<code>${esc(short)}</code>`;
+    return `<a class="changelog-commit" href="https://github.com/${REPO}/commit/${encodeURIComponent(short)}"`
+      + ` target="_blank" rel="noopener noreferrer" title="View ${esc(short)} on GitHub">`
+      + `<code>${esc(short)}</code></a>`;
+  };
+
   async function fetchJson(url) {
     try {
       const response = await fetch(url);
@@ -175,7 +189,7 @@
               <span class="badge changelog-badge changelog-badge--${esc(h.type)}">${esc(HISTORY_LABELS[h.type] || h.type)}</span>
               <span class="changelog-history__date">${esc(dateText(h.date))}</span>
               <span class="changelog-history__subject">${esc(h.subject)}</span>
-              <span class="changelog-history__meta"><code>${esc(String(h.hash || '').slice(0, 7))}</code>${h.files?.length ? ` · ${esc(h.files.slice(0, 3).join(', '))}${h.files.length > 3 ? ` +${h.files.length - 3}` : ''}` : ''}</span>
+              <span class="changelog-history__meta">${commitLink(h.hash)}${h.files?.length ? ` · ${esc(h.files.slice(0, 3).join(', '))}${h.files.length > 3 ? ` +${h.files.length - 3}` : ''}` : ''}</span>
             </li>`).join('')}
         </ul>
       </div>`;
@@ -237,7 +251,7 @@
         <article class="changelog-entry">
           <header class="changelog-entry__head">
             <h2 class="changelog-entry__title">${esc(dateText(entry.date))}${entry.subject ? ` — ${esc(entry.subject)}` : ''}</h2>
-            <span class="changelog-entry__commit"><code>${esc(entry.commit || '')}</code></span>
+            <span class="changelog-entry__commit">${commitLink(entry.commit)}</span>
           </header>
           ${sections.join('')}
         </article>`;

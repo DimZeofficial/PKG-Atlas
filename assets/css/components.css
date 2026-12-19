@@ -3060,6 +3060,23 @@ mark.search-hit {
   color: var(--color-text-secondary);
 }
 
+/* Commit hash as a link to GitHub. */
+.changelog-commit {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+}
+
+.changelog-commit:hover code {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.changelog-commit:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .changelog-entry__summary {
   margin: 0 0 var(--space-md);
   font-size: 0.86rem;
