@@ -13,10 +13,15 @@
  *     if that ever changes, move the session to an httpOnly cookie behind a
  *     proxy.
  *
- * Endpoints used (all three must be added to the CSP connect-src):
- *   identitytoolkit.googleapis.com  sign up / sign in
+ * Endpoints used (all must be added to the CSP connect-src):
+ *   identitytoolkit.googleapis.com  sign up / sign in / Google token exchange
  *   securetoken.googleapis.com      refresh an expired idToken
  *   firestore.googleapis.com        read / write the user document
+ *
+ * Google sign-in additionally needs accounts.google.com in CSP script-src and
+ * frame-src, because the Google Identity Services button and its popup are
+ * loaded from Google. It also needs a Google OAuth client ID, which is a
+ * separate credential from the Firebase web key and is supplied in the config.
  */
 
 const Auth = (() => {
@@ -188,6 +193,97 @@ const Auth = (() => {
     };
     writeSession(session);
     return session;
+  }
+
+  /**
+   * Exchange a Google ID token (from the Google Identity Services popup) for a
+   * Firebase session. Firebase creates the account on first sign-in, so there
+   * is no separate "sign up with Google" step.
+   */
+  async function signInWithGoogle(idToken) {
+    const data = await idtCall('accounts:signInWithIdToken', {
+      providerId: 'google.com',
+      idToken,
+      // Auto-link an email/password account that already uses this address, so
+      // a visitor who signs up one way and then uses Google lands in the same
+      // account instead of getting a duplicate or a confusing error.
+      autoLink: true
+    });
+    const session = {
+      idToken: data.idToken,
+      refreshToken: data.refreshToken,
+      uid: data.localId,
+      email: data.email,
+      expiresAt: Date.now() + (parseInt(data.expiresIn, 10) || 3600) * 1000
+    };
+    writeSession(session);
+    return session;
+  }
+
+  /**
+   * Render the Google button and wire it up. Returns a promise that resolves to
+   * a session once the visitor completes the popup, or rejects if they close
+   * it or Google returns an error.
+   *
+   * The Google Identity Services library is loaded on demand from accounts.
+   * google.com, so a visitor who never uses Google never downloads it. The
+   * client ID comes from the deployed config; without one this is a no-op and
+   * the button is hidden by the caller.
+   */
+  function googleSignIn(container) {
+    return new Promise((resolve, reject) => {
+      const clientId = CFG.googleClientId;
+      if (!clientId) {
+        reject(new AuthError('Google sign-in is not configured on this deployment.'));
+        return;
+      }
+
+      const start = () => {
+        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+          reject(new AuthError('Could not load Google sign-in. Check your connection.'));
+          return;
+        }
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: (response) => {
+            if (!response || !response.credential) {
+              reject(new AuthError('Google sign-in was cancelled.'));
+              return;
+            }
+            signInWithGoogle(response.credential).then(resolve, reject);
+          }
+        });
+        // Render the official button into the container rather than opening a
+        // popup ourselves, so Google manages its own consent and popup flow.
+        window.google.accounts.id.renderButton(container, {
+          type: 'standard',
+          theme: 'filled_blue',
+          size: 'large',
+          width: 280,
+          text: 'continue_with'
+        });
+      };
+
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        start();
+        return;
+      }
+      // Load the GIS script once, then start.
+      const existing = document.querySelector('script[data-gis]');
+      if (existing) {
+        existing.addEventListener('load', start);
+        existing.addEventListener('error', () => reject(new AuthError('Could not load Google sign-in.')));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.setAttribute('data-gis', '1');
+      script.addEventListener('load', start);
+      script.addEventListener('error', () => reject(new AuthError('Could not load Google sign-in.')));
+      document.head.appendChild(script);
+    });
   }
 
   function signOut() {
@@ -389,6 +485,8 @@ const Auth = (() => {
     isConfigured,
     signUp,
     signIn,
+    signInWithGoogle,
+    googleSignIn,
     signOut,
     getSession,
     syncAll,

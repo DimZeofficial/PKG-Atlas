@@ -26,7 +26,7 @@ function makeStorage(initial = {}) {
  * Load auth.js with a given config and fetch stub. Returns the Auth object.
  * routes maps "METHOD host/path" to a handler returning [status, body].
  */
-function loadAuth({ config = {}, storage = {}, fetchImpl } = {}) {
+function loadAuth({ config = {}, storage = {}, fetchImpl, document } = {}) {
   const sandbox = {
     window: { PKG_FIREBASE: config },
     localStorage: makeStorage(storage),
@@ -43,7 +43,12 @@ function loadAuth({ config = {}, storage = {}, fetchImpl } = {}) {
     Object,
     String,
     Error,
-    Boolean
+    Boolean,
+    document: document || {
+      head: { appendChild: () => {} },
+      querySelector: () => null,
+      createElement: () => ({ setAttribute() {}, addEventListener() {} })
+    }
   };
   vm.createContext(sandbox);
   // auth.js declares `const Auth`, which in a browser is a global lexical
@@ -300,4 +305,38 @@ test('the API key is sent as a query parameter, never in the body', async () => 
   const call = fetchImpl.calls[0];
   assert.match(call.url, /[?&]key=SECRETKEY/, 'key must be on the query string');
   assert.ok(!call.init.body.includes('SECRETKEY'), 'key must not be in the request body');
+});
+const IDT_GOOGLE = 'POST identitytoolkit.googleapis.com/v1/accounts:signInWithIdToken';
+
+test('googleSignIn fails closed when no client ID is configured', async () => {
+  const { Auth } = loadAuth({ config: { apiKey: 'k', projectId: 'p' } });
+  await assert.rejects(() => Auth.googleSignIn({}), /not configured/i);
+});
+
+test('googleSignIn does not load the GIS script without a client ID', async () => {
+  let appended = 0;
+  const document = {
+    head: { appendChild: () => { appended += 1; } },
+    querySelector: () => null,
+    createElement: () => ({ setAttribute() {}, addEventListener() {} })
+  };
+  const { Auth } = loadAuth({ config: { apiKey: 'k', projectId: 'p' }, document });
+  await assert.rejects(() => Auth.googleSignIn({}), /not configured/i);
+  assert.equal(appended, 0, 'must not inject the Google script with no client ID');
+});
+
+test('signInWithGoogle exchanges the Google token for a Firebase session', async () => {
+  const fetchImpl = routeFetch({
+    [IDT_GOOGLE]: [200, { idToken: 'id', refreshToken: 'rt', localId: 'uid-g', email: 'g@gmail.com', expiresIn: '3600' }]
+  });
+  const { Auth } = loadAuth({ config: { apiKey: 'k', projectId: 'p', googleClientId: 'cid' }, fetchImpl });
+
+  const session = await Auth.signInWithGoogle('google-id-token-xyz');
+
+  const call = fetchImpl.calls[0];
+  const body = JSON.parse(call.init.body);
+  assert.equal(body.providerId, 'google.com');
+  assert.equal(body.idToken, 'google-id-token-xyz');
+  assert.equal(body.autoLink, true, 'autoLink keeps email/password and Google accounts unified');
+  assert.equal(session.uid, 'uid-g');
 });
