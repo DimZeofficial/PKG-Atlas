@@ -17,5 +17,9 @@
  */
 window.PKG_FIREBASE = {
   apiKey: '',
-  projectId: ''
+  projectId: '',
+  // Optional. A Google OAuth client ID (Web application type) enables the
+  // Google sign-in button. Leave empty to hide it. Supplied via the
+  // FIREBASE_WEB_CONFIG secret at deploy time, never committed here.
+  googleClientId: ''
 };

@@ -15,9 +15,11 @@ name: Deploy Pages
 #
 # Required repository secret: FIREBASE_WEB_CONFIG
 #   a single-line JSON object, e.g.
-#   {"apiKey":"AIza...","projectId":"your-project"}
-#   When unset, the committed placeholder config is deployed and a warning is
-#   raised rather than failing the build.
+#   {"apiKey":"AIza...","projectId":"your-project","googleClientId":"123-abc.apps.googleusercontent.com"}
+#   googleClientId is optional and only needed for Google sign-in; when present
+#   it is passed through to the frontend and the Google button is shown.
+#   When the secret is unset, the committed placeholder config is deployed and a
+#   warning is raised rather than failing the build.
 #
 # Data access is still governed by Firestore security rules, not by this
 # workflow. See firestore.rules.
