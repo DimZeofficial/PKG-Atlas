@@ -75,7 +75,13 @@ const Auth = (() => {
     try {
       res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // identitytoolkit.googleapis.com answers CORS preflights (OPTIONS) with
+        // a 404, which makes the browser block the real request before it is
+        // sent. text/plain is a "simple" content type, so the browser sends the
+        // POST directly with no preflight; Firebase parses the JSON body the
+        // same way regardless of the declared type. Do not "fix" this back to
+        // application/json -- it re-triggers the preflight and breaks sign-in.
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify(body)
       });
     } catch (err) {
