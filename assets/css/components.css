@@ -3534,3 +3534,83 @@ mark.search-hit {
   height: 1px;
   background: var(--color-border);
 }
+
+/* --- Legal pages (privacy policy, terms) ----------------------------- */
+/* Prose-first layout: a single readable column, generous line height, and
+   headings that stay legible on the dark theme. No interactive chrome, so
+   these pages stay lightweight and load without the catalog scripts. */
+
+.legal-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: var(--space-xl);
+}
+
+.legal-page__title {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+.legal-page__updated {
+  margin: 0 0 var(--space-lg);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.legal-page h2 {
+  margin: var(--space-lg) 0 var(--space-sm);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.legal-page h3 {
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: 1rem;
+}
+
+.legal-page p,
+.legal-page li {
+  margin: 0 0 var(--space-sm);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.legal-page strong {
+  color: var(--color-text-primary);
+}
+
+.legal-page ul {
+  margin: 0 0 var(--space-sm);
+  padding-left: 1.25rem;
+}
+
+.legal-page a {
+  color: var(--color-accent-text);
+}
+
+.legal-page__toc {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.legal-page__toc-title {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.legal-page__toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.legal-page__toc li {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+}

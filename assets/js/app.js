@@ -36,30 +36,37 @@ const LS = {
   const bootDetail = document.getElementById('gameDetailContainer');
   if (bootDetail) bootDetail.setAttribute('aria-busy', 'true');
 
-  const db = new GameDatabase();
-  window.db = db;
-  await db.load();
-  if (bootDetail) bootDetail.removeAttribute('aria-busy');
+  // The catalog only exists on pages that load data.js (the store, library,
+  // detail, and list pages). Legal pages and other chrome-only pages skip it,
+  // so the whole catalog-dependent block is guarded rather than throwing
+  // GameDatabase is not defined.
+  if (typeof GameDatabase === 'function') {
+    const db = new GameDatabase();
+    window.db = db;
+    await db.load();
 
-  // Old saves were keyed with generated ids (PPSA00003); move them onto the real title IDs
-  const legacyIds = {};
-  db.games.forEach(g => { if (g.legacyId) legacyIds[g.legacyId] = g.id; });
-  if (Object.keys(legacyIds).length) {
-    const collection = LS.parse('ps4_collection', {});
-    const movedCollection = {};
-    let changed = false;
-    for (const key of Object.keys(collection)) {
-      const id = legacyIds[key] || key;
-      if (id !== key) changed = true;
-      movedCollection[id] = collection[key];
-    }
-    if (changed) LS.set('ps4_collection', JSON.stringify(movedCollection));
-    for (const key of ['ps4_wishlist', 'ps4_recent']) {
-      const list = LS.parse(key, []);
-      const moved = list.map(id => legacyIds[id] || id);
-      if (moved.some((id, i) => id !== list[i])) LS.set(key, JSON.stringify(moved));
+    // Old saves were keyed with generated ids (PPSA00003); move them onto the
+    // real title IDs.
+    const legacyIds = {};
+    db.games.forEach(g => { if (g.legacyId) legacyIds[g.legacyId] = g.id; });
+    if (Object.keys(legacyIds).length) {
+      const collection = LS.parse('ps4_collection', {});
+      const movedCollection = {};
+      let changed = false;
+      for (const key of Object.keys(collection)) {
+        const id = legacyIds[key] || key;
+        if (id !== key) changed = true;
+        movedCollection[id] = collection[key];
+      }
+      if (changed) LS.set('ps4_collection', JSON.stringify(movedCollection));
+      for (const key of ['ps4_wishlist', 'ps4_recent']) {
+        const list = LS.parse(key, []);
+        const moved = list.map(id => legacyIds[id] || id);
+        if (moved.some((id, i) => id !== list[i])) LS.set(key, JSON.stringify(moved));
+      }
     }
   }
+  if (bootDetail) bootDetail.removeAttribute('aria-busy');
 
   // 2. Initial UI Sync (Profile, Wishlist Badges, Themes, Settings)
   UI.applySettings();

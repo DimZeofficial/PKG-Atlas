@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://images.igdb.com https://images.placeholders.dev; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; frame-src https://accounts.google.com; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <base href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PKG Atlas - Terms of Service</title>
+  <meta name="description" content="The terms under which PKG Atlas is provided: acceptable use, disclaimer, and limits of liability.">
+  <link rel="icon" type="image/png" href="favicon_dark_navy.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <script src="assets/js/frame-guard.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__header">
+        <img id="headerLogo" class="sidebar__logo" src="favicon_dark_navy.png" alt="PKG Atlas" width="32" height="32">
+        <button id="sidebarClose" class="sidebar__close" type="button" aria-label="Close navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="./" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h-3m-6 0h6"></path></svg>
+          Home
+        </a>
+        <a href="search" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          Store
+        </a>
+        <a href="wishlist" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+          Wishlist <span class="sidebar-badge" id="sidebarWishlistBadge" style="display:none;">0</span>
+        </a>
+        <div class="sidebar__group">
+          <button type="button" class="sidebar__nav-item sidebar__group-toggle" aria-expanded="false" aria-controls="sidebarLibraryMenu">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <span>Library</span>
+            <svg class="sidebar__chevron" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="sidebar__submenu" id="sidebarLibraryMenu">
+            <a href="library" class="sidebar__subitem" data-nav="smooth">All Library</a>
+            <a href="backlog" class="sidebar__subitem" data-nav="smooth">Backlog</a>
+            <a href="playing" class="sidebar__subitem" data-nav="smooth">Playing</a>
+            <a href="owned" class="sidebar__subitem" data-nav="smooth">Owned</a>
+          </div>
+        </div>
+        <a href="health.html" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          Health
+        </a>
+        <a href="changelog.html" class="sidebar__nav-item" data-nav="smooth">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Changelog
+        </a>
+        <button type="button" class="sidebar__nav-item" id="sidebarProfileLink">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+          Profile
+        </button>
+        <button type="button" class="sidebar__nav-item" id="sidebarSettingsLink">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Settings
+        </button>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__user" id="userProfileBtn" title="Click to change username & avatar">
+          <div class="sidebar__avatar" id="userAvatarContainer">
+            <img id="userAvatarImg" src="" alt="Avatar" style="display:none;" />
+            <span id="userAvatarInitial"></span>
+          </div>
+          <div class="sidebar__user-info" style="overflow:hidden;">
+            <div id="sidebarUsername" class="sidebar__user-name"></div>
+            <div class="sidebar__user-edit-hint" style="display:inline-flex; align-items:center; gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>Change Avatar</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <main class="main-content">
+      <header class="top-header">
+        <button id="navToggle" class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="nav-toggle__label">Menu</span></button>
+        <form class="command-bar" action="search" method="get" role="search">
+          <svg class="command-bar__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input class="command-bar__input" type="search" id="searchInput" name="q" placeholder="Search games, CUSA codes, developers" autocomplete="off" aria-label="Search games">
+          <span class="command-bar__keys" aria-hidden="true" title="Press Ctrl+K or / to focus search"><kbd>Ctrl K</kbd><kbd>/</kbd></span>
+        </form>
+        <div class="top-header__actions">
+          <button id="profileOpenBtn" class="header-user-btn" title="Choose Profile &amp; Avatar">
+            <span id="headerAvatarPreview" class="header-avatar-preview"></span>
+            <span id="headerUsername"></span>
+          </button>
+          <button id="themeToggle" class="btn--icon" title="Cycle Theme" aria-label="Cycle theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+          <button id="headerSettingsBtn" class="btn--icon" title="Website Settings" aria-label="Website settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.89l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2a2 2 0 110-4h.09A1.65 1.65 0 004.6 8a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V2a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H22a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <article class="legal-page">
+          <h1 class="legal-page__title">Terms of Service</h1>
+          <p class="legal-page__updated">Last updated: December 2026</p>
+
+          <p>By using PKG Atlas you agree to these terms. If you do not agree, please do not use the site. They are written plainly so you know exactly what you are agreeing to.</p>
+
+          <nav class="legal-page__toc" aria-label="Contents">
+            <p class="legal-page__toc-title">Contents</p>
+            <ol>
+              <li><a href="#what-this-is">What PKG Atlas is</a></li>
+              <li><a href="#acceptable-use">Acceptable use</a></li>
+              <li><a href="#accounts">Accounts and sync</a></li>
+              <li><a href="#no-warranty">No warranty</a></li>
+              <li><a href="#liability">Limitation of liability</a></li>
+              <li><a href="#third-party-links">Third-party links and content</a></li>
+              <li><a href="#changes">Changes to these terms</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="what-this-is">1. What PKG Atlas is</h2>
+          <p>PKG Atlas is a free catalogue and directory of PlayStation 4 game package information and download links. It does not host, distribute, or own any game files. It only aggregates metadata and points to third-party sources.</p>
+
+          <h2 id="acceptable-use">2. Acceptable use</h2>
+          <p>You agree not to:</p>
+          <ul>
+            <li>Use the site to attempt to break, overload, or gain unauthorised access to it or its hosting.</li>
+            <li>Scrape or republish the catalogue in a way that misrepresents the source or violates the rights of the original providers.</li>
+            <li>Use the site for any unlawful purpose.</li>
+          </ul>
+          <p>You are responsible for how you use the download links the site points to. PKG Atlas does not control third-party hosts and cannot guarantee their content, safety, or legality in your jurisdiction.</p>
+
+          <h2 id="accounts">3. Accounts and sync</h2>
+          <p>Account features (sign-in, cloud sync of your lists) are provided as a convenience, with no guarantee of availability or persistence. You are responsible for keeping your account credentials secure. We may suspend or remove accounts that abuse the service.</p>
+
+          <h2 id="no-warranty">4. No warranty</h2>
+          <p>The site is provided "as is" and "as available", without warranty of any kind, express or implied. We do not guarantee that the catalogue is complete, accurate, current, or that any link will remain available. Game metadata, sizes, cover images, and download links are sourced from third parties and may be wrong, missing, or change without notice.</p>
+
+          <h2 id="liability">5. Limitation of liability</h2>
+          <p>To the maximum extent permitted by law, PKG Atlas and its maintainers are not liable for any direct, indirect, incidental, or consequential damage arising from your use of the site, the data it displays, or the third-party links it points to. This includes, without limitation, any loss of data, damage to your device, or legal consequences of downloading content from third-party hosts.</p>
+
+          <h2 id="third-party-links">6. Third-party links and content</h2>
+          <p>Links to external hosts, cover images from image providers, and any content sourced from third parties are provided for convenience only. PKG Atlas has no control over them and is not responsible for their content, policies, or availability. Clicking such links is at your own discretion and risk.</p>
+
+          <h2 id="changes">7. Changes to these terms</h2>
+          <p>These terms may be updated as the site evolves. The "last updated" date at the top reflects the current version. Continued use of the site after a change means you accept the updated terms.</p>
+
+          <h2 id="contact">8. Contact</h2>
+          <p>For questions about these terms, open an issue on the project repository or use the contact details listed on the project page.</p>
+        </article>
+      </div>
+
+      <footer class="site-footer">
+        <p>PKG Atlas does not host any files itself and only displays content from third party providers. Legal issues should be taken up with them.</p>
+        <p><a href="privacy-policy">Privacy Policy</a> · <a href="t-o-s">Terms of Service</a></p>      </footer>
+    </main>
+  </div>
+
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/sidebar-nav.js"></script>
+  <script src="assets/js/mobile-nav.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
