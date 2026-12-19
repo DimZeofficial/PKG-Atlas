@@ -478,19 +478,31 @@
 
 .detail__header {
   display: flex;
+  /* flex-start, not the default stretch: a stretched <img> fills the metadata
+     column's height and object-fit:contain then letterboxes the artwork, which
+     reads as a large empty border around a small cover. */
+  align-items: flex-start;
   gap: var(--space-lg);
   margin-bottom: var(--space-xl);
 }
 
+/* Shown where a source never published a title ID. */
+.detail__no-id {
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
 .detail__cover {
   width: 220px;
+  /* Height follows the artwork. aspect-ratio here would force a 3:4 box the
+     cover does not match and expose the background as padding. */
+  height: auto;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  object-fit: contain;
-  aspect-ratio: 3/4;
   border: 1px solid var(--color-border);
   flex-shrink: 0;
   background: var(--color-bg-secondary);
+  display: block;
 }
 
 .detail__meta {
@@ -652,6 +664,66 @@
   color: var(--color-text-secondary);
 }
 
+/* Mirror group tabs. Hidden entirely when only one group has links. */
+.mirror-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-xs);
+}
+
+.mirror-tabs[hidden] {
+  display: none;
+}
+
+.mirror-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.mirror-tabs__tab:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+.mirror-tabs__tab.is-active {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border-color: var(--color-border);
+  border-bottom-color: transparent;
+}
+
+.mirror-tabs__count {
+  min-width: 1.4em;
+  padding: 1px 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+  border-radius: 999px;
+}
+
+.mirror-tabs__tab.is-active .mirror-tabs__count {
+  color: var(--color-text-primary);
+}
+
+.download-mirrors__panel[hidden] {
+  display: none;
+}
+
 .download-mirrors__summary {
   font-size: 0.78rem;
   color: var(--color-text-secondary);
@@ -697,6 +769,21 @@
   align-items: center;
   gap: 6px var(--space-sm);
   min-width: 0;
+}
+
+/* Names the update or DLC pack a mirror belongs to. */
+.download-mirror__group {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .download-mirror__provider {

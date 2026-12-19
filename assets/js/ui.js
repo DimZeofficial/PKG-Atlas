@@ -211,7 +211,7 @@ const UI = {
     const genres = Array.isArray(game.genre) ? game.genre.slice(0, 2) : [];
     const size = this.displaySize(game.size?.game);
 
-    const meta = [game.id, game.region, year].filter(Boolean).join(' \u2022 ');
+    const meta = [this.titleIdText(game), game.region, year].filter(Boolean).join(' \u2022 ');
     const activeQuery = (typeof window !== 'undefined' && window.__searchHighlight) || '';
 
     article.innerHTML = `
@@ -290,7 +290,16 @@ const UI = {
     bodyEl.replaceChildren(this.buildDetailElement(game));
     const modalMirrors = bodyEl.querySelector(`.download-mirrors`);
     if (modalMirrors && typeof window !== "undefined" && window.db) {
-      this.renderMirrorLinks(modalMirrors, game.id, window.db.getPackageLinks(game.id), window.db.getSharedLinkIndex());
+      this.renderMirrorLinks(
+        modalMirrors,
+        game.id,
+        window.db.getPackageLinks(game.id),
+        window.db.getSharedLinkIndex(),
+        {
+          updates: window.db.getUpdatesForGame(game.id),
+          dlc: window.db.getDlcForGame(game.id)
+        }
+      );
     }
     const modalExtras = bodyEl.querySelector('.detail__extras');
     if (modalExtras && typeof window !== "undefined" && window.db && typeof window.db.getUpdatesForGame === 'function') {
@@ -412,7 +421,7 @@ const UI = {
     }
     const options = ReportIssues.CATEGORIES.map(c =>
       `<option value="${this.attribute(c.id)}" ${c.id === category ? 'selected' : ''}>${this.text(c.label)}</option>`).join('');
-    const gameLine = [game.id, game.region, game.developer].filter(Boolean).map(v => this.text(v)).join(' · ');
+    const gameLine = [this.titleIdText(game), game.region, game.developer].filter(Boolean).map(v => this.text(v)).join(' · ');
     body.innerHTML = `
       <form class="report-form" novalidate>
         <div class="report-form__context">
@@ -523,7 +532,7 @@ const UI = {
         ${this.source(game.links?.pkgps4, 'pkgps4') ? `
           <div class="download-item" style="border-left: 3px solid var(--color-accent-primary);">
             <div class="download-item__info">
-              <span class="download-item__type">PKGPS4 Database</span>
+              <span class="download-item__type">PKGPS4</span>
               ${game.firmware ? `<span class="download-item__notes" style="color: var(--color-accent-text); font-weight: 600;">Firmware requirements: ${this.text(game.firmware)}</span>` : ''}
             </div>
             <div class="download-item__actions">
@@ -534,7 +543,7 @@ const UI = {
         ` : ''}
         <div class="download-item">
           <div class="download-item__info">
-            <span class="download-item__type">DLPSGAME Host</span>
+            <span class="download-item__type">DLPSGAME</span>
             ${this.source(game.links?.dlpsgame, 'dlpsgame') ? '' : '<span class="download-item__notes">No matching page found</span>'}
           </div>
           <div class="download-item__actions">
@@ -546,9 +555,9 @@ const UI = {
         </div>
         <div class="download-item">
           <div class="download-item__info">
-            <span class="download-item__type">SuperPSX Host</span>
+            <span class="download-item__type">SuperPSX</span>
             ${this.source(game.links?.superpsx, 'superpsx')
-              ? '<span class="download-item__notes">Alternative Direct Package</span>'
+              ? ''
               : '<span class="download-item__notes">No matching page found</span>'}
           </div>
           <div class="download-item__actions">
@@ -563,9 +572,14 @@ const UI = {
             <h4>Package Mirrors</h4>
             <span class="download-mirrors__note">Third-party hosts. External links open in a new tab. PKG Atlas hosts no files.</span>
           </div>
-          <div class="download-mirrors__summary" data-link-summary></div>
-          <div class="download-mirrors__list" data-link-list></div>
-          <div class="download-mirrors__empty">No mirror links recorded for this entry yet.</div>
+          <div class="mirror-tabs" role="tablist" data-mirror-tabs hidden>
+            <button type="button" class="mirror-tabs__tab is-active" role="tab" data-mirror-tab="game" aria-selected="true">Game <span class="mirror-tabs__count" data-mirror-count="game">0</span></button>
+            <button type="button" class="mirror-tabs__tab" role="tab" data-mirror-tab="updates" aria-selected="false">Updates <span class="mirror-tabs__count" data-mirror-count="updates">0</span></button>
+            <button type="button" class="mirror-tabs__tab" role="tab" data-mirror-tab="dlc" aria-selected="false">DLC <span class="mirror-tabs__count" data-mirror-count="dlc">0</span></button>
+          </div>
+          ${this.mirrorPanel('game', 'No game mirrors recorded for this entry yet.')}
+          ${this.mirrorPanel('updates', 'No update mirrors recorded for this entry yet.')}
+          ${this.mirrorPanel('dlc', 'No DLC mirrors recorded for this entry yet.')}
         </div>
       </div>
 
@@ -574,7 +588,7 @@ const UI = {
         <h3>Game Information</h3>
         <dl class="info-grid">
           <dt>Entry Type</dt><dd><span class="badge badge--base">Base Game</span></dd>
-          <dt>CUSA / PPSA ID</dt><dd><code>${this.text(game.id)}</code></dd>
+          <dt>Title ID</dt><dd>${this.titleId(game)}</dd>
           ${game.region ? `<dt>Region</dt><dd>${this.text(game.region)}</dd>` : ''}
           ${game.developer ? `<dt>Developer</dt><dd>${this.text(game.developer)}</dd>` : ''}
           ${game.publisher ? `<dt>Publisher</dt><dd>${this.text(game.publisher)}</dd>` : ''}
@@ -683,17 +697,77 @@ const UI = {
   },
 
   /**
-   * Render third-party mirror links for a game detail view.
+   * Title ID for the detail grid.
+   *
+   * Entries whose sources never published a code still carry a sequential
+   * placeholder in the catalog. Rendering one would hand the visitor a serial
+   * that resolves to nothing when searched, so those read "Not published" and
+   * the placeholder stays internal.
+   */
+  titleId(game) {
+    const id = String(game?.id || '');
+    if (/^CUSA\d{5}$/i.test(id)) return `<code>${this.text(id.toUpperCase())}</code>`;
+    return '<span class="detail__no-id" title="No title ID published for this entry">Not published</span>';
+  },
+
+  /** Plain-text title ID for meta lines. Empty where no code is published. */
+  titleIdText(game) {
+    const id = String(game?.id || '');
+    return /^CUSA\d{5}$/i.test(id) ? id.toUpperCase() : '';
+  },
+
+  /**
+   * One mirror panel: summary line, list, and empty message.
+   * The Game panel is the visible default; the others start hidden.
+   */
+  mirrorPanel(kind, emptyText) {
+    return `
+      <div class="download-mirrors__panel" data-mirror-panel="${this.attribute(kind)}"${kind === 'game' ? '' : ' hidden'}>
+        <div class="download-mirrors__summary" data-link-summary></div>
+        <ul class="download-mirrors__list" data-link-list></ul>
+        <div class="download-mirrors__empty">${this.text(emptyText)}</div>
+      </div>`;
+  },
+
+  /**
+   * Split a game's mirrors into the three groups the tabs show.
+   * Base-game mirrors come from package-links.json. Update and DLC mirrors are
+   * collected from the extras records and tagged with the record they belong
+   * to, so a row says which patch or pack it is a mirror of.
+   */
+  mirrorLinkSets(links, extras) {
+    const collect = (records) => {
+      const out = [];
+      for (const rec of Array.isArray(records) ? records : []) {
+        const label = rec.name
+          || (rec.version ? `Update ${rec.version}` : '')
+          || rec.id
+          || 'Package';
+        for (const link of Array.isArray(rec.links) ? rec.links : []) {
+          out.push({ ...link, groupLabel: label });
+        }
+      }
+      return out;
+    };
+    return {
+      game: Array.isArray(links) ? links : [],
+      updates: collect(extras?.updates),
+      dlc: collect(extras?.dlc)
+    };
+  },
+
+  /**
+   * Render one mirror group into its panel.
    * Links are validated through CatalogURLs (host allowlist) before rendering.
    * Status comes from LinkHealth, which merges data/links-status.json with
    * localStorage overrides (manual recheck / broken report).
    */
-  renderMirrorLinks(container, gameId, links, sharedLinks) {
-    if (!container) return;
-    const list = container.querySelector('[data-link-list]');
-    const summary = container.querySelector('[data-link-summary]');
-    const empty = container.querySelector('.download-mirrors__empty');
-    if (!list) return;
+  renderMirrorGroup(panel, gameId, links, sharedLinks) {
+    if (!panel) return 0;
+    const list = panel.querySelector('[data-link-list]');
+    const summary = panel.querySelector('[data-link-summary]');
+    const empty = panel.querySelector('.download-mirrors__empty');
+    if (!list) return 0;
 
     const valid = [];
     for (const link of Array.isArray(links) ? links : []) {
@@ -706,47 +780,19 @@ const UI = {
       list.hidden = true;
       if (summary) summary.hidden = true;
       if (empty) empty.hidden = false;
-      return;
+      return 0;
     }
     if (empty) empty.hidden = true;
     list.hidden = false;
 
-    const rows = [];
     const resolved = [];
+    const rows = [];
     for (const link of valid) {
       const health = typeof LinkHealth !== 'undefined' && LinkHealth
         ? LinkHealth.statusFor(link.url, sharedLinks)
         : { status: 'Unchecked', lastChecked: null, reason: null, redirectedTo: null };
       resolved.push(health);
-      const provider = this.text(link.provider || this.mirrorProvider(link.url) || 'Mirror');
-      const status = health.status;
-      const statusClass = typeof LinkHealth !== 'undefined' && LinkHealth
-        ? LinkHealth.statusClass(status) : 'link-status--unchecked';
-      const dateText = typeof LinkHealth !== 'undefined' && LinkHealth
-        ? LinkHealth.formatDate(health.lastChecked) : 'Never checked';
-      const kind = link.kind && link.kind !== 'Game' ? ` · ${this.text(link.kind)}` : '';
-      const part = Number.isInteger(link.part) ? ` · Part ${link.part}` : '';
-      const redirect = health.redirectedTo &&
-        ((CatalogURLs.validRedirectTarget && CatalogURLs.validRedirectTarget(health.redirectedTo)) ||
-         this.mirror(health.redirectedTo))
-        ? ` <span class="download-mirror__redirect">→ ${this.text(new URL(health.redirectedTo).hostname)}</span>` : '';
-      const reason = health.reason ? `<span class="download-mirror__reason">${this.text(health.reason)}</span>` : '';
-      rows.push(`
-        <li class="download-mirror" data-link-url="${this.attribute(link.url)}">
-          <div class="download-mirror__main">
-            <span class="download-mirror__provider">${provider}${kind}${part}</span>
-            <span class="download-mirror__status ${statusClass}" data-link-status>${this.text(status)}</span>${redirect}
-            <span class="download-mirror__date" data-link-date>${this.text(dateText)}</span>
-            ${reason}
-          </div>
-          <div class="download-mirror__actions">
-            <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
-            <button type="button" class="btn btn--ghost btn--sm" data-recheck>Recheck</button>
-            <button type="button" class="btn btn--ghost btn--sm btn--danger-ghost" data-report>Report broken</button>
-            <button type="button" class="btn btn--ghost btn--sm report-btn" data-report-issue data-report-url="${this.attribute(link.url)}" data-report-game="${this.attribute(gameId)}">Report issue</button>
-          </div>
-        </li>
-      `);
+      rows.push(this.mirrorRow(link, gameId, health));
     }
     list.innerHTML = rows.join('');
 
@@ -763,6 +809,46 @@ const UI = {
       }
     }
 
+    this.wireMirrorActions(list, sharedLinks);
+    return valid.length;
+  },
+
+  /** One mirror row. */
+  mirrorRow(link, gameId, health) {
+    const provider = this.text(link.provider || this.mirrorProvider(link.url) || 'Mirror');
+    const kind = link.kind && link.kind !== 'Game' ? ` · ${this.text(link.kind)}` : '';
+    const part = Number.isInteger(link.part) ? ` · Part ${link.part}` : '';
+    const group = link.groupLabel
+      ? `<span class="download-mirror__group">${this.text(link.groupLabel)}</span>` : '';
+    const statusClass = typeof LinkHealth !== 'undefined' && LinkHealth
+      ? LinkHealth.statusClass(health.status) : 'link-status--unchecked';
+    const dateText = typeof LinkHealth !== 'undefined' && LinkHealth
+      ? LinkHealth.formatDate(health.lastChecked) : 'Never checked';
+    const redirect = health.redirectedTo &&
+      ((CatalogURLs.validRedirectTarget && CatalogURLs.validRedirectTarget(health.redirectedTo)) ||
+       this.mirror(health.redirectedTo))
+      ? ` <span class="download-mirror__redirect">→ ${this.text(new URL(health.redirectedTo).hostname)}</span>` : '';
+    const reason = health.reason ? `<span class="download-mirror__reason">${this.text(health.reason)}</span>` : '';
+    return `
+      <li class="download-mirror" data-link-url="${this.attribute(link.url)}">
+        <div class="download-mirror__main">
+          <span class="download-mirror__provider">${provider}${kind}${part}</span>
+          ${group}
+          <span class="download-mirror__status ${statusClass}" data-link-status>${this.text(health.status)}</span>${redirect}
+          <span class="download-mirror__date" data-link-date>${this.text(dateText)}</span>
+          ${reason}
+        </div>
+        <div class="download-mirror__actions">
+          <a href="${this.attribute(link.url)}" class="btn btn--secondary btn--sm is-external" target="_blank" rel="noopener noreferrer">Open Mirror ${this.externalIcon()}</a>
+          <button type="button" class="btn btn--ghost btn--sm" data-recheck>Recheck</button>
+          <button type="button" class="btn btn--ghost btn--sm btn--danger-ghost" data-report>Report broken</button>
+          <button type="button" class="btn btn--ghost btn--sm report-btn" data-report-issue data-report-url="${this.attribute(link.url)}" data-report-game="${this.attribute(gameId)}">Report issue</button>
+        </div>
+      </li>`;
+  },
+
+  /** Recheck and report handlers, shared by every panel. */
+  wireMirrorActions(list, sharedLinks) {
     list.querySelectorAll('[data-recheck]').forEach(btn => {
       btn.addEventListener('click', () => {
         const row = btn.closest('.download-mirror');
@@ -790,6 +876,63 @@ const UI = {
     });
   },
 
+  /** Show one mirror group and mark its tab active. */
+  selectMirrorPanel(container, kind) {
+    const all = (selector) => (typeof container?.querySelectorAll === 'function'
+      ? container.querySelectorAll(selector)
+      : []);
+    for (const btn of all('[data-mirror-tab]')) {
+      const on = btn.dataset.mirrorTab === kind;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const panel of all('[data-mirror-panel]')) {
+      panel.hidden = panel.dataset.mirrorPanel !== kind;
+    }
+  },
+
+  /** Attach the tab click handlers. */
+  wireMirrorTabs(tabs, container) {
+    if (typeof tabs?.querySelectorAll !== 'function') return;
+    for (const btn of tabs.querySelectorAll('[data-mirror-tab]')) {
+      btn.addEventListener('click', () => this.selectMirrorPanel(container, btn.dataset.mirrorTab));
+    }
+  },
+
+  /**
+   * Render the mirror tabs and their panels.
+   * Base-game mirrors, update mirrors and DLC mirrors are kept apart so a
+   * game's download links are never mixed in with its patch links.
+   */
+  renderMirrorLinks(container, gameId, links, sharedLinks, extras) {
+    if (!container) return;
+    const sets = this.mirrorLinkSets(links, extras);
+    const counts = {};
+
+    for (const kind of ['game', 'updates', 'dlc']) {
+      const panel = container.querySelector(`[data-mirror-panel="${kind}"]`);
+      counts[kind] = this.renderMirrorGroup(panel, gameId, sets[kind], sharedLinks);
+      const badge = container.querySelector(`[data-mirror-count="${kind}"]`);
+      if (badge) badge.textContent = String(counts[kind]);
+    }
+
+    const tabs = container.querySelector('[data-mirror-tabs]');
+    const groupsWithData = Object.values(counts).filter(n => n > 0).length;
+    if (tabs) {
+      // One populated group reads straight through without a tab bar; the bar
+      // only appears once there is something to switch between.
+      tabs.hidden = !(groupsWithData > 1);
+    }
+
+    // Default to the game group, falling back to the first group that has
+    // links so an entry carrying only update mirrors is still readable.
+    const defaultKind = counts.game > 0 ? 'game'
+      : counts.updates > 0 ? 'updates'
+      : counts.dlc > 0 ? 'dlc' : 'game';
+    this.selectMirrorPanel(container, defaultKind);
+
+    if (tabs && !tabs.hidden) this.wireMirrorTabs(tabs, container);
+  },
   /** Refresh the visible status cell of one mirror row from LinkHealth. */
   updateMirrorRow(row, url, sharedLinks) {
     if (!row || typeof LinkHealth === 'undefined') return;

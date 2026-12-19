@@ -133,16 +133,30 @@ test('cards, details, and profile text cannot create markup from data', () => {
 });
 
 test('mirror link rows validate URLs and escape provider and reason text', () => {
-  const list = { innerHTML: '', hidden: false, querySelectorAll() { return []; }, querySelector() { return null; } };
-  const summary = { textContent: '', hidden: true };
-  const empty = { hidden: false };
+  // The mirrors panel is three tabs, each with its own list and summary, so
+  // the fake container answers per-panel selectors the way the DOM does.
+  const makePanel = () => {
+    const list = { innerHTML: '', hidden: false, querySelectorAll() { return []; }, querySelector() { return null; } };
+    const summary = { textContent: '', hidden: true };
+    const empty = { hidden: false };
+    return {
+      list, summary, empty, hidden: false,
+      querySelector(selector) {
+        if (selector === '[data-link-list]') return list;
+        if (selector === '[data-link-summary]') return summary;
+        if (selector === '.download-mirrors__empty') return empty;
+        return null;
+      }
+    };
+  };
+  const panels = { game: makePanel(), updates: makePanel(), dlc: makePanel() };
+  const { list, summary } = panels.game;
   const container = {
     querySelector(selector) {
-      if (selector === '[data-link-list]') return list;
-      if (selector === '[data-link-summary]') return summary;
-      if (selector === '.download-mirrors__empty') return empty;
-      return null;
-    }
+      const m = /^\[data-mirror-panel="(\w+)"\]$/.exec(selector);
+      return m && panels[m[1]] ? panels[m[1]] : null;
+    },
+    querySelectorAll() { return []; }
   };
   const encode = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -175,6 +189,74 @@ test('mirror link rows validate URLs and escape provider and reason text', () =>
   assert.match(list.innerHTML, /Checked 2026-01-02/);
   assert.match(list.innerHTML, /vik1ngf1le\.online/);
   assert.match(summary.textContent, /1 link/);
+  // Update and DLC tabs stay empty for a base-game-only entry.
+  assert.equal(panels.updates.list.innerHTML, '');
+  assert.equal(panels.dlc.list.innerHTML, '');
+});
+
+test('update and DLC mirrors render into their own tab, not the game tab', () => {
+  const makePanel = () => {
+    const list = { innerHTML: '', hidden: false, querySelectorAll() { return []; }, querySelector() { return null; } };
+    return {
+      list, hidden: false,
+      summary: { textContent: '', hidden: true },
+      empty: { hidden: false },
+      querySelector(selector) {
+        if (selector === '[data-link-list]') return list;
+        if (selector === '[data-link-summary]') return { textContent: '', hidden: true };
+        if (selector === '.download-mirrors__empty') return { hidden: false };
+        return null;
+      }
+    };
+  };
+  const panels = { game: makePanel(), updates: makePanel(), dlc: makePanel() };
+  const container = {
+    querySelector(selector) {
+      const m = /^\[data-mirror-panel="(\w+)"\]$/.exec(selector);
+      return m && panels[m[1]] ? panels[m[1]] : null;
+    },
+    querySelectorAll() { return []; }
+  };
+  const encode = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const sandbox = {
+    document: {
+      createElement: () => ({
+        set textContent(value) { this.innerHTML = encode(value); },
+        setAttribute(name, value) { this[name] = value; },
+        get outerHTML() { return `<span data-value="${encode(this['data-value'] ?? '')}"></span>`; }
+      }),
+      addEventListener() {}
+    },
+    localStorage: { getItem() { return null; } },
+    CatalogURLs, URL, window: {},
+    LinkHealth: require('../assets/js/link-health.js').LinkHealth
+  };
+  vm.runInNewContext(readFileSync('assets/js/ui.js', 'utf8') + '\nglobalThis.testUI = UI;', sandbox);
+
+  sandbox.testUI.renderMirrorLinks(container, 'CUSA12345', [
+    { url: 'https://1fichier.com/?base', provider: 'Base', kind: 'Game' }
+  ], {}, {
+    updates: [{
+      id: 'CUSA12345-update-base-1.02-USA', gameId: 'CUSA12345', version: '1.02',
+      kind: 'Fpkg', region: 'USA', size: '114 MB',
+      links: [{ url: 'https://1fichier.com/?upd', provider: 'Base', kind: 'Update', part: 1 }]
+    }],
+    dlc: [{
+      id: 'CUSA12345-dlc-season', gameId: 'CUSA12345', name: 'Season Pass',
+      region: 'USA', size: '512 MB',
+      links: [{ url: 'https://1fichier.com/?dlc', provider: 'Base', kind: 'DLC', part: 2 }]
+    }]
+  });
+
+  assert.match(panels.game.list.innerHTML, /\?base/);
+  assert.doesNotMatch(panels.game.list.innerHTML, /\?upd|\?dlc/);
+  assert.match(panels.updates.list.innerHTML, /\?upd/);
+  assert.match(panels.updates.list.innerHTML, /Update 1\.02/);
+  assert.match(panels.dlc.list.innerHTML, /\?dlc/);
+  assert.match(panels.dlc.list.innerHTML, /Season Pass/);
+  // An internal record id never reaches the row as a label.
+  assert.doesNotMatch(panels.dlc.list.innerHTML, /CUSA12345-dlc-/);
 });
 
 

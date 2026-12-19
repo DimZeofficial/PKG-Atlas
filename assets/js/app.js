@@ -243,7 +243,13 @@ const LS = {
       gameDetailContainer.appendChild(UI.buildDetailElement(game));
       const detailMirrors = gameDetailContainer.querySelector(`.download-mirrors`);
       if (detailMirrors) {
-        UI.renderMirrorLinks(detailMirrors, game.id, db.getPackageLinks(game.id), db.getSharedLinkIndex());
+        UI.renderMirrorLinks(
+          detailMirrors,
+          game.id,
+          db.getPackageLinks(game.id),
+          db.getSharedLinkIndex(),
+          { updates: db.getUpdatesForGame(game.id), dlc: db.getDlcForGame(game.id) }
+        );
       }
       const detailExtras = gameDetailContainer.querySelector('.detail__extras');
       if (detailExtras) {
