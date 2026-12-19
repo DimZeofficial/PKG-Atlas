@@ -238,14 +238,17 @@ test('the real catalog exports every game with every field aligned', () => {
     assert.equal(row.length, width, `row ${i} has the wrong field count`);
   }
 
-  // Spot-check that a description with a newline survived the round trip.
+  // Every description in the trimmed catalog is a single line, so the
+  // newline-quoting case is exercised on a synthetic record instead of
+  // depending on what the catalog happens to contain right now.
   const header = parsed[0];
   const descIndex = header.indexOf('description');
-  const multiline = games.findIndex(g => /[\r\n]/.test(g.description || ''));
-  assert.ok(multiline >= 0, 'expected the catalog to contain a multiline description');
-  const found = parsed.find(r => r[header.indexOf('id')] === games[multiline].id);
-  assert.ok(found, 'multiline game missing from the export');
-  assert.equal(found[descIndex].replace(/\r\n/g, '\n'), games[multiline].description.replace(/\r\n/g, '\n'));
+  assert.ok(descIndex >= 0, 'export has a description column');
+
+  const multilineGame = { ...games[0], id: 'CUSA00000', description: 'First line.\nSecond line, with a comma.' };
+  const multilineRow = parseCsv(CatalogExport.gamesToCsv([multilineGame], ctx))[1];
+  assert.equal(multilineRow.length, width, 'a quoted newline does not split the row');
+  assert.equal(multilineRow[descIndex].replace(/\r\n/g, '\n'), 'First line.\nSecond line, with a comma.');
 });
 
 test('the real extras database exports every record', () => {
