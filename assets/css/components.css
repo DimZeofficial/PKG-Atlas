@@ -3463,3 +3463,46 @@ mark.search-hit {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Account & sync -------------------------------------------------- */
+/* The sign-in form replaces the placeholder provider buttons, so the layout
+   is a stack of fields with a single error line rather than a picker. */
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.account-field__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.account-error {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--color-danger, #e05b5b);
+  background: color-mix(in srgb, var(--color-danger, #e05b5b) 12%, transparent);
+}
+
+.account-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons disable during a request; keep that visible but unmistakable. */
+.account-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
