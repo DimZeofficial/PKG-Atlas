@@ -492,7 +492,7 @@ const UI = {
         <img src="${this.attribute(this.cover(game.coverImage))}" alt="${this.attribute(game.title)}" class="detail__cover" data-fallback-src="https://images.placeholders.dev/?width=300&amp;height=400&amp;text=PS4+PKG&amp;bgColor=%231a2332&amp;textColor=%2394a3b8">
         <div class="detail__meta">
           <h2>${this.text(game.title)}</h2>
-          <p class="detail__id">${this.text(game.id)}</p>
+          <p class="detail__id">${this.titleId(game)}</p>
           <div class="detail__badges">
             ${game.region ? `<span class="badge">${this.text(game.region)}</span>` : ''}
             ${(game.aliases || []).map(a => `<span class="badge badge--alias" title="Short name — usable in search">${this.text(a)}</span>`).join('')}

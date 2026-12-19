@@ -1278,7 +1278,7 @@ const LS = {
         <a class="discovery-mini" href="game-detail.html?id=${encodeURIComponent(game.id)}" data-nav="smooth">
           <img class="discovery-mini__cover" src="${UI.attribute(UI.cover(game.coverImage))}" alt="" loading="lazy" data-fallback-src="https://images.placeholders.dev/?width=300&amp;height=400&amp;text=PS4+PKG&amp;bgColor=%2318181b&amp;textColor=%23a1a1aa">
           <span class="discovery-mini__title">${UI.text(game.title)}</span>
-          <span class="discovery-mini__meta">${UI.text(game.id)} · ${UI.text(UI.displaySize(game.size?.game))}</span>
+          <span class="discovery-mini__meta">${[UI.titleIdText(game), UI.displaySize(game.size?.game)].filter(Boolean).map(v => UI.text(v)).join(' · ')}</span>
         </a>`;
 
       const recentlyAddedRow = document.getElementById('recentlyAddedRow');
@@ -1335,7 +1335,7 @@ const LS = {
           <img class="discovery-random__cover" src="${UI.attribute(UI.cover(chosen.coverImage))}" alt="" loading="lazy" data-fallback-src="https://images.placeholders.dev/?width=300&amp;height=400&amp;text=PS4+PKG&amp;bgColor=%2318181b&amp;textColor=%23a1a1aa">
           <div class="discovery-random__body">
             <p class="discovery-random__title">${UI.text(chosen.title)}</p>
-            <p class="discovery-random__meta">${UI.text([chosen.id, chosen.region, genres, UI.displaySize(chosen.size?.game)].filter(Boolean).join(' · '))}</p>
+            <p class="discovery-random__meta">${UI.text([UI.titleIdText(chosen), chosen.region, genres, UI.displaySize(chosen.size?.game)].filter(Boolean).join(' · '))}</p>
             <div class="discovery-random__actions">
               <a class="btn btn--primary btn--sm" href="game-detail.html?id=${encodeURIComponent(chosen.id)}" data-nav="smooth">Open game page</a>
               <button type="button" class="btn btn--ghost btn--sm" data-roll-again>Roll again</button>
