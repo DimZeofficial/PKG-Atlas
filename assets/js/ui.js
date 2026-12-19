@@ -442,6 +442,7 @@ const UI = {
           <textarea class="form-input report-form__textarea" name="description" rows="3" placeholder="e.g. 404 not found, file removed, wrong region, size should be 12.4 GB"></textarea>
         </label>
         <p class="report-form__hint">This opens a prefilled GitHub issue in a new tab. No PKG Atlas account is needed; GitHub will ask you to sign in to submit.</p>
+        <p class="report-form__hint">Link reports and recheck requests join a queue. Once five are in, CI re-verifies them and writes the real status back to the site.</p>
         <div class="report-form__actions">
           <button type="submit" class="btn btn--primary report-form__submit">Open GitHub issue</button>
           <button type="button" class="btn btn--ghost" data-report-cancel>Cancel</button>

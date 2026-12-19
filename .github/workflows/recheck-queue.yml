@@ -1,0 +1,86 @@
+name: Recheck queue
+
+# Broken-link and recheck reports filed from the site become issues carrying
+# the `recheck-pending` label. A browser cannot fetch third-party file hosts,
+# so the site cannot verify a link itself. This workflow is the other half:
+# it turns those reports into recheckRequested flags, which is the flag
+# scripts/check-links.mjs already selects on, and runs the checker once enough
+# requests have piled up to be worth a run.
+#
+# The issue ledger is the queue. There is no counter file to commit and no
+# state to conflict on: an open issue carrying the label IS a pending request,
+# and clearing the label is what removes it from the queue.
+
+on:
+  issues:
+    types: [opened, labeled, reopened]
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  queue:
+    if: contains(github.event.issue.labels.*.name, 'recheck-pending')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Ensure queue labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create recheck-pending \
+            --repo "$GITHUB_REPOSITORY" --color FBCA04 \
+            --description "Awaiting a CI recheck of a reported link" 2>/dev/null || true
+          gh label create recheck-queued \
+            --repo "$GITHUB_REPOSITORY" --color 0E8A16 \
+            --description "Picked up by a recheck run" 2>/dev/null || true
+
+      - name: Collect pending requests
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --label recheck-pending \
+            --state open \
+            --limit 300 \
+            --json number,title,body,labels \
+            > /tmp/recheck-issues.json
+          echo "count=$(jq 'length' /tmp/recheck-issues.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Flag reported links for recheck
+        run: node scripts/queue-rechecks.mjs --issues=/tmp/recheck-issues.json --write
+
+      # Five requests is the threshold: below it the flags stay committed and
+      # the next report joins them, above it the checker runs now.
+      - name: Recheck when the queue reaches five
+        if: ${{ fromJson(steps.collect.outputs.count) >= 5 }}
+        run: node scripts/check-links.mjs
+
+      - name: Commit status updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/links-status.json
+          git diff --cached --quiet || git commit -m "chore: recheck reported links"
+          git pull --rebase --autostash
+          git push
+
+      - name: Mark requests as queued
+        if: ${{ fromJson(steps.collect.outputs.count) >= 5 }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r '.[].number' /tmp/recheck-issues.json | while read -r number; do
+            gh issue edit "$number" \
+              --repo "$GITHUB_REPOSITORY" \
+              --remove-label recheck-pending \
+              --add-label recheck-queued || true
+          done

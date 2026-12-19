@@ -1,7 +1,7 @@
 name: Broken link (unavailable link)
-description: A download link or source page no longer works.
+description: A download link or source page no longer works, or a working link should be rechecked.
 title: "Broken link: "
-labels: []
+labels: ["recheck-pending"]
 body:
   - type: input
     id: game-title
@@ -15,7 +15,7 @@ body:
     id: cusa-id
     attributes:
       label: CUSA ID
-      description: The package ID shown on the game page (CUSA or PPSA).
+      description: The title ID shown on the game page.
       placeholder: e.g. CUSA27914
     validations:
       required: true

@@ -14,9 +14,12 @@ const ReportIssues = {
   REPO: 'DimZeofficial/PKG-Atlas',
 
   // Report categories map 1:1 to the issue templates in .github/ISSUE_TEMPLATE/.
-  // `template` is the template file name without the extension.
+  // `template` is the template file name without the extension. `labels` are
+  // applied to the issue so Actions can act on it: `recheck-pending` puts a
+  // report in the queue that .github/workflows/recheck-queue.yml drains.
   CATEGORIES: [
-    { id: 'broken-link', label: 'Unavailable link', title: 'Broken link: ', template: 'broken-link' },
+    { id: 'broken-link', label: 'Unavailable link', title: 'Broken link: ', template: 'broken-link', labels: 'recheck-pending' },
+    { id: 'recheck', label: 'Recheck link', title: 'Recheck link: ', template: 'broken-link', labels: 'recheck-pending' },
     { id: 'incorrect-game', label: 'Incorrect game', title: 'Incorrect game: ', template: 'incorrect-game' },
     { id: 'wrong-region', label: 'Wrong region', title: 'Wrong region: ', template: 'wrong-region' },
     { id: 'wrong-file-info', label: 'Incorrect file information', title: 'Incorrect file information: ', template: 'wrong-file-info' },
@@ -71,9 +74,10 @@ const ReportIssues = {
       category: category.id,
       template: category.template,
       title: issueTitle,
-      body
+      body,
+      labels: category.labels || ''
     });
-    return { url: issueUrl, title: issueTitle, body };
+    return { url: issueUrl, title: issueTitle, body, labels: category.labels || '' };
   }
 };
 
