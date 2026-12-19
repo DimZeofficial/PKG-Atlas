@@ -630,4 +630,49 @@ class GameDatabase {
       || this.games.find(game => (game.legacyId || '').toLowerCase() === key)
       || null;
   }
+
+  /**
+   * Every catalog entry sharing one ID.
+   *
+   * Different editions of one game can be published under the same title ID,
+   * so an ID alone does not identify a single entry. Returns the entries in
+   * catalog order; a lone entry comes back as a one-item array rather than
+   * null so callers can treat every ID the same way.
+   */
+  getGamesById(id) {
+    if (!id) return [];
+    const key = id.toLowerCase();
+    const matches = this.games.filter(game => game.id.toLowerCase() === key);
+    if (matches.length > 0) return matches;
+    return this.games.filter(game => (game.legacyId || '').toLowerCase() === key);
+  }
+
+  /**
+   * Editions of one game, in catalog order.
+   *
+   * `edition` is the entry's legacy ID: the value that stays distinct when
+   * two editions share a title ID, and already the key saved lists use.
+   * Returns an empty array when the ID names only one entry.
+   */
+  getGameEditions(id) {
+    const siblings = this.getGamesById(id);
+    return siblings.length > 1 ? siblings : [];
+  }
+
+  /**
+   * Resolve one entry by title ID, optionally narrowed to one edition.
+   *
+   * Falls back to the first entry when the edition is unknown, so a stale or
+   * hand-edited URL still lands on a real game instead of an empty page.
+   */
+  resolveGame(id, edition) {
+    const siblings = this.getGamesById(id);
+    if (siblings.length <= 1) return siblings[0] || null;
+    if (edition) {
+      const key = String(edition).toLowerCase();
+      const match = siblings.find(game => (game.legacyId || '').toLowerCase() === key);
+      if (match) return match;
+    }
+    return siblings[0];
+  }
 }

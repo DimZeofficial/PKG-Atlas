@@ -228,11 +228,12 @@ const LS = {
   if (gameDetailContainer) {
     const urlParams = new URLSearchParams(window.location.search);
     const gameId = urlParams.get('id');
-    const game = gameId ? db.getGameById(gameId) : null;
+    const game = gameId ? db.resolveGame(gameId, urlParams.get('edition')) : null;
 
     if (game) {
       UI.recordRecent(game.id);
       document.title = `PKG Atlas - ${game.title}`;
+      const editions = db.getGameEditions(game.id);
       gameDetailContainer.innerHTML = `
         <div style="margin-bottom: var(--space-lg);">
           <a href="search.html" class="btn btn--secondary" data-nav="smooth">
@@ -240,6 +241,12 @@ const LS = {
           </a>
         </div>
       `;
+      if (editions.length > 1) {
+        const editionBar = document.createElement('div');
+        editionBar.className = 'edition-bar';
+        editionBar.appendChild(UI.buildEditionSwitcher(game, editions));
+        gameDetailContainer.appendChild(editionBar);
+      }
       gameDetailContainer.appendChild(UI.buildDetailElement(game));
       const detailMirrors = gameDetailContainer.querySelector(`.download-mirrors`);
       if (detailMirrors) {

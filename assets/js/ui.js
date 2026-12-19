@@ -717,6 +717,49 @@ const UI = {
   },
 
   /**
+   * Edition switcher for a title ID shared by more than one entry.
+   *
+   * Two editions can carry the same title ID, so the ID alone does not pick
+   * an entry. Each edition is a link carrying its own legacy ID, which stays
+   * distinct and is already the key saved lists use. Returns null when the
+   * game is the only entry under its ID, so no empty control is rendered.
+   */
+  buildEditionSwitcher(game, editions) {
+    if (!Array.isArray(editions) || editions.length < 2) return null;
+
+    const label = document.createElement('label');
+    label.className = 'edition-bar__label';
+    label.setAttribute('for', 'editionSelect');
+    label.textContent = `${editions.length} editions share this title ID`;
+
+    const select = document.createElement('select');
+    select.className = 'edition-bar__select';
+    select.id = 'editionSelect';
+
+    editions.forEach((edition, index) => {
+      const option = document.createElement('option');
+      option.value = edition.legacyId || '';
+      option.textContent = edition.title || edition.id;
+      const current = (edition.legacyId || '') === (game.legacyId || '');
+      if (current || (index === 0 && !game.legacyId)) option.selected = true;
+      select.appendChild(option);
+    });
+
+    select.addEventListener('change', () => {
+      const params = new URLSearchParams(window.location.search);
+      params.set('id', game.id);
+      if (select.value) params.set('edition', select.value);
+      else params.delete('edition');
+      window.location.href = `game-detail.html?${params.toString()}`;
+    });
+
+    const wrap = document.createElement('div');
+    wrap.className = 'edition-bar__control';
+    wrap.append(label, select);
+    return wrap;
+  },
+
+  /**
    * One mirror panel: summary line, list, and empty message.
    * The Game panel is the visible default; the others start hidden.
    */

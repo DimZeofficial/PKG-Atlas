@@ -330,3 +330,67 @@ test('game card carries highlight markup and external indicators on mirror links
   assert.match(detail, /rel="noopener noreferrer"/);
   assert.match(detail, /external-indicator/);
 });
+
+// --- Duplicate title IDs: edition resolution -------------------------------
+// Two editions can be published under one title ID, so the ID alone does not
+// identify a single entry. These tests pin the resolution contract the edition
+// dropdown depends on.
+
+function makeEditionDatabase() {
+  const db = makeDatabase();
+  db.games = [
+    { id: 'CUSA90001', legacyId: 'PPSA00001', title: 'Sample Game Champion Edition', region: 'USA', size: { game: '1 GB', update: '', dlc: '' }, links: {} },
+    { id: 'CUSA90001', legacyId: 'PPSA00002', title: 'Sample Game Arcade Edition', region: 'USA', size: { game: '1 GB', update: '', dlc: '' }, links: {} },
+    { id: 'CUSA90002', legacyId: '', title: 'Sample Game Solo', region: 'USA', size: { game: '1 GB', update: '', dlc: '' }, links: {} }
+  ];
+  db.filteredGames = [...db.games];
+  return db;
+}
+
+test('getGamesById returns every entry sharing one title ID', () => {
+  const db = makeEditionDatabase();
+  const siblings = db.getGamesById('CUSA90001');
+  assert.equal(siblings.length, 2);
+  assert.deepEqual(siblings.map(g => g.title), ['Sample Game Champion Edition', 'Sample Game Arcade Edition']);
+});
+
+test('getGamesById matches a legacy ID when that is what was asked for', () => {
+  const db = makeEditionDatabase();
+  assert.equal(db.getGamesById('ppsa00002')[0].title, 'Sample Game Arcade Edition');
+  // Length, not deepStrictEqual: the sandbox returns its own realm's Array.
+  assert.equal(db.getGamesById('').length, 0);
+  assert.equal(db.getGamesById('CUSA00000').length, 0);
+});
+
+test('getGameEditions is empty for an ID that names one entry', () => {
+  const db = makeEditionDatabase();
+  assert.equal(db.getGameEditions('CUSA90002').length, 0);
+  assert.equal(db.getGameEditions('CUSA90001').length, 2);
+});
+
+test('resolveGame falls back to the first entry when no edition is given', () => {
+  const db = makeEditionDatabase();
+  assert.equal(db.resolveGame('CUSA90001').title, 'Sample Game Champion Edition');
+  assert.equal(db.resolveGame('CUSA90002').title, 'Sample Game Solo');
+  assert.equal(db.resolveGame('CUSA00000'), null);
+});
+
+test('resolveGame picks the named edition, case-insensitively', () => {
+  const db = makeEditionDatabase();
+  assert.equal(db.resolveGame('CUSA90001', 'PPSA00002').title, 'Sample Game Arcade Edition');
+  assert.equal(db.resolveGame('CUSA90001', 'ppsa00001').title, 'Sample Game Champion Edition');
+});
+
+test('resolveGame ignores an unknown edition rather than rendering nothing', () => {
+  const db = makeEditionDatabase();
+  const game = db.resolveGame('CUSA90001', 'PPSA99999');
+  assert.equal(game.title, 'Sample Game Champion Edition');
+});
+
+test('buildEditionSwitcher returns null when the title ID is not shared', () => {
+  const UI = makeUI();
+  const solo = { id: 'CUSA90002', legacyId: '', title: 'Sample Game Solo' };
+  assert.equal(UI.buildEditionSwitcher(solo, []), null);
+  assert.equal(UI.buildEditionSwitcher(solo, [solo]), null);
+  assert.equal(UI.buildEditionSwitcher(solo, null), null);
+});
