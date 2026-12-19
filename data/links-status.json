@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:07:48.878Z",
+  "generatedAt": "2026-12-19T10:17:47.420Z",
   "games": {
     "CUSA26962": {
       "links": {
@@ -1512,46 +1512,6 @@
           "redirectedTo": null
         },
         "https://rootz.so/d/ebOgS": {
-          "status": "Working",
-          "lastChecked": "2026-12-17",
-          "checkedAt": "2026-12-17T22:36:52.428Z",
-          "reason": null,
-          "redirectedTo": null
-        }
-      }
-    },
-    "PPSA00286": {
-      "links": {
-        "https://www.mediafire.com/file/268tomna4q8bxs7/[DLPSGAME.COM]-H_00213_v1.09_FULLGAME_[5.05]_OPOISSO893.rar/file": {
-          "status": "Broken",
-          "lastChecked": "2026-12-17",
-          "checkedAt": "2026-12-17T22:36:52.428Z",
-          "reason": "MediaFire says the file was removed (HTTP 404)",
-          "redirectedTo": null,
-          "brokenCount": 1
-        },
-        "https://akirabox.com/N2p3DVrnxGMa/file": {
-          "status": "Redirected",
-          "lastChecked": "2026-12-17",
-          "checkedAt": "2026-12-17T22:36:52.428Z",
-          "reason": "Redirects to https://akirabox.to/N2p3DVrnxGMa/file",
-          "redirectedTo": "https://akirabox.to/N2p3DVrnxGMa/file"
-        },
-        "https://vikingfile.com/f/3uGIsfeVx5": {
-          "status": "Redirected",
-          "lastChecked": "2026-12-17",
-          "checkedAt": "2026-12-17T22:36:52.428Z",
-          "reason": "Redirects to https://vik1ngf1le.online/f/3uGIsfeVx5",
-          "redirectedTo": "https://vik1ngf1le.online/f/3uGIsfeVx5"
-        },
-        "https://1fichier.com/?x5lj0xmnbrih3yurslvw&af=2899507": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-19",
-          "checkedAt": "2026-12-19T09:07:48.878Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
-        },
-        "https://rootz.so/d/9YG12": {
           "status": "Working",
           "lastChecked": "2026-12-17",
           "checkedAt": "2026-12-17T22:36:52.428Z",
@@ -5773,6 +5733,46 @@
           "checkedAt": "2026-12-19T09:07:48.878Z",
           "reason": "Redirects to https://akirabox.to/jar3XwPAjm2d/file",
           "redirectedTo": "https://akirabox.to/jar3XwPAjm2d/file"
+        }
+      }
+    },
+    "CUSA00213": {
+      "links": {
+        "https://www.mediafire.com/file/268tomna4q8bxs7/[DLPSGAME.COM]-H_00213_v1.09_FULLGAME_[5.05]_OPOISSO893.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-17",
+          "checkedAt": "2026-12-17T22:36:52.428Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/N2p3DVrnxGMa/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-17",
+          "checkedAt": "2026-12-17T22:36:52.428Z",
+          "reason": "Redirects to https://akirabox.to/N2p3DVrnxGMa/file",
+          "redirectedTo": "https://akirabox.to/N2p3DVrnxGMa/file"
+        },
+        "https://vikingfile.com/f/3uGIsfeVx5": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-17",
+          "checkedAt": "2026-12-17T22:36:52.428Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/3uGIsfeVx5",
+          "redirectedTo": "https://vik1ngf1le.online/f/3uGIsfeVx5"
+        },
+        "https://1fichier.com/?x5lj0xmnbrih3yurslvw&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-19",
+          "checkedAt": "2026-12-19T09:07:48.878Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://rootz.so/d/9YG12": {
+          "status": "Working",
+          "lastChecked": "2026-12-17",
+          "checkedAt": "2026-12-17T22:36:52.428Z",
+          "reason": null,
+          "redirectedTo": null
         }
       }
     }

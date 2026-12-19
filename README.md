@@ -8,7 +8,7 @@ Browse PS4 PKG packages: 6,990 entries pulled from PKGPS4, DLPSGAME, and SuperPS
 
 The search page carries the whole catalog and the controls to cut it down:
 
-- Search by title, package ID (CUSA or PPSA), developer, language, or slug. Multi-word queries match when every word appears somewhere (title, ID, developer, genre, region, language) and rank exact titles first.
+- Search by title, package ID (CUSA), developer, language, or slug. Multi-word queries match when every word appears somewhere (title, ID, developer, genre, region, language) and rank exact titles first.
 - Filter by genre, using the list built from the catalog itself.
 - Filter by firmware, using the eight versions listed in the sidebar.
 - Filter by region, developer, publisher, language, download-link status (Working, Redirected, Broken, Unchecked), and whether a game has DLC or updates. Developer and publisher names come from the catalog itself and are searchable inside the sidebar.

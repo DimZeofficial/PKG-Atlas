@@ -13,3 +13,4 @@ codex-handoff.json
 
 # Size scrape cache
 .cache-sizes/
+data/.serial-cache/
