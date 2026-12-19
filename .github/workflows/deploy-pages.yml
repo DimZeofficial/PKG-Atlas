@@ -77,6 +77,7 @@ jobs:
               const body = JSON.stringify(cfg).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
               require("fs").writeFileSync("assets/js/firebase-config.js",
                 `// Generated at deploy time from the FIREBASE_WEB_CONFIG secret. Do not edit or commit.\nwindow.PKG_FIREBASE = ${body};\n`);
+              console.log("WROTE firebase-config.js for project: " + cfg.projectId);
             });
           '
 
