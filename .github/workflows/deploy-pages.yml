@@ -96,11 +96,11 @@ jobs:
             --exclude '.opencode' --exclude '.qwen' --exclude '.agents' \
             ./ _site/
 
-      - uses: actions/configure-pages@983d7736d9b0ae728b562324eb1af9b3b7f0d3e5 # v5
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
-      - uses: actions/upload-pages-artifact@56afc609e742026d2ff4aabd7d6db16fae59ec5b # v4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: _site
 
       - id: deployment
-        uses: actions/deploy-pages@d6db90164c5ac8ed68203c50306a8beffda90f83 # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
