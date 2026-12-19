@@ -1108,6 +1108,143 @@
   transform: translateX(22px);
 }
 
+/* Account and sync */
+
+.switch--sm {
+  width: 38px;
+  height: 22px;
+}
+
+.switch--sm .slider:before {
+  height: 16px;
+  width: 16px;
+}
+
+.switch--sm input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.account-status svg {
+  flex-shrink: 0;
+}
+
+.account-status--on {
+  background-color: rgba(52, 168, 83, 0.12);
+  color: var(--color-text-primary);
+}
+
+.account-status--off {
+  background-color: var(--color-bg-tertiary, rgba(255, 255, 255, 0.05));
+  color: var(--color-text-secondary);
+}
+
+.account-providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.account-provider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg-secondary, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.account-provider:hover {
+  border-color: var(--color-accent-primary);
+}
+
+.account-provider--active {
+  border-color: var(--color-accent-primary);
+  background-color: rgba(0, 119, 255, 0.1);
+}
+
+.account-field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.account-field__label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-text-secondary);
+}
+
+.account-field .form-input {
+  width: 100%;
+}
+
+.account-sync {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.account-sync__heading {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  margin: 0 0 10px;
+}
+
+.sync-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+
+.sync-row + .sync-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.sync-row__label {
+  font-size: 0.875rem;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.account-note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
 /* Page size pill group */
 .page-size-toggle-group {
   display: flex;

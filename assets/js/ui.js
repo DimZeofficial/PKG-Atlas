@@ -1377,7 +1377,18 @@ const UI = {
                 </div>
               </div>
 
-              <!-- Setting 5: Database export -->
+              <!-- Setting 5: Account and sync -->
+              <div class="setting-row">
+                <div class="setting-info">
+                  <span class="setting-title" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.1a10 10 0 010 19.8M2 12h14M16 8l4 4-4 4"/></svg>Account &amp; Sync</span>
+                  <span class="setting-desc">Sign in with Google or email to keep your wishlist, library, and settings in sync</span>
+                </div>
+                <button class="btn btn--secondary" id="settingsOpenAccountBtn" type="button">
+                  Manage Account
+                </button>
+              </div>
+
+              <!-- Setting 6: Database export -->
               <div class="setting-row">
                 <div class="setting-info">
                   <span class="setting-title" style="display:inline-flex;align-items:center;gap:7px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0018 0V5M3 12a9 3 0 0018 0"/></svg>Export Database</span>
@@ -1407,6 +1418,11 @@ const UI = {
       modal.querySelector('#settingsOpenProfileBtn').addEventListener('click', () => {
         modal.classList.remove('modal--active');
         UI.openProfileModal();
+      });
+
+      modal.querySelector('#settingsOpenAccountBtn').addEventListener('click', () => {
+        modal.classList.remove('modal--active');
+        UI.openAccountModal();
       });
     }
 
@@ -1597,6 +1613,181 @@ const UI = {
   /**
    * Show Profile & Avatar Setup Modal
    */
+  // Sync targets are keyed by the localStorage keys that hold each list, so a
+  // later Firebase backend can read them without a mapping layer.
+  SYNC_TARGETS: [
+    { key: 'wishlist', label: 'Wishlist', storageKey: 'ps4_wishlist' },
+    { key: 'collection', label: 'Library, playing, owned, backlog', storageKey: 'ps4_collection' },
+    { key: 'profile', label: 'Profile and avatar', storageKey: 'ps4_username' },
+    { key: 'settings', label: 'Site settings', storageKey: 'ps4_lowRes' }
+  ],
+
+  getSyncPrefs() {
+    try {
+      const raw = LS.get('ps4_syncPrefs');
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  },
+
+  setSyncPrefs(prefs) {
+    LS.set('ps4_syncPrefs', JSON.stringify(prefs));
+  },
+
+  /**
+   * Account and sync modal. Sign-in is a placeholder: the buttons persist the
+   * chosen provider and email locally and say plainly that sync goes live with
+   * the account backend. Nothing pretends to have uploaded anything.
+   */
+  openAccountModal() {
+    let modal = document.getElementById('accountModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'modal';
+      modal.id = 'accountModal';
+      const targetRows = UI.SYNC_TARGETS.map(t => `
+        <label class="sync-row">
+          <span class="sync-row__label">${this.text(t.label)}</span>
+          <span class="switch switch--sm">
+            <input type="checkbox" class="sync-toggle" data-sync-target="${this.attribute(t.key)}" />
+            <span class="slider"></span>
+          </span>
+        </label>`).join('');
+
+      modal.innerHTML = `
+        <div class="modal__content" style="max-width: 520px;">
+          <div class="modal__header">
+            <div>
+              <h2 class="modal__title" style="display:flex; align-items:center; gap:8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.1a10 10 0 010 19.8M2 12h14M16 8l4 4-4 4"/></svg>
+                Account &amp; Sync
+              </h2>
+              <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-top:2px;">
+                Keep your lists on more than one device
+              </p>
+            </div>
+            <button class="modal__close" id="closeAccountModal" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="modal__body">
+            <div class="account-status" id="accountStatus" role="status"></div>
+
+            <div class="account-providers">
+              <button type="button" class="account-provider" data-provider="google">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 01-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0012 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 010-4.6V6.7H1.4a12 12 0 000 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 001.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>
+                Continue with Google
+              </button>
+              <button type="button" class="account-provider" data-provider="email">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+                Continue with email
+              </button>
+            </div>
+
+            <label class="account-field" id="accountEmailField" hidden>
+              <span class="account-field__label">Email address</span>
+              <input type="email" class="form-input" id="accountEmail" placeholder="you@example.com" autocomplete="email" />
+            </label>
+
+            <div class="account-sync">
+              <p class="account-sync__heading">Keep these in sync</p>
+              ${targetRows}
+            </div>
+
+            <div class="account-actions">
+              <button type="button" class="btn btn--primary" id="accountSaveBtn">Save preferences</button>
+              <button type="button" class="btn btn--ghost" id="accountSignOutBtn" hidden>Sign out</button>
+            </div>
+
+            <p class="account-note">
+              Sign-in and sync are not live yet — this saves your choice on this
+              device only. Sync goes live when the account backend lands, and
+              your lists stay on this device until then.
+            </p>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      modal.querySelector('#closeAccountModal').addEventListener('click', () => {
+        modal.classList.remove('modal--active');
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('modal--active');
+      });
+
+      modal.querySelectorAll('.account-provider').forEach(button => {
+        button.addEventListener('click', () => {
+          modal.querySelectorAll('.account-provider').forEach(b => b.classList.remove('account-provider--active'));
+          button.classList.add('account-provider--active');
+          const emailField = modal.querySelector('#accountEmailField');
+          emailField.hidden = button.dataset.provider !== 'email';
+        });
+      });
+
+      modal.querySelector('#accountSaveBtn').addEventListener('click', () => {
+        const active = modal.querySelector('.account-provider--active');
+        const emailInput = modal.querySelector('#accountEmail');
+        const email = emailInput.value.trim();
+        if (active && active.dataset.provider === 'email' && !email) {
+          emailInput.focus();
+          return;
+        }
+
+        const targets = {};
+        modal.querySelectorAll('.sync-toggle').forEach(toggle => {
+          targets[toggle.dataset.syncTarget] = toggle.checked;
+        });
+
+        UI.setSyncPrefs({
+          provider: active ? active.dataset.provider : '',
+          email: active && active.dataset.provider === 'email' ? email : '',
+          targets
+        });
+        UI.renderAccountStatus(modal);
+        UI.showToast('Preferences saved on this device');
+      });
+
+      modal.querySelector('#accountSignOutBtn').addEventListener('click', () => {
+        LS.set('ps4_syncPrefs', '');
+        UI.renderAccountStatus(modal);
+        modal.querySelectorAll('.account-provider').forEach(b => b.classList.remove('account-provider--active'));
+        modal.querySelector('#accountEmailField').hidden = true;
+        modal.querySelectorAll('.sync-toggle').forEach(t => { t.checked = false; });
+        UI.showToast('Signed out of this device');
+      });
+    }
+
+    const prefs = UI.getSyncPrefs();
+    modal.querySelectorAll('.account-provider').forEach(button => {
+      button.classList.toggle('account-provider--active', button.dataset.provider === prefs.provider);
+    });
+    modal.querySelector('#accountEmailField').hidden = prefs.provider !== 'email';
+    modal.querySelector('#accountEmail').value = prefs.email || '';
+    modal.querySelectorAll('.sync-toggle').forEach(toggle => {
+      toggle.checked = Boolean(prefs.targets && prefs.targets[toggle.dataset.syncTarget]);
+    });
+    UI.renderAccountStatus(modal);
+    modal.classList.add('modal--active');
+  },
+
+  renderAccountStatus(modal) {
+    const status = modal.querySelector('#accountStatus');
+    const signOut = modal.querySelector('#accountSignOutBtn');
+    if (!status) return;
+
+    const prefs = UI.getSyncPrefs();
+    const signedIn = Boolean(prefs.provider);
+    const label = prefs.provider === 'google' ? 'Google'
+      : prefs.provider === 'email' ? (prefs.email || 'email') : '';
+
+    status.className = `account-status ${signedIn ? 'account-status--on' : 'account-status--off'}`;
+    status.innerHTML = signedIn
+      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Prepared with ${this.text(label)} — sync starts when the backend goes live.`
+      : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg> Not signed in. Your lists live in this browser only.`;
+    if (signOut) signOut.hidden = !signedIn;
+  },
+
   async openProfileModal() {
     let modal = document.getElementById('profileModal');
     if (!modal) {
