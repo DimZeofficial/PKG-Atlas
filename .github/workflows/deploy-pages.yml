@@ -1,0 +1,106 @@
+name: Deploy Pages
+
+# GitHub Pages on this repo is served straight from the main branch, which
+# means there is no build step and no way to inject a value at deploy time.
+# This workflow switches the site to Actions-based deployment so the Firebase
+# web config can come from a repository secret instead of a commit.
+#
+# Why bother, given the web API key is public by design:
+#   - git history is permanent. Commit a key and rotating it later still leaves
+#     the old one in every clone. Keeping it out of commits means rotation is
+#     a secret update, not a history rewrite.
+#   - the Admin SDK service-account key must never reach this repo at all, and
+#     a deploy step that only ever reads FIREBASE_* secrets is an explicit
+#     reminder of that boundary.
+#
+# Required repository secret: FIREBASE_WEB_CONFIG
+#   a single-line JSON object, e.g.
+#   {"apiKey":"AIza...","projectId":"your-project"}
+#
+# Data access is still governed by Firestore security rules, not by this
+# workflow. See firestore.rules.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a queued run supersedes anything still in flight.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Write the Firebase web config
+        env:
+          FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+        run: |
+          if [ -z "$FIREBASE_WEB_CONFIG" ]; then
+            echo "::error::FIREBASE_WEB_CONFIG secret is not set. Copying the placeholder config instead; sign-in will report that it is unconfigured."
+            cp assets/js/firebase-config.example.js assets/js/firebase-config.js
+            exit 0
+          fi
+          # Validate before writing so a malformed secret fails loudly at
+          # deploy rather than as a silent runtime error in a browser.
+          printf '%s' "$FIREBASE_WEB_CONFIG" | node -e '
+            let raw = "";
+            process.stdin.on("data", d => { raw += d; });
+            process.stdin.on("end", () => {
+              let cfg;
+              try { cfg = JSON.parse(raw); }
+              catch { console.error("::error::FIREBASE_WEB_CONFIG is not valid JSON"); process.exit(1); }
+              const missing = ["apiKey", "projectId"].filter(k => !cfg[k]);
+              if (missing.length) {
+                console.error(`::error::FIREBASE_WEB_CONFIG is missing: ${missing.join(", ")}`);
+                process.exit(1);
+              }
+              // Escaping is deliberate: the value is written into a <script>
+              // context, so any sequence that could close the tag or start a
+              // comment is neutralised.
+              const body = JSON.stringify(cfg).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+              require("fs").writeFileSync("assets/js/firebase-config.js",
+                `// Generated at deploy time from the FIREBASE_WEB_CONFIG secret. Do not edit or commit.\nwindow.PKG_FIREBASE = ${body};\n`);
+            });
+          '
+
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          # Everything the pages need, minus the tooling that never ships.
+          rsync -a \
+            --exclude '_site' \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'node_modules' \
+            --exclude 'scripts' \
+            --exclude 'tests' \
+            --exclude '.cache-harvest' \
+            --exclude '.cache-sizes' \
+            --exclude 'data/.serial-cache' \
+            --exclude '.dtrash' \
+            --exclude '*.md' \
+            --exclude '.firecrawl' --exclude '.gemini' --exclude '.hermes' \
+            --exclude '.opencode' --exclude '.qwen' --exclude '.agents' \
+            ./ _site/
+
+      - uses: actions/configure-pages@983d7736d9b0ae728b562324eb1af9b3b7f0d3e5 # v5
+
+      - uses: actions/upload-pages-artifact@56afc609e742026d2ff4aabd7d6db16fae59ec5b # v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164c5ac8ed68203c50306a8beffda90f83 # v4

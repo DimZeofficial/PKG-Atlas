@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Firestore security rules for PKG Atlas account sync.
+//
+// This file is the actual security boundary for the sync feature. The Firebase
+// web API key shipped in the page is a project identifier, not a credential —
+// anyone can read it from the page — so every clause below does real work.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+// or paste into Firebase console -> Firestore -> Rules.
+//
+// Written as ONE allow-write rule on purpose. In Firestore rules multiple
+// `allow` blocks for the same operation are OR'd together, so splitting the
+// field check and the size check into two rules would let a write through if
+// it satisfied EITHER one — the size rule alone would bypass the field
+// restriction. Conditions that must all hold belong in a single rule.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // One document per user holding four JSON-string fields: wishlist,
+    // collection, profile, settings. Writes arrive as partial PATCHes with an
+    // updateMask, so each field is validated only when it is actually present.
+    match /users/{uid} {
+      // The single most important line in this file. Without it any signed-in
+      // user could read and overwrite every other user's data.
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow write: if request.auth != null
+        && request.auth.uid == uid
+        // No field outside the known four may appear. This is what stops a
+        // client from writing something the app does not expect.
+        && request.resource.data.keys().hasOnly([
+             'wishlist', 'collection', 'profile', 'settings', 'updatedAt'
+           ])
+        // Type and size, per field, only when that field is in the write.
+        // The web API key is public, so without a bound any signed-in user
+        // could grow their document until it consumed the project's quota.
+        && (!('wishlist' in request.resource.data)
+            || (request.resource.data.wishlist is string
+                && request.resource.data.wishlist.size() < 204800))
+        && (!('collection' in request.resource.data)
+            || (request.resource.data.collection is string
+                && request.resource.data.collection.size() < 204800))
+        && (!('profile' in request.resource.data)
+            || (request.resource.data.profile is string
+                && request.resource.data.profile.size() < 8192))
+        && (!('settings' in request.resource.data)
+            || (request.resource.data.settings is string
+                && request.resource.data.settings.size() < 8192));
+    }
+
+    // Deny everything else. There is no reason for any other collection to be
+    // reachable from a browser.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
