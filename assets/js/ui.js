@@ -1874,7 +1874,11 @@ const UI = {
     if (!hasGoogle) return;
 
     // Render once. Re-rendering would stack buttons or re-trigger the popup.
-    if (host.dataset.googleRendered === '1') return;
+    // Two guards, because renderAccountModal can be re-entered while a slow
+    // getSession() is still pending: the dataset flag catches sequential calls,
+    // and the child check catches a concurrent re-entry before the flag from a
+    // previous frame has been written.
+    if (host.dataset.googleRendered === '1' || host.children.length > 0) return;
     host.dataset.googleRendered = '1';
 
     Auth.googleSignIn(host).then(session => {

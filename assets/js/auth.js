@@ -243,6 +243,13 @@ const Auth = (() => {
           reject(new AuthError('Could not load Google sign-in. Check your connection.'));
           return;
         }
+        // If a button is already in this container, a previous call rendered it
+        // and this one is a duplicate re-entry. Resolve rather than render a
+        // second button; the caller's sign-in flow is already wired to the first.
+        if (container.querySelector('iframe, div[role=button]')) {
+          resolve(null);
+          return;
+        }
         window.google.accounts.id.initialize({
           client_id: clientId,
           callback: (response) => {

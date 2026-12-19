@@ -340,3 +340,39 @@ test('signInWithGoogle exchanges the Google token for a Firebase session', async
   assert.equal(body.autoLink, true, 'autoLink keeps email/password and Google accounts unified');
   assert.equal(session.uid, 'uid-g');
 });
+
+test('googleSignIn does not render a second button into an already-populated container', async () => {
+  // Simulate the GIS library being present and a button already drawn.
+  let renderCalls = 0;
+  const sandbox = {
+    window: {
+      PKG_FIREBASE: { apiKey: 'k', projectId: 'p', googleClientId: 'cid' },
+      google: {
+        accounts: {
+          id: {
+            initialize: () => {},
+            renderButton: () => { renderCalls += 1; }
+          }
+        }
+      }
+    },
+    localStorage: makeStorage({}),
+    console,
+    fetch: async () => { throw new Error('unexpected fetch'); },
+    URLSearchParams, TextEncoder, JSON, Math, Date, parseInt, Set, Array, Object, String, Error, Boolean,
+    document: {
+      head: { appendChild: () => {} },
+      querySelector: () => null,
+      createElement: () => ({ setAttribute() {}, addEventListener() {} })
+    }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(`${SOURCE}\n;globalThis.__Auth = Auth;`, sandbox);
+
+  // A container that already holds a rendered button.
+  const container = { querySelector: (sel) => (sel.includes('iframe') || sel.includes('role=button') ? {} : null) };
+
+  const result = await sandbox.__Auth.googleSignIn(container);
+  assert.equal(renderCalls, 0, 'must not render a second button');
+  assert.equal(result, null, 'resolves null for a duplicate render');
+});
