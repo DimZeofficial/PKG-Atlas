@@ -213,13 +213,15 @@ const Auth = (() => {
    * is no separate "sign up with Google" step.
    */
   async function signInWithGoogle(idToken) {
-    const data = await idtCall('accounts:signInWithIdToken', {
-      providerId: 'google.com',
-      idToken,
-      // Auto-link an email/password account that already uses this address, so
-      // a visitor who signs up one way and then uses Google lands in the same
-      // account instead of getting a duplicate or a confusing error.
-      autoLink: true
+    // The Identity Toolkit method that exchanges a provider token for a Firebase
+    // session is signInWithIdp. There is no signInWithIdToken endpoint (it 404s).
+    // Provider parameters travel in a URL-encoded postBody; for Google that is
+    // the ID token plus the provider id. Linking an existing account that shares
+    // this verified email is handled server-side, so no autoLink flag is needed.
+    const data = await idtCall('accounts:signInWithIdp', {
+      postBody: 'id_token=' + encodeURIComponent(idToken) + '&providerId=google.com',
+      requestUri: 'http://localhost',
+      returnSecureToken: true
     });
     const session = {
       idToken: data.idToken,

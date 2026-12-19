@@ -306,7 +306,7 @@ test('the API key is sent as a query parameter, never in the body', async () => 
   assert.match(call.url, /[?&]key=SECRETKEY/, 'key must be on the query string');
   assert.ok(!call.init.body.includes('SECRETKEY'), 'key must not be in the request body');
 });
-const IDT_GOOGLE = 'POST identitytoolkit.googleapis.com/v1/accounts:signInWithIdToken';
+const IDT_GOOGLE = 'POST identitytoolkit.googleapis.com/v1/accounts:signInWithIdp';
 
 test('googleSignIn fails closed when no client ID is configured', async () => {
   const { Auth } = loadAuth({ config: { apiKey: 'k', projectId: 'p' } });
@@ -335,9 +335,10 @@ test('signInWithGoogle exchanges the Google token for a Firebase session', async
 
   const call = fetchImpl.calls[0];
   const body = JSON.parse(call.init.body);
-  assert.equal(body.providerId, 'google.com');
-  assert.equal(body.idToken, 'google-id-token-xyz');
-  assert.equal(body.autoLink, true, 'autoLink keeps email/password and Google accounts unified');
+  // signInWithIdp carries provider params in a URL-encoded postBody.
+  assert.equal(body.returnSecureToken, true);
+  assert.ok(body.postBody.includes('id_token=google-id-token-xyz'), 'postBody carries the Google ID token');
+  assert.ok(body.postBody.includes('providerId=google.com'), 'postBody names the Google provider');
   assert.equal(session.uid, 'uid-g');
 });
 
