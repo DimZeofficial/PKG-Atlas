@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T00:20:40.626Z",
+  "generatedAt": "2026-12-20T10:24:01.633Z",
   "source": "data/changelog-snapshot.json diffs and git history",
   "entries": [
     {
@@ -336,6 +336,659 @@
             "assets/css/components.css",
             "assets/js/ui.js",
             "data/games.json"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20T10:24:01.608Z",
+      "commit": "005bd1b",
+      "summary": "3584 new games, 3584 entries removed",
+      "newGames": [
+        {
+          "id": "CUSA80215",
+          "title": "The Precinct",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA00213",
+          "title": "Honor and Duty Arcade Edition",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA17368",
+          "title": "Mega Party A Tootuff Adventure",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA54473",
+          "title": "Itorah",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA05027",
+          "title": "Shin Hayarigami 2",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA26126",
+          "title": "Shin Hayarigami 3",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA42556",
+          "title": "Grounded",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA32769",
+          "title": "Aiyoku no Eustia",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA13361",
+          "title": "Hanasaki Work Spring",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA31632",
+          "title": "Rail Romanesque Origin",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA80796",
+          "title": "Amamane 2 (アママネ2)",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA14324",
+          "title": "Haruoto Alice Gram Snow Drop",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA15374",
+          "title": "Jinrui no Minasama he",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA80852",
+          "title": "ESP Ra.De. Psi",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA80936",
+          "title": "Hatsujou Sprinkle",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA27389",
+          "title": "Hamidashi Creative",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA43932",
+          "title": "S.T.A.L.K.E.R.: Legends of the Zone Trilogy",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA23920",
+          "title": "Ciel Nosurge Ushinawareta Hoshi e Sasagu Uta DX",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA18927",
+          "title": "THE IDOLM@STER STARLIT SEASON",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA81466",
+          "title": "Umineko Golden Fantasia",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA28832",
+          "title": "Nayuta no Kiseki KAI",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA20547",
+          "title": "ON THE ROAD The Truck Simulator",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA07492",
+          "title": "The Church In The Darkness",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA34689",
+          "title": "Re.Surs",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA40914",
+          "title": "Lost Artifacts Frozen Queen",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA81783",
+          "title": "Lost Artifacts Golden Island",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA81784",
+          "title": "Lost Artifacts Mysterious Book",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA40918",
+          "title": "Argonauts Agency Golden Fleece",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA41322",
+          "title": "Argonauts Agency Pandora's Box",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA32140",
+          "title": "Crazy Chicken Kart 2",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA29719",
+          "title": "Crazy Chicken Xtreme",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA81937",
+          "title": "Skylar & Plux Adventure on Clover Island",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA26058",
+          "title": "Megaton Musashi",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA33648",
+          "title": "Teslagrad 2",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA40876",
+          "title": "Teslagrad Remastered",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA82050",
+          "title": "P.T.",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA82094",
+          "title": "BDSM Big Drunk Satanic Massacre",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA82124",
+          "title": "R-Type Final 3 Evolved",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA82132",
+          "title": "MouseBot Escape from CatLab",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA08585",
+          "title": "Spider-Man Homecoming Virtual Reality Experience",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA18436",
+          "title": "Bokuhime Project",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA05730",
+          "title": "BIT.TRIP Presents... Runner2: Future Legend of Rhythm Alien",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA19643",
+          "title": "Blaster Master Zero Trilogy",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA33817",
+          "title": "FINAL FANTASY I-VI Pixel Remaster",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA16752",
+          "title": "Bibi & Tina at the horse farm",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA15692",
+          "title": "Bear With Me The Complete Collection",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA23917",
+          "title": "Ar Nosurge Ode to an Unborn Star DX",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA06588",
+          "title": "Ao no Kanata no Four Rhythm HD Edition",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA23518",
+          "title": "Aleste Collection",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA16805",
+          "title": "The Ninja Saviors Return of the Warriors",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA31695",
+          "title": "CONVERGENCE A League of Legends Story",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA09728",
+          "title": "Ghost 1.0",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA31426",
+          "title": "Mega Man Battle Network Legacy Collection",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA20130",
+          "title": "Utawarerumono ZAN 2",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA26441",
+          "title": "Little Witch Academia VR Broom Racing",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA24240",
+          "title": "Vader Immortal A Star Wars VR Series",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA10019",
+          "title": "Train Sim World 2020",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA19171",
+          "title": "Densha De Go Hashirou Yamanote Sen",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA03475",
+          "title": "DENGEKI BUNKO FIGHTING CLIMAX IGNITION",
+          "region": "USA"
+        },
+        {
+          "id": "CUSA18228",
+          "title": "Fernz Gate",
+          "region": "USA"
+        }
+      ],
+      "newGamesTotal": 3584,
+      "removedGames": [
+        {
+          "id": "PPSA00215",
+          "title": "The Precinct",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00286",
+          "title": "Honor and Duty Arcade Edition",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00614",
+          "title": "Mega Party A Tootuff Adventure",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00635",
+          "title": "Itorah",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00668",
+          "title": "Shin Hayarigami 2",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00669",
+          "title": "Shin Hayarigami 3",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00770",
+          "title": "Grounded",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00787",
+          "title": "Aiyoku no Eustia",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00792",
+          "title": "Hanasaki Work Spring",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00795",
+          "title": "Rail Romanesque Origin",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00796",
+          "title": "Amamane 2 (アママネ2)",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00797",
+          "title": "Haruoto Alice Gram Snow Drop",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00808",
+          "title": "Jinrui no Minasama he",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00852",
+          "title": "ESP Ra.De. Psi",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA00936",
+          "title": "Hatsujou Sprinkle",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01103",
+          "title": "Hamidashi Creative",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01259",
+          "title": "S.T.A.L.K.E.R.: Legends of the Zone Trilogy",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01289",
+          "title": "Ciel Nosurge Ushinawareta Hoshi e Sasagu Uta DX",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01356",
+          "title": "THE IDOLM@STER STARLIT SEASON",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01466",
+          "title": "Umineko Golden Fantasia",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01477",
+          "title": "Nayuta no Kiseki KAI",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01490",
+          "title": "ON THE ROAD The Truck Simulator",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01500",
+          "title": "The Church In The Darkness",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01601",
+          "title": "Re.Surs",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01782",
+          "title": "Lost Artifacts Frozen Queen",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01783",
+          "title": "Lost Artifacts Golden Island",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01784",
+          "title": "Lost Artifacts Mysterious Book",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01791",
+          "title": "Argonauts Agency Golden Fleece",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01792",
+          "title": "Argonauts Agency Pandora's Box",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01839",
+          "title": "Crazy Chicken Kart 2",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01840",
+          "title": "Crazy Chicken Xtreme",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01937",
+          "title": "Skylar & Plux Adventure on Clover Island",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA01987",
+          "title": "Megaton Musashi",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02035",
+          "title": "Teslagrad 2",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02036",
+          "title": "Teslagrad Remastered",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02050",
+          "title": "P.T.",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02094",
+          "title": "BDSM Big Drunk Satanic Massacre",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02124",
+          "title": "R-Type Final 3 Evolved",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02132",
+          "title": "MouseBot Escape from CatLab",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02141",
+          "title": "Spider-Man Homecoming Virtual Reality Experience",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02221",
+          "title": "Bokuhime Project",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02248",
+          "title": "BIT.TRIP Presents... Runner2: Future Legend of Rhythm Alien",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02258",
+          "title": "Blaster Master Zero Trilogy",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02263",
+          "title": "FINAL FANTASY I-VI Pixel Remaster",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02277",
+          "title": "Bibi & Tina at the horse farm",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02292",
+          "title": "Bear With Me The Complete Collection",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02343",
+          "title": "Ar Nosurge Ode to an Unborn Star DX",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02368",
+          "title": "Ao no Kanata no Four Rhythm HD Edition",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02371",
+          "title": "Aleste Collection",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02496",
+          "title": "The Ninja Saviors Return of the Warriors",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02505",
+          "title": "CONVERGENCE A League of Legends Story",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02540",
+          "title": "Ghost 1.0",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02610",
+          "title": "Mega Man Battle Network Legacy Collection",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02690",
+          "title": "Utawarerumono ZAN 2",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02795",
+          "title": "Little Witch Academia VR Broom Racing",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02850",
+          "title": "Vader Immortal A Star Wars VR Series",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02862",
+          "title": "Train Sim World 2020",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02867",
+          "title": "Densha De Go Hashirou Yamanote Sen",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02872",
+          "title": "DENGEKI BUNKO FIGHTING CLIMAX IGNITION",
+          "region": "USA"
+        },
+        {
+          "id": "PPSA02916",
+          "title": "Fernz Gate",
+          "region": "USA"
+        }
+      ],
+      "removedGamesTotal": 3584,
+      "newUpdates": [],
+      "newUpdatesTotal": 0,
+      "newDlc": [],
+      "newDlcTotal": 0,
+      "metadataCorrections": [],
+      "metadataCorrectionsTotal": 0,
+      "duplicateIdsRemoved": [],
+      "history": [
+        {
+          "type": "updated-download-links",
+          "types": [
+            "updated-download-links"
+          ],
+          "hash": "103ae7839ccb12ff3221c2368a775650240c9a1e",
+          "date": "2026-12-19T14:19:55Z",
+          "subject": "Re-key link, extras, and added-date data onto the new CUSA ids",
+          "files": [
+            "data/added-dates.json",
+            "data/extras.json",
+            "data/package-links.json"
+          ]
+        },
+        {
+          "type": "corrected-metadata",
+          "types": [
+            "corrected-metadata"
+          ],
+          "hash": "5c30b10c7293a31b2ae0b492900e77e250698cc8",
+          "date": "2026-12-19T10:24:59Z",
+          "subject": "fix(data): apply 221 resolved title IDs and corrected sizes",
+          "files": [
+            ".gitignore",
+            "README.md",
+            "data/added-dates.json",
+            "data/extras.json",
+            "data/games.json",
+            "data/links-status.json",
+            "data/package-links.json",
+            "data/serial-resolution.json"
           ]
         }
       ]
