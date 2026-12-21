@@ -76,10 +76,15 @@ const CatalogURLs = {
     if (typeof value !== 'string' || !value || /[\s\\<>`]/.test(value)) return false;
     try {
       const url = new URL(value);
-      return url.protocol === 'https:' && url.port === '' &&
-        !url.username && !url.password &&
-        Object.prototype.hasOwnProperty.call(this.redirectHosts, url.hostname) &&
-        url.href === value;
+      if (url.protocol !== 'https:' || url.port !== '' || url.username || url.password) return false;
+      if (url.href !== value) return false;
+      if (Object.prototype.hasOwnProperty.call(this.redirectHosts, url.hostname)) return true;
+      // MediaFire (and similar hosts) hand out downloads from numbered
+      // subdomains like download1234.mediafire.com. Only the provider can
+      // create those, so a redirect landing on a subdomain of a known mirror
+      // host is a valid target even though it is not itself a mirror link.
+      return Object.keys(this.mirrorHosts).some(host =>
+        url.hostname.length > host.length && url.hostname.endsWith('.' + host));
     } catch {
       return false;
     }
