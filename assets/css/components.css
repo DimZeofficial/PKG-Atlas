@@ -3614,3 +3614,38 @@ mark.search-hit {
   margin: 0 0 0.2rem;
   font-size: 0.9rem;
 }
+
+/* Callout box for "at a glance" summaries and key disclosures. Reuses the
+   surface/border tokens from the TOC box with an accent edge so important
+   notices stand out without shouting. */
+.legal-page__callout {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent-text);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.legal-page__callout .legal-page__callout-title {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-text);
+}
+
+.legal-page__callout p,
+.legal-page__callout li {
+  margin: 0 0 var(--space-xs);
+  font-size: 0.92rem;
+}
+
+.legal-page__callout ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.legal-page__callout strong {
+  color: var(--color-text-primary);
+}
