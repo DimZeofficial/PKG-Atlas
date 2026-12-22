@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:37:04.609Z",
+  "generatedAt": "2026-12-22T10:06:56.589Z",
   "games": {
     "CUSA26962": {
       "links": {
@@ -5761,10 +5761,10 @@
           "redirectedTo": "https://vik1ngf1le.online/f/3uGIsfeVx5"
         },
         "https://1fichier.com/?x5lj0xmnbrih3yurslvw&af=2899507": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://rootz.so/d/9YG12": {
@@ -5780,15 +5780,15 @@
       "links": {
         "https://filecrypt.cc/Container/E25EE0033F.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://qiwi.gg/file/b3693270-CUSA00001": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -5850,8 +5850,8 @@
         },
         "https://ranoz.gg/file/rTFPQktv": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -5916,22 +5916,22 @@
         },
         "https://filecrypt.cc/Container/902E90A24F.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/BE3876549E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/DB2812FB8D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -5941,15 +5941,15 @@
       "links": {
         "https://filecrypt.cc/Container/162EE75529.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/02A1D73D75.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -5962,8 +5962,8 @@
         },
         "https://filecrypt.cc/Container/03F716C026.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -5976,8 +5976,8 @@
         },
         "https://filecrypt.cc/Container/A504842809.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -5990,8 +5990,8 @@
         },
         "https://filecrypt.cc/Container/50035B844B.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6004,8 +6004,8 @@
         },
         "https://filecrypt.cc/Container/B0D72A3F53.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6018,8 +6018,8 @@
         },
         "https://filecrypt.cc/Container/63877E3659.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6036,15 +6036,15 @@
       "links": {
         "https://filecrypt.cc/Container/770A0115DC.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/571416C28A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -6062,15 +6062,15 @@
         },
         "https://filecrypt.cc/Container/2D8E1E3457.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://buzzheavier.com/q459dxfhynm5": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6092,15 +6092,15 @@
         },
         "https://filecrypt.cc/Container/B22D3A3512.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://buzzheavier.com/5g7wr3o9mi3g": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6122,15 +6122,15 @@
         },
         "https://filecrypt.cc/Container/7711AA42E7.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://buzzheavier.com/h71rvj43ac8w": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6227,8 +6227,8 @@
         },
         "https://ranoz.gg/file/jRgxyetR": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         }
@@ -6238,15 +6238,15 @@
       "links": {
         "https://filecrypt.cc/Container/2A91F4B1CB.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/QkEy0ii6": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6266,8 +6266,8 @@
         },
         "https://ranoz.gg/file/xKjKtZHn": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6292,8 +6292,8 @@
       "links": {
         "https://filecrypt.cc/Container/177F485CE1.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6321,8 +6321,8 @@
         },
         "https://filecrypt.cc/Container/0523B1FBA3.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6350,8 +6350,8 @@
         },
         "https://filecrypt.cc/Container/5C058C2B0E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6503,8 +6503,8 @@
         },
         "https://filecrypt.cc/Container/7EA63A38BC.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6532,8 +6532,8 @@
         },
         "https://ranoz.gg/file/cK5zsgUq": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6550,15 +6550,15 @@
       "links": {
         "https://filecrypt.cc/Container/CD4ADA5339.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/fRtL3irh": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6587,15 +6587,15 @@
         },
         "https://filecrypt.cc/Container/B6795AA6EF.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/lBIfVBWs": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6624,15 +6624,15 @@
         },
         "https://filecrypt.cc/Container/12F9F587E2.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/cnCyTsGe": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -6768,8 +6768,8 @@
       "links": {
         "https://filecrypt.cc/Container/C6641EDF59.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6783,8 +6783,8 @@
         },
         "https://filecrypt.cc/Container/E7E4DD3BA0.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6798,8 +6798,8 @@
         },
         "https://filecrypt.cc/Container/6F17612EA2.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6817,8 +6817,8 @@
       "links": {
         "https://filecrypt.cc/Container/5F0FE7E771.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6845,8 +6845,8 @@
         },
         "https://filecrypt.cc/Container/4D647EFB91.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6866,8 +6866,8 @@
         },
         "https://filecrypt.cc/Container/CB1561550E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -6910,15 +6910,15 @@
       "links": {
         "https://filecrypt.cc/Container/67C2F479D9.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/029D4DB75D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -6982,8 +6982,8 @@
         },
         "https://www.mediafire.com/file/6s8stph6wo0ysx8/Need.For.Speed.Rivals.Update.v1.03-CUSA00113.rar": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7015,8 +7015,8 @@
       "links": {
         "https://filecrypt.cc/Container/D87136FEE1.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7030,8 +7030,8 @@
         },
         "https://filecrypt.cc/Container/A82C3E012A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7056,15 +7056,15 @@
         },
         "https://filecrypt.cc/Container/2C4D324D35.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/4CEB1783C1.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7084,8 +7084,8 @@
         },
         "https://filecrypt.cc/Container/2D873B595D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7095,8 +7095,8 @@
       "links": {
         "https://filecrypt.cc/Container/CAC535A273.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7114,15 +7114,15 @@
       "links": {
         "https://filecrypt.cc/Container/C4EAC3BCCE.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://qiwi.gg/file/45Em2434-DLPSGAME": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7135,15 +7135,15 @@
         },
         "https://filecrypt.cc/Container/6A16C0F449.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://qiwi.gg/file/1K2E2644-DLPSGAME": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7193,8 +7193,8 @@
       "links": {
         "https://ranoz.gg/file/VK257r3W": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -7215,8 +7215,8 @@
         },
         "https://ranoz.gg/file/Fnkr18ku": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -7237,8 +7237,8 @@
         },
         "https://ranoz.gg/file/UXOa16ON": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -7277,8 +7277,8 @@
         },
         "https://filecrypt.cc/Container/482C09D6F6.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7298,8 +7298,8 @@
         },
         "https://ranoz.gg/file/TT9uQnKo": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -7311,10 +7311,10 @@
           "redirectedTo": "https://akirabox.to/qLQ36n4l319j/file"
         },
         "https://1fichier.com/?2zukq6wyyw41vjgmvdyl?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://akirabox.com/EL73gRPbnm9B/file": {
@@ -7337,17 +7337,18 @@
       "links": {
         "https://filecrypt.cc/Container/04BE619638.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?qr6664ac538aqrtlvxtt": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         }
       }
     },
@@ -7369,10 +7370,10 @@
           "brokenCount": 1
         },
         "https://1fichier.com/?f13oz17u94wqwouv1t5p": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://www.mediafire.com/file/wc3ctm90ckhe7mu/UP0001-CUSA00195_00-JUSTDANCE2014EEE-A0102-V0101-[DLPSGAME.COM].pkg/file": {
@@ -7399,10 +7400,10 @@
           "brokenCount": 1
         },
         "https://1fichier.com/?qql8ub5zxfr250yr3bir": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7411,43 +7412,43 @@
       "links": {
         "https://filecrypt.cc/Container/E80042C07C.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/264E51FEFF.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/04373A0FA4.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?btl64lddsiucresiyhx3?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/1E6375BC81.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/D8E88027B0.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7457,17 +7458,18 @@
       "links": {
         "https://filecrypt.cc/Container/215B3C0E8D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?e1h878piim6kemm6j2kv": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         },
         "https://drive.google.com/drive/folders/1y-6Vqi6q5HP05uWBOLutkKl7PccPQqXF": {
           "status": "Broken",
@@ -7483,8 +7485,8 @@
       "links": {
         "https://ranoz.gg/file/V0JLH3PR": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -7505,8 +7507,8 @@
         },
         "https://buzzheavier.com/us3e5d2oix7c": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7518,10 +7520,10 @@
           "redirectedTo": null
         },
         "https://1fichier.com/?uori9s9d4gdn98i7bps6": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://akirabox.com/5pVzNdXWm7wv/file": {
@@ -7540,10 +7542,10 @@
           "brokenCount": 1
         },
         "https://1fichier.com/?ab2cj07dubu6fe2i9fws": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7565,10 +7567,10 @@
           "redirectedTo": "https://vik1ngf1le.online/f/hmTbRsmjPY"
         },
         "https://1fichier.com/?30vlam2awu8afbszb5zo": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7576,17 +7578,17 @@
     "CUSA00223": {
       "links": {
         "https://1fichier.com/?h93eececdo9dn2z1n6ma": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://1fichier.com/?hgfh2o3ce1r43pnrb5xs": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://mega.nz/file/vwwSQI4Z#QhAHAFOVnALD5V1HzP65rJb53WU7FueuXaaZtmjqrAw": {
@@ -7598,8 +7600,8 @@
         },
         "https://filecrypt.cc/Container/2C1B8C3378.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7609,17 +7611,18 @@
       "links": {
         "https://filecrypt.cc/Container/E2AFF76E73.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?zkea0sew9cvplqrth17n": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         }
       }
     },
@@ -7635,16 +7638,16 @@
         },
         "https://ranoz.gg/file/5333uoR4": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
         "https://1fichier.com/?h1asjyz6h1ry45zpjdqs": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7661,8 +7664,8 @@
         },
         "https://filecrypt.cc/Container/E48D17C912.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -7674,10 +7677,10 @@
           "redirectedTo": "https://akirabox.to/Z9dzB0NOmk1b/file"
         },
         "https://1fichier.com/?j29wfdkwhybt66npmn0k": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7722,11 +7725,12 @@
           "redirectedTo": "https://akirabox.to/LJlGnVDglG15/file"
         },
         "https://1fichier.com/?fl2t34giy3tnz5k47o1t": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         }
       }
     },
@@ -7734,15 +7738,15 @@
       "links": {
         "https://filecrypt.cc/Container/F78939B642.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/B5D4109AAE.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7752,44 +7756,44 @@
       "links": {
         "https://filecrypt.cc/Container/5CB002043C.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/EF84BE1B05.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/861C923983.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?mfdjl9xwxofq7r40q21p?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/0E53DBCCC1.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?3w1r6ptkrnj3pta11qtj?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7804,10 +7808,10 @@
           "redirectedTo": "https://akirabox.to/ZvqzleN6GaD2/file"
         },
         "https://1fichier.com/?iaboigmcam7v0uyl0xof&af=2899507": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://www.mediafire.com/file/tbo67vnjypcsoj8/R_00257_v1.07_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
@@ -7826,10 +7830,10 @@
           "redirectedTo": "https://akirabox.to/BnkmWrW0GR0y/file"
         },
         "https://1fichier.com/?hx0rugjzb9hpwlwefamx&af=2899507": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7866,10 +7870,10 @@
           "redirectedTo": null
         },
         "https://1fichier.com/?exqkk7y5b6mviqay2y6s": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7877,23 +7881,24 @@
     "CUSA00282": {
       "links": {
         "https://1fichier.com/?u9vw64lajd9e6w7f1c1f": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         },
         "https://filecrypt.cc/Container/8EB5F2078D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/A68854C8BA.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7903,15 +7908,15 @@
       "links": {
         "https://filecrypt.cc/Container/38A6C7C5D0.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/293A6C098A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7921,15 +7926,15 @@
       "links": {
         "https://filecrypt.cc/Container/49AEBBD30E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/10C7961EDD.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -7938,11 +7943,12 @@
     "CUSA00307": {
       "links": {
         "https://1fichier.com/?ary9gwhkwys0llih5t7i": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         }
       }
     },
@@ -7950,16 +7956,16 @@
       "links": {
         "https://filecrypt.cc/Container/AAB6BDA62D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?t7ujn23f3tnj4qwgpdig?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -7968,44 +7974,44 @@
       "links": {
         "https://filecrypt.cc/Container/DD6A1CCCFF.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?5tn7nv3f1th214op6h2k?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/0C4D9C5C6D.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?k9wrv3vjxutyp8890yg3?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/A271629486.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?tqqtlx92g482jffdmc8w?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -8014,8 +8020,8 @@
       "links": {
         "https://filecrypt.cc/Container/54E828AF45.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8027,16 +8033,16 @@
           "redirectedTo": "https://akirabox.to/l5YzM12wezyO/file"
         },
         "https://1fichier.com/?ypu0nrk7qlrk5v8p8jc3": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/5E1FF27913.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8048,16 +8054,16 @@
           "redirectedTo": "https://akirabox.to/1RgzRV269zbp/file"
         },
         "https://1fichier.com/?bj3s9ijuo08ixlwka9ds": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/5AF0833570.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8069,10 +8075,10 @@
           "redirectedTo": "https://akirabox.to/0Kezk9MYRmD1/file"
         },
         "https://1fichier.com/?9g2tdqaqrhdgnqbzle7e": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         }
       }
@@ -8102,10 +8108,10 @@
           "redirectedTo": "https://vik1ngf1le.online/f/IFnObkK7kY"
         },
         "https://1fichier.com/?wbgdahsnrvyp9haixm0z": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://www.mediafire.com/file/wrg6w06qudz75jx/PS4_Titan_Attacks!_CUSA00335_02_Patch_v1.01_psgames.by-[DLPSGAME.COM].pkg/file": {
@@ -8132,11 +8138,12 @@
           "redirectedTo": "https://vik1ngf1le.online/f/C3D787cbKJ"
         },
         "https://1fichier.com/?eebvzb5n94f7zvaasq2e": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
-          "redirectedTo": null
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
         }
       }
     },
@@ -8144,29 +8151,29 @@
       "links": {
         "https://filecrypt.cc/Container/0E6C86213A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?b0go5xlx6rx0omq255qs?&af=795144": {
-          "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
-          "reason": "Host error (HTTP 500)",
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/7AFBBDD719.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?o6s1woapucpaaqja7xx0?&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8191,15 +8198,15 @@
         },
         "https://1fichier.com/?wp2gx3b8m5e20bvm243j": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/ECF61E33BE.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8220,22 +8227,22 @@
         },
         "https://1fichier.com/?hvhyg5zbbuls7pg4l9l8": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/BBE556943A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/zMpfRM2F": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -8256,8 +8263,8 @@
         },
         "https://1fichier.com/?x71rph8unvl1suzs3ovw?abceef&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8282,15 +8289,15 @@
         },
         "https://1fichier.com/?gi8mwmwm2g8ncnw61syd": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?gtjq20xdtbaahk74lbjq": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8312,15 +8319,15 @@
         },
         "https://1fichier.com/?v1usbzu4ae5u4x77cr8o": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?96ufvhzlarshhbs5x0x9": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8330,15 +8337,15 @@
       "links": {
         "https://filecrypt.cc/Container/3F2474002A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/02AEAAD90E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -8362,8 +8369,8 @@
         },
         "https://1fichier.com/?yhaiku1wyt5skhmelf73": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8383,8 +8390,8 @@
         },
         "https://1fichier.com/?ponql6tgbyzbuja8c889": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8405,8 +8412,8 @@
         },
         "https://1fichier.com/?00u3m8uhw4ow6ddvhjx1": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8416,8 +8423,8 @@
       "links": {
         "https://1fichier.com/?np5mqifivyakljxk2xn1": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8449,8 +8456,8 @@
         },
         "https://1fichier.com/?ujij86gbtaphjm1zqzo8": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8460,22 +8467,22 @@
       "links": {
         "https://filecrypt.cc/Container/B83C02019B.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/m2FOLD2t": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
         "https://1fichier.com/?hvhc3i6xoh8kxnga9qmo": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8485,36 +8492,36 @@
       "links": {
         "https://filecrypt.cc/Container/FEDFFF859A.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?eg3pv6zlroqlgffmty5x": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?o4nbd6243englw1bynjt": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/C40F1F3C51.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?e4j3x6k1wzsav217uk27?&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8524,15 +8531,15 @@
       "links": {
         "https://filecrypt.cc/Container/CD9E8F1D03.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/0C29157DDD.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -8542,8 +8549,8 @@
       "links": {
         "https://filecrypt.cc/Container/9E7989C440.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8574,15 +8581,15 @@
       "links": {
         "https://filecrypt.cc/Container/2C76B4D14E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?jhpi4ycms4yz3kum4stg": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8614,8 +8621,8 @@
         },
         "https://1fichier.com/?u2y4z9b197tq7qlgyi2w&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8643,8 +8650,8 @@
         },
         "https://1fichier.com/?xqz0rm11zm3rpmlzgmgn&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8654,8 +8661,8 @@
       "links": {
         "https://filecrypt.cc/Container/E84D94828B.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -8665,8 +8672,8 @@
       "links": {
         "https://buzzheavier.com/1srs6qwyla5j": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8679,36 +8686,36 @@
         },
         "https://1fichier.com/?tr1elu5oxcti5p40l23o&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?51p8xdzf7bvdms0tyo1d&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?i03q8epzfnrczfsvt70i&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?ey9wsoabt8re4wyxtyn9&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?qijnlsg1nmsvk246eiq8&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8721,8 +8728,8 @@
         },
         "https://1fichier.com/?ir8mjzzp0gqomopnizi4&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8735,15 +8742,15 @@
         },
         "https://1fichier.com/?rqdaoeriii09ij1656zs": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?4ds9ouvmn8rzgv3mi9sh&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8763,8 +8770,8 @@
         },
         "https://1fichier.com/?ff91lz3tgwjdy988fplu&af=2899507": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8777,8 +8784,8 @@
         },
         "https://1fichier.com/?0tq5y8o57poy67n7gokl": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8788,15 +8795,15 @@
       "links": {
         "https://filecrypt.cc/Container/678260A78E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/9C69E0FE91.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -8806,8 +8813,8 @@
       "links": {
         "https://1fichier.com/?ig7jiyo4ostfalrhw1by": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8817,15 +8824,15 @@
       "links": {
         "https://filecrypt.cc/Container/24C09E5AFF.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?o4ngg3npefwkwhc47ub7": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8835,8 +8842,8 @@
       "links": {
         "https://filecrypt.cc/Container/8D6415FCC7.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8849,8 +8856,8 @@
         },
         "https://1fichier.com/?6ze8ujvyjeqwpma0i38q": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8860,8 +8867,8 @@
       "links": {
         "https://filecrypt.cc/Container/561F2CA079.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8874,8 +8881,8 @@
         },
         "https://1fichier.com/?cnzi16cybw6ss25ru40s": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -8885,15 +8892,15 @@
       "links": {
         "https://1fichier.com/?lq8uy4qi0plno125fb74?&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/AAF5769FDE.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -8903,15 +8910,15 @@
       "links": {
         "https://filecrypt.cc/Container/0AE3834891.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/1BF4554700.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -8925,15 +8932,15 @@
         },
         "https://filecrypt.cc/Container/D567C82C41.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?jc9rzc32urp9qajn7ggc": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8947,15 +8954,15 @@
         },
         "https://filecrypt.cc/Container/5A23ACE2D1.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?a44rmvac36238lijrw0a": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8969,15 +8976,15 @@
         },
         "https://filecrypt.cc/Container/8785B5FC0C.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?fko11crwxsku1l5p3bf4": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -8991,8 +8998,8 @@
         },
         "https://filecrypt.cc/Container/95CB197DBE.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -9023,8 +9030,8 @@
         },
         "https://1fichier.com/?lq20hxwa8y5ihqty7i86": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9051,15 +9058,15 @@
         },
         "https://1fichier.com/?lukohjg3a2tl0iqv9kpw": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://www.mediafire.com/file/5il7zy4nqpm8rix/CUSA36504_AKIBA'S+TRIP2_v1.02_9.00_Oxeres.pkg/file": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -9080,8 +9087,8 @@
         },
         "https://1fichier.com/?qod6954zppd0kiqvms3z": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9110,8 +9117,8 @@
         },
         "https://1fichier.com/?n2gzh45pl5cs90ztmbvc": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9121,15 +9128,15 @@
       "links": {
         "https://filecrypt.cc/Container/5F29319243.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?t931c720gr9shsljn2n7?&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9154,15 +9161,15 @@
         },
         "https://1fichier.com/?q578wfcffs83sbmxs0w8": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?3ggt294462yfdeerbyl4": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9183,15 +9190,15 @@
         },
         "https://1fichier.com/?agm5ztr43tekywrvepsq": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?wfjcgzz4nc8jakwrc3ot": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9201,29 +9208,29 @@
       "links": {
         "https://filecrypt.cc/Container/52D5024ACA.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://qiwi.gg/file/uqKm7547-DLPSGAME": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?q8n6b7u4h8w6ofcscp3f?&af=795144": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://uptobox.com/8s1oavyuqvlb?&aff_id=2998699": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Timed out — host did not answer in time",
           "redirectedTo": null
         }
@@ -9233,15 +9240,15 @@
       "links": {
         "https://filecrypt.cc/Container/7671A94F70.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://1fichier.com/?93az91rf37x0qun331mv": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9251,15 +9258,15 @@
       "links": {
         "https://filecrypt.cc/Container/14B490C428.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/DC7E63F2F8.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -9276,15 +9283,15 @@
         },
         "https://1fichier.com/?z1at2x60x1d9nzzv2gwu": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?2qqeevxxkfpfmezc087c&af=3662447": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9297,15 +9304,15 @@
         },
         "https://1fichier.com/?mp3mrtuaq9icc4jx9b2q": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?fnn3wwoghg9lxhhpxxbm&af=3662447": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9318,15 +9325,15 @@
         },
         "https://1fichier.com/?ssiici5rgcg4ct6vnsd9": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?fk3d66nwxqx7te5g8i4m&af=3662447": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9339,15 +9346,15 @@
         },
         "https://1fichier.com/?irioid0sjhley34re5th": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?awppobmicpg1p5rbpybu&af=3662447": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9357,15 +9364,15 @@
       "links": {
         "https://filecrypt.cc/Container/3274538BDF.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/A09176A96E.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -9390,15 +9397,15 @@
         },
         "https://1fichier.com/?2uia5t38fzri7dug8yd3": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?qpu7m7o9v3by2cvhjqlr": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9419,15 +9426,15 @@
         },
         "https://1fichier.com/?t1f5rrc34no0r4lyuw5r": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://1fichier.com/?nneuvjjxbmkivfft7l3n": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9445,15 +9452,15 @@
         },
         "https://ranoz.gg/file/KzS7bKOY": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
         "https://1fichier.com/?89euuvlmxci63xpmk65p": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9467,15 +9474,15 @@
         },
         "https://ranoz.gg/file/9WLpsPj1": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
         "https://1fichier.com/?1tp39y0trhv1l81t8v7w": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9499,8 +9506,8 @@
         },
         "https://1fichier.com/?vvsu4phbtlunztqacktn": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9520,15 +9527,15 @@
         },
         "https://1fichier.com/?elsjbby7nzuoryy1hae9": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://ranoz.gg/file/0LN0Gt4N": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
@@ -9548,8 +9555,8 @@
         },
         "https://1fichier.com/?yrto7r7bghsmiccs4e6d": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         }
@@ -9559,22 +9566,22 @@
       "links": {
         "https://1fichier.com/?tmm686901ko1yoniwn4y": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/5130FAA012.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/C15A307031.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         }
@@ -9584,15 +9591,15 @@
       "links": {
         "https://1fichier.com/?0ncvgedz816bc691f0fv": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/625040DD99.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -9621,15 +9628,15 @@
         },
         "https://1fichier.com/?hgfh2o3ce1r43pnrb5xs": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
         "https://filecrypt.cc/Container/2C1B8C3378.html": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Blocked by host (HTTP 403)",
           "redirectedTo": null
         },
@@ -9669,8 +9676,8 @@
         },
         "https://1fichier.com/?jdjw4c56do5jtx3jnl1b": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9691,15 +9698,15 @@
         },
         "https://ranoz.gg/file/CzXt59rM": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Request failed: ENOTFOUND",
           "redirectedTo": null
         },
         "https://1fichier.com/?a3cim43eothn8fd4muka": {
           "status": "Unchecked",
-          "lastChecked": "2026-12-21",
-          "checkedAt": "2026-12-21T11:37:04.609Z",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
           "reason": "Host error (HTTP 500)",
           "redirectedTo": null
         },
@@ -9709,6 +9716,2050 @@
           "checkedAt": "2026-12-21T11:37:04.609Z",
           "reason": "Redirects to https://akirabox.to/dkD3YVnlOzLQ/file",
           "redirectedTo": "https://akirabox.to/dkD3YVnlOzLQ/file"
+        },
+        "https://vikingfile.com/f/qKbhED9tko": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://1fichier.com/?vfjc9zb6akemzf4o14m7": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00589": {
+      "links": {
+        "https://filecrypt.cc/Container/BA24679ABD.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?407l99c7sr4lxbt0sb7u": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00590": {
+      "links": {
+        "https://www.mediafire.com/file/j578d8e1rbtwiqg/EP4403-CUSA00586_00-A0100-V0101-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/QN9mEjggw36d/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/QN9mEjggw36d/file",
+          "redirectedTo": "https://akirabox.to/QN9mEjggw36d/file"
+        },
+        "https://1fichier.com/?mquveqp49uw45dzy3f2j": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?7l4wwwdr646nmpa1kai5": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/ukdhpln2c8sn42i/EP4403-CUSA00586_00-A0101-Bodinka17-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/M2BGwk55OGj4/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/M2BGwk55OGj4/file",
+          "redirectedTo": "https://akirabox.to/M2BGwk55OGj4/file"
+        },
+        "https://1fichier.com/?g0vl39qm8k05k4x2485r": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?khqvr1xdbxafnbx29x0e": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00600": {
+      "links": {
+        "https://filecrypt.cc/Container/7AAD57E0DB.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/05A484DA52.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/8B534A4EFE.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00625": {
+      "links": {
+        "https://akirabox.com/5pVzNl7km7wv/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/5pVzNl7km7wv/file",
+          "redirectedTo": "https://akirabox.to/5pVzNl7km7wv/file"
+        },
+        "https://filecrypt.cc/Container/07964E77F6.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?t9v5ysqvnrpn1om1k4n4": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/plvtqf416exrirn/BF+Hardline+(00625)+-+1.09+Update+-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/b5OzdgW43B8L/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/b5OzdgW43B8L/file",
+          "redirectedTo": "https://akirabox.to/b5OzdgW43B8L/file"
+        },
+        "https://ranoz.gg/file/OyychztP": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ogacy9hjaf0gmsh2lmd7": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00629": {
+      "links": {
+        "https://filecrypt.cc/Container/D63333F0A9.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/4211D67299.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00640": {
+      "links": {
+        "https://akirabox.com/9AqGQBe8JmMn/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/9AqGQBe8JmMn/file",
+          "redirectedTo": "https://akirabox.to/9AqGQBe8JmMn/file"
+        },
+        "https://1fichier.com/?l6g60uzj2qnwzyyfmt7j": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/2WVGrqWnkzkx/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/2WVGrqWnkzkx/file",
+          "redirectedTo": "https://akirabox.to/2WVGrqWnkzkx/file"
+        },
+        "https://1fichier.com/?ofejb0ydrsxcbofi4nua": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/4d6n13vnvlql4oh/(PSVR)+[CUSA00640][DLC+01]+-+Rogue+One+-+X-Wing+VR+Mission-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/b5OzdBk18mB8/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/b5OzdBk18mB8/file",
+          "redirectedTo": "https://akirabox.to/b5OzdBk18mB8/file"
+        },
+        "https://1fichier.com/?enk9oeph0383a3fn9mud": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00659": {
+      "links": {
+        "https://filecrypt.cc/Container/8A282EAEB8.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?lpxupqf8b9hro2x6m1eh": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00661": {
+      "links": {
+        "https://akirabox.com/2WVGr6ow0Gkx/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/2WVGr6ow0Gkx/file",
+          "redirectedTo": "https://akirabox.to/2WVGr6ow0Gkx/file"
+        },
+        "https://1fichier.com/?nw1iljfq5sn2mb4y7pzl": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?egxkd983fghn2u8zyby6": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/cshaz11qvde3kur/EP4108-CUSA00661_00-A0102-V0100-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/0rpmvqEBZGRg/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/0rpmvqEBZGRg/file",
+          "redirectedTo": "https://akirabox.to/0rpmvqEBZGRg/file"
+        },
+        "https://1fichier.com/?wn3gjzo64kwgnu0gg87y": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?mrebvmdtyaln12spt3kd": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00677": {
+      "links": {
+        "https://akirabox.com/RMKGJD6lL31o/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/RMKGJD6lL31o/file",
+          "redirectedTo": "https://akirabox.to/RMKGJD6lL31o/file"
+        },
+        "https://vikingfile.com/f/6kvodeS57j": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://1fichier.com/?ci2t3jrn1wps5tu2g6sv": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00683": {
+      "links": {
+        "https://filecrypt.cc/Container/7A5CCA3CA9.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?dels1vqsn79oc6k0i43o": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/6o6y5oah43loq9j/Metro+Redux+(CUSA00683)+-+1.02+Update+-+[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://filecrypt.cc/Container/8475B7293B.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?iblu6my0qx5qgwhouui0": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00706": {
+      "links": {
+        "https://filecrypt.cc/Container/23A026AFE7.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/0ADD1A50CD.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?zl11fmaomwdhi6z3zll5&af=2850246": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/202DD18B3A.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00720": {
+      "links": {
+        "https://filecrypt.cc/Container/AB9A7A786C.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?nwvmwuvgfi2ouflkzva4": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00721": {
+      "links": {
+        "https://www.mediafire.com/file/ioxz9sgpnhhvcf3/N_00721_v1.00_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/7d5GL1rwQmxR/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/7d5GL1rwQmxR/file",
+          "redirectedTo": "https://akirabox.to/7d5GL1rwQmxR/file"
+        },
+        "https://1fichier.com/?mhbbp63unud8qu0fku88&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/oaq0hgnywh9hl27/N_00721_v1.02_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/b5OzdJBdAmB8/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/b5OzdJBdAmB8/file",
+          "redirectedTo": "https://akirabox.to/b5OzdJBdAmB8/file"
+        },
+        "https://1fichier.com/?ozgpvjphi10ilur5bnxl&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00739": {
+      "links": {
+        "https://filecrypt.cc/Container/DDA419FBCC.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00740": {
+      "links": {
+        "https://www.mediafire.com/file/j7uk3y5q7373ewm/T_00740_v1.00_[1.75]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/b5OzdR0eOmB8/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/b5OzdR0eOmB8/file",
+          "redirectedTo": "https://akirabox.to/b5OzdR0eOmB8/file"
+        },
+        "https://vikingfile.com/f/wllqVumCUm": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/wllqVumCUm",
+          "redirectedTo": "https://vik1ngf1le.online/f/wllqVumCUm"
+        },
+        "https://1fichier.com/?p2hgu32kgq99970d3nem&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/d54qqn67ng0v77u/[DLPSGAME.COM]-T_00740_v1.41_BACKPORT_[5.05-6.72-7.xx-9.00-11.00]_OPOISSO893.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/qLQ36xRD1G19/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qLQ36xRD1G19/file",
+          "redirectedTo": "https://akirabox.to/qLQ36xRD1G19/file"
+        },
+        "https://vikingfile.com/f/pb8GafcAzi": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/pb8GafcAzi",
+          "redirectedTo": "https://vik1ngf1le.online/f/pb8GafcAzi"
+        },
+        "https://rootz.so/d/qCu12": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ktdppt57bk3w8bktyk6s&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00745": {
+      "links": {
+        "https://www.mediafire.com/file/hwtvdw4xz1105k7/CUSA00745_01_Game_v1.00-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/dkD3YAyo3LQK/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/dkD3YAyo3LQK/file",
+          "redirectedTo": "https://akirabox.to/dkD3YAyo3LQK/file"
+        },
+        "https://vikingfile.com/f/zfMAvr5OKE": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/zfMAvr5OKE",
+          "redirectedTo": "https://vik1ngf1le.online/f/zfMAvr5OKE"
+        },
+        "https://1fichier.com/?8jkk7yuur6v9ld8eonp2": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?fetmjauz3qy980qq9q8y": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/f5f4mrgn4ke7iah/CUSA00745_02_Patch_v1.10-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/qw1ze6xQGXyn/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qw1ze6xQGXyn/file",
+          "redirectedTo": "https://akirabox.to/qw1ze6xQGXyn/file"
+        },
+        "https://vikingfile.com/f/J3vKAmwTXs": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/J3vKAmwTXs",
+          "redirectedTo": "https://vik1ngf1le.online/f/J3vKAmwTXs"
+        },
+        "https://1fichier.com/?46ct5saxj3sn6kh6h104": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?7je1ajs17qlcg3lbexa2": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/4naelr3ohxmwbh2/Rocksmith.2014.DLC.Pack-Arczi-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/qPez4RONmOYn/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qPez4RONmOYn/file",
+          "redirectedTo": "https://akirabox.to/qPez4RONmOYn/file"
+        },
+        "https://1fichier.com/?h6d1zma1fd2gcvz0m179": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?hpns9vdulg5zrwvfhv55": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/a2mw6ok5n5ftwao/Rocksmith.2014.DLC.Pack.V2-Arczi.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/l76mZPexzanY/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/l76mZPexzanY/file",
+          "redirectedTo": "https://akirabox.to/l76mZPexzanY/file"
+        },
+        "https://vikingfile.com/f/L2YpKcb6K3": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/L2YpKcb6K3",
+          "redirectedTo": "https://vik1ngf1le.online/f/L2YpKcb6K3"
+        },
+        "https://1fichier.com/?wo424xi77xfmze5vtgqv": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?1udxpad1givp4e26qexf": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00748": {
+      "links": {
+        "https://www.mediafire.com/file/nfo4pqpefa51k1a/EP4489-CUSA00602_00-A0100-V0101-Bodinka17-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://ranoz.gg/file/I0ddmWmY": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ho3qulc7q582idikzguu": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?o6endxghrw9ml4fxgn9b": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00755": {
+      "links": {
+        "https://filecrypt.cc/Container/3ECE3489CB.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ls94sdrg2fbbqx1rptyy?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00788": {
+      "links": {
+        "https://www.mediafire.com/file/da49x2eutk5rzjo/T_02909_v1.00_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/LJlGnVwLeG15/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/LJlGnVwLeG15/file",
+          "redirectedTo": "https://akirabox.to/LJlGnVwLeG15/file"
+        },
+        "https://vikingfile.com/f/HZgiMciLBj": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/HZgiMciLBj",
+          "redirectedTo": "https://vik1ngf1le.online/f/HZgiMciLBj"
+        },
+        "https://1fichier.com/?nnynvuo1fis5cbpfczdi&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/scrxcvj8g8o3c7u/T_02909_v1.05_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/5pVzNa1dk37w/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/5pVzNa1dk37w/file",
+          "redirectedTo": "https://akirabox.to/5pVzNa1dk37w/file"
+        },
+        "https://vikingfile.com/f/Gn1N06EP42": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/Gn1N06EP42",
+          "redirectedTo": "https://vik1ngf1le.online/f/Gn1N06EP42"
+        },
+        "https://1fichier.com/?ih77qedwg43il8s721kz&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00789": {
+      "links": {
+        "https://www.mediafire.com/file/mcmfmd73b6j55ct/EP4460-CUSA00347_00-A0100-V0105-Bodinka17-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/qLQ366MMd319/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://1fichier.com/?7t4hpc7pie6gvaje4rmb)": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ly2dsjfx4brbqczigcic": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00790": {
+      "links": {
+        "https://filecrypt.cc/Container/ADC4ECAB42.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?821b4ys0yari3oay818c": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/E858583004.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?ntkphddzvlqea0qdfagj": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00794": {
+      "links": {
+        "https://filecrypt.cc/Container/ADC12F1433.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/qPez4BXyNmOY/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qPez4BXyNmOY/file",
+          "redirectedTo": "https://akirabox.to/qPez4BXyNmOY/file"
+        },
+        "https://vikingfile.com/f/E82HT4SmYd": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/E82HT4SmYd",
+          "redirectedTo": "https://vik1ngf1le.online/f/E82HT4SmYd"
+        },
+        "https://www.rootz.so/d/1gdGd6": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/6668AFB888.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/qw1ze9yVQzXy/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qw1ze9yVQzXy/file",
+          "redirectedTo": "https://akirabox.to/qw1ze9yVQzXy/file"
+        },
+        "https://vikingfile.com/f/x5Zjw08D47": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/x5Zjw08D47",
+          "redirectedTo": "https://vik1ngf1le.online/f/x5Zjw08D47"
+        },
+        "https://www.rootz.so/d/1cbPpg": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/3ECC595E87.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/E1x3AgDxRGyk/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/E1x3AgDxRGyk/file",
+          "redirectedTo": "https://akirabox.to/E1x3AgDxRGyk/file"
+        },
+        "https://vikingfile.com/f/FYxQE6LQtI": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/FYxQE6LQtI",
+          "redirectedTo": "https://vik1ngf1le.online/f/FYxQE6LQtI"
+        },
+        "https://www.rootz.so/d/LtKCm": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00803": {
+      "links": {
+        "https://filecrypt.cc/Container/288795CD50.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/364E26D4AD.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/6B2B134DAC.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/EC19B1548D.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/15B828374D.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/86C67E4FCA.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/6F74B6D043.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/8F3444EDC3.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/5DBC7E916F.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?zv2zorr1ae8o4wbw0nn2": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?jo6nhvao9ugldf9gvu6r": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00808": {
+      "links": {
+        "https://filecrypt.cc/Container/67939A7B65.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00827": {
+      "links": {
+        "https://filecrypt.cc/Container/54C33F06A3.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?y3xyhbcnzkf674uhlki0": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00836": {
+      "links": {
+        "https://filecrypt.cc/Container/88821C8906.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00856": {
+      "links": {
+        "https://filecrypt.cc/Container/6912073BCA.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?htdgi43tprada3hzgc7f?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00870": {
+      "links": {
+        "https://filecrypt.cc/Container/0B44C9C90D.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?u9238s4lsj6i68dd12f8?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00874": {
+      "links": {
+        "https://filecrypt.cc/Container/422D5C5E70.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?21d3d5xomhgpx2l7o5yz": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/59D04910C1.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00875": {
+      "links": {
+        "https://filecrypt.cc/Container/8F9F4E7593.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00900": {
+      "links": {
+        "https://akirabox.com/2bJG8VOr3OBE/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/2bJG8VOr3OBE/file",
+          "redirectedTo": "https://akirabox.to/2bJG8VOr3OBE/file"
+        },
+        "https://1fichier.com/?31vt2q8x0vwwoe1270kp": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/obj3jeNAmDxJ/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/obj3jeNAmDxJ/file",
+          "redirectedTo": "https://akirabox.to/obj3jeNAmDxJ/file"
+        },
+        "https://1fichier.com/?vpqtrg4hqrc1hxfj1p4a": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/Pbe3P9oYzlX6/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/Pbe3P9oYzlX6/file",
+          "redirectedTo": "https://akirabox.to/Pbe3P9oYzlX6/file"
+        },
+        "https://akirabox.com/9QWmpeNx3EB6/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/9QWmpeNx3EB6/file",
+          "redirectedTo": "https://akirabox.to/9QWmpeNx3EB6/file"
+        },
+        "https://vikingfile.com/f/Yri8RPXB3r": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/0PdzyWg74meA/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/0PdzyWg74meA/file",
+          "redirectedTo": "https://akirabox.to/0PdzyWg74meA/file"
+        },
+        "https://1fichier.com/?947ftgrrly6xbkijdh8j&af=4186346": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/b5Ozden4GB8L/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/b5Ozden4GB8L/file",
+          "redirectedTo": "https://akirabox.to/b5Ozden4GB8L/file"
+        },
+        "https://1fichier.com/?8gijgegt7by1p13l9xhd": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?31vt2q8x0vwwoe1270kp&af=2885774": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?vpqtrg4hqrc1hxfj1p4a&af=2885774": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?8gijgegt7by1p13l9xhd&af=2885774": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?e5qsyky7cj97xunkniix&af=2885774": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00911": {
+      "links": {
+        "https://www.mediafire.com/file/o690sfhb90w4gsa/Broforce.PS4-UNLiMiTED-[DLPSGAME.COM].pkg/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/Pbe3Pg02EmlX/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/Pbe3Pg02EmlX/file",
+          "redirectedTo": "https://akirabox.to/Pbe3Pg02EmlX/file"
+        },
+        "https://vikingfile.com/f/bKyajbOnGq": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/bKyajbOnGq",
+          "redirectedTo": "https://vik1ngf1le.online/f/bKyajbOnGq"
+        },
+        "https://1fichier.com/?lh0z4lmillxw7lmxxtnp": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00919": {
+      "links": {
+        "https://akirabox.com/2WVGrq5O0zkx/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/2WVGrq5O0zkx/file",
+          "redirectedTo": "https://akirabox.to/2WVGrq5O0zkx/file"
+        },
+        "https://vikingfile.com/f/V92Qt0ALU0": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/V92Qt0ALU0",
+          "redirectedTo": "https://vik1ngf1le.online/f/V92Qt0ALU0"
+        },
+        "https://1fichier.com/?66tcpo7es3wyohgmepi0&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/iy33gyrd1j68qai/S_00783_DLCPACK_[26]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/APVmag58VzXo/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/APVmag58VzXo/file",
+          "redirectedTo": "https://akirabox.to/APVmag58VzXo/file"
+        },
+        "https://vikingfile.com/f/1KGAHgwVOP": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/1KGAHgwVOP",
+          "redirectedTo": "https://vik1ngf1le.online/f/1KGAHgwVOP"
+        },
+        "https://1fichier.com/?72xa7gwzjxxvc3vzwvbv&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00924": {
+      "links": {
+        "https://www.mediafire.com/file/cv35vagzznfn764/RER2_FXDv1.05_CUSA00924_US_PS4-FW505_Fugazi-%255BDLPSGAME.COM%255D.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/Z9dzBVK0Vzk1/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/Z9dzBVK0Vzk1/file",
+          "redirectedTo": "https://akirabox.to/Z9dzBVK0Vzk1/file"
+        },
+        "https://vikingfile.com/f/Ooh1xM3VGl": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/Ooh1xM3VGl",
+          "redirectedTo": "https://vik1ngf1le.online/f/Ooh1xM3VGl"
+        },
+        "https://1fichier.com/?7v2sayef1e8d9t69m9c1?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/19771CF2FD.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/g47p8qgafwybh6l/RER2-ALLDLC_FXD_CUSA00924_US_PS4_Fugazi-%255BDLPSGAME.COM%255D.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/EL73gR0enm9B/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/EL73gR0enm9B/file",
+          "redirectedTo": "https://akirabox.to/EL73gR0enm9B/file"
+        },
+        "https://1fichier.com/?rholcvb5jr31gkn3ijzv?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00938": {
+      "links": {
+        "https://1fichier.com/dir/z76mxEnV": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/E6FDF4C6B0.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/94E88E1BDB.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/C4CD40EA88.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/F44DB81ECB.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/538026FE33.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/9887C64892.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/4D8C6FBE06.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00948": {
+      "links": {
+        "https://1fichier.com/?lwyp0a01epdxzncy3vjn?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/27D97E71FC.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA00970": {
+      "links": {
+        "https://akirabox.com/N2p3DJrXdGMa/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/N2p3DJrXdGMa/file",
+          "redirectedTo": "https://akirabox.to/N2p3DJrXdGMa/file"
+        },
+        "https://1fichier.com/?u63xztbdylxloouzq9sm": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?rbcsqt59hlki83vmbu36": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/ZvqzlYj50GaD/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/ZvqzlYj50GaD/file",
+          "redirectedTo": "https://akirabox.to/ZvqzlYj50GaD/file"
+        },
+        "https://1fichier.com/?anxr26y082q69k3i9nt7": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?vub9wbkg7l61msrmsbhe": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01011": {
+      "links": {
+        "https://1fichier.com/?oj4egsbpwr7e8vadk6sn": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/9F8495AD96.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/E1261220CA.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01013": {
+      "links": {
+        "https://ranoz.gg/file/A6DzsblH": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?243a4i1p6i9oed9envcy&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/bwr0ziw3sr6h90v/D_01022_v1.03_[5.05]_OPOISSO893-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://ranoz.gg/file/YjJE52k8": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?7agc0jyt5s8a9elwwe3p&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01014": {
+      "links": {
+        "https://1fichier.com/?oik2sntxnr5ky0h1thmh&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/ey6x5fm8vviwqll/DI2_27043_BP-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://1fichier.com/?14rp1rgoq0mc9ot3ss53&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/x8ekeyvdansg4fj/DI2_27043.DLC.Pack.v4-Arczi-CyB1K-[DLPSGAME.COM].rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://1fichier.com/?9jbcgpmk67wxfz9qorn4&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01017": {
+      "links": {
+        "https://filecrypt.cc/Container/A59C22AD35.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?mst1yod2og4l5o6r9tcy?&af=795144": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01024": {
+      "links": {
+        "https://filecrypt.cc/Container/D02B65991E.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?dpn468vnz2a70610jcgi": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01045": {
+      "links": {
+        "https://filecrypt.cc/Container/9372B7490B.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/31A8C111B3.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01047": {
+      "links": {
+        "https://akirabox.com/qw1zeAqQzXyn/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qw1zeAqQzXyn/file",
+          "redirectedTo": "https://akirabox.to/qw1zeAqQzXyn/file"
+        },
+        "https://1fichier.com/?8nlm5thc2dat8rgkoqra&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/Pbe3P6VWGlX6/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/Pbe3P6VWGlX6/file",
+          "redirectedTo": "https://akirabox.to/Pbe3P6VWGlX6/file"
+        },
+        "https://ranoz.gg/file/C6rI0d28": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?umgyxqe67y8tva18dhf5&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/k0embM1nGVb4/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/k0embM1nGVb4/file",
+          "redirectedTo": "https://akirabox.to/k0embM1nGVb4/file"
+        },
+        "https://ranoz.gg/file/xyMhBUJL": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?hi5ricxs04w89i6qoz0k&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/9QWmp2nNzEB6/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/9QWmp2nNzEB6/file",
+          "redirectedTo": "https://akirabox.to/9QWmp2nNzEB6/file"
+        },
+        "https://ranoz.gg/file/B2qZnVhZ": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://buzzheavier.com/l5sgwciftp3e": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?sscsarjzryscbs285y7j&af=3662447": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01059": {
+      "links": {
+        "https://filecrypt.cc/Container/4E9B9F6333.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?y5588w7ym129ihtgwhih": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01060": {
+      "links": {
+        "https://www.mediafire.com/file/g1a8kuyvlwzffub/[DLPSGAME.COM]-R_01060_v1.00_[5.05]_OPOISSO893.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/jar3XZBpYG2d/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/jar3XZBpYG2d/file",
+          "redirectedTo": "https://akirabox.to/jar3XZBpYG2d/file"
+        },
+        "https://vikingfile.com/f/YIdIWYcjTb": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/YIdIWYcjTb",
+          "redirectedTo": "https://vik1ngf1le.online/f/YIdIWYcjTb"
+        },
+        "https://1fichier.com/?n42xmwqsimbdnrw2w5jo&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://rootz.so/d/zgPGy": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        },
+        "https://www.mediafire.com/file/k22d8var5zetqer/[DLPSGAME.COM]-R_01060_v1.02_[5.05]_OPOISSO893.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/2bJG8WaokzOB/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host says not found (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://vikingfile.com/f/66TIGVG56u": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/66TIGVG56u",
+          "redirectedTo": "https://vik1ngf1le.online/f/66TIGVG56u"
+        },
+        "https://1fichier.com/?m1jhtvdjjj7okzkh05zn&af=2899507": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://rootz.so/d/37Zxo": {
+          "status": "Working",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": null,
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01061": {
+      "links": {
+        "https://filecrypt.cc/Container/E1F1D775A7.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/59224A19BB.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01063": {
+      "links": {
+        "https://1fichier.com/?fzjnrlxqr53j7syy0t4w": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://filecrypt.cc/Container/42A485DDA8.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01068": {
+      "links": {
+        "https://filecrypt.cc/Container/93D5A2B6C4.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://vikingfile.com/f/UL35GAUqCA": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://vik1ngf1le.online/f/UL35GAUqCA",
+          "redirectedTo": "https://vik1ngf1le.online/f/UL35GAUqCA"
+        },
+        "https://akirabox.com/9AqGQJNrmMn6/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/9AqGQJNrmMn6/file",
+          "redirectedTo": "https://akirabox.to/9AqGQJNrmMn6/file"
+        },
+        "https://1fichier.com/?n6t30v0ub6c6yzk4jxsg": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01076": {
+      "links": {
+        "https://akirabox.com/qLQ366qr1319/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/qLQ366qr1319/file",
+          "redirectedTo": "https://akirabox.to/qLQ366qr1319/file"
+        },
+        "https://1fichier.com/?piab22rw5u1u7oel2ynt": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        },
+        "https://akirabox.com/BnkmWwvXqmR0/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/BnkmWwvXqmR0/file",
+          "redirectedTo": "https://akirabox.to/BnkmWwvXqmR0/file"
+        },
+        "https://ranoz.gg/file/FcHLn6Zv": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Request failed: ENOTFOUND",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?sn0e0d80mw75wfu1kmll": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01111": {
+      "links": {
+        "https://filecrypt.cc/Container/D76AC389E7.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01127": {
+      "links": {
+        "https://filecrypt.cc/Container/BFE8A508DC.html": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Blocked by host (HTTP 403)",
+          "redirectedTo": null
+        },
+        "https://1fichier.com/?dtd0qmd84puue5dlpt83": {
+          "status": "Unchecked",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Host error (HTTP 500)",
+          "redirectedTo": null
+        }
+      }
+    },
+    "CUSA01129": {
+      "links": {
+        "https://www.mediafire.com/file/bwz46laob52112y/[DLPSGAME.COM]-R_01129_v1.00_[5.05]_OPOISSO893.rar/file": {
+          "status": "Broken",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "MediaFire says the file was removed (HTTP 404)",
+          "redirectedTo": null,
+          "brokenCount": 1
+        },
+        "https://akirabox.com/LJlGnlPJj315/file": {
+          "status": "Redirected",
+          "lastChecked": "2026-12-22",
+          "checkedAt": "2026-12-22T10:06:56.589Z",
+          "reason": "Redirects to https://akirabox.to/LJlGnlPJj315/file",
+          "redirectedTo": "https://akirabox.to/LJlGnlPJj315/file"
         }
       }
     }
